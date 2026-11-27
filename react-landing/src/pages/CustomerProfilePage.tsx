@@ -42,7 +42,13 @@ import {
 } from '../services/customerProfilePdf';
 import { blobToDataUrl } from '../services/applicationPdf';
 import { downloadPdfBlob, generatePaymentReceiptPdf } from '../services/applicationPdf';
-import { fetchDemandLetterPdf, getDocument, getLatestDocumentByType, uploadApplicantPhoto } from '../services/documentsApi';
+import {
+  DEMAND_LETTER_NOT_SHARED_MESSAGE,
+  fetchDemandLetterPdf,
+  getDocument,
+  getLatestDocumentByType,
+  uploadApplicantPhoto,
+} from '../services/documentsApi';
 import { listMyBookings, fetchBookingReceiptPdf, type BookingRecord } from '../services/bookingsApi';
 
 const formatINR = formatCurrencyINR;
@@ -577,8 +583,12 @@ export function CustomerProfilePage() {
       // Offline purchase imported by our team: no uploaded application file,
       // and no price / payment data yet - so no letters either.
       financePending: Boolean(selectedBooking?.finance_pending),
+      // Per plot, and only on the server's word: a cached copy of the bookings
+      // may be older than our team's last change.
+      demandLetterShared:
+        (remoteBookings.length ? selectedBooking : legacyBooking)?.demand_letter_on_website === true,
     };
-  }, [session, remote, visibleBookings, selectedBookingKey, photoVersion]);
+  }, [session, remote, remoteBookings, visibleBookings, selectedBookingKey, photoVersion]);
 
   if (!session || !profile) return null;
 
@@ -722,6 +732,12 @@ export function CustomerProfilePage() {
         return;
       }
 
+      // Not built here either while our team hasn't shown it for this plot.
+      if (!profile.demandLetterShared) {
+        setError(DEMAND_LETTER_NOT_SHARED_MESSAGE);
+        return;
+      }
+
       // Demand letter: prefer the server-rendered PDF; fall back to the
       // client-side render only for recoverable failures.
       let blob: Blob | null = null;
@@ -736,6 +752,7 @@ export function CustomerProfilePage() {
           }
           // Ownership / wrong-type errors are real - surface them, don't paper
           // over with a locally-rendered letter for a document they can't access.
+          // That includes demand_letter_not_shared: our team hid it after the page loaded.
           if (err instanceof ApiError && (err.status === 403 || err.detail === 'not_a_booking_application')) {
             setError(err.message);
             return;
@@ -1244,11 +1261,23 @@ export function CustomerProfilePage() {
           <button
             type="button"
             onClick={() => handleDownload('demand')}
-            disabled={downloading !== null || profile.financePending}
-            title={profile.financePending ? FINANCE_PENDING_MESSAGE : undefined}
+            disabled={downloading !== null || profile.financePending || !profile.demandLetterShared}
+            title={
+              !profile.demandLetterShared
+                ? DEMAND_LETTER_NOT_SHARED_MESSAGE
+                : profile.financePending
+                  ? FINANCE_PENDING_MESSAGE
+                  : undefined
+            }
             className="mt-4 rounded-full bg-green px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-green-soft disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {downloading === 'demand' ? 'Preparing…' : profile.financePending ? 'Payment details pending' : 'Download PDF'}
+            {downloading === 'demand'
+              ? 'Preparing…'
+              : !profile.demandLetterShared
+                ? 'Not available yet'
+                : profile.financePending
+                  ? 'Payment details pending'
+                  : 'Download PDF'}
           </button>
         </div>
 

@@ -65,6 +65,10 @@ const MISSING_DOCUMENT_LABELS: Record<string, string> = {
   co_applicant_photo: 'Co-Applicant photo',
 };
 
+/** Our team hasn't made this plot's demand letter available on the website yet. */
+export const DEMAND_LETTER_NOT_SHARED_MESSAGE =
+  'The demand letter for this plot is not available here yet. Please contact our team for a copy.';
+
 function messageForDocumentsError(status: number, detail: unknown): string {
   if (status === 0) return 'Could not reach the server. Check your connection and try again.';
   if (status === 401) {
@@ -75,6 +79,7 @@ function messageForDocumentsError(status: number, detail: unknown): string {
   }
   if (status === 403) {
     if (detail === 'password_change_required') return 'Please set your new password first.';
+    if (detail === 'demand_letter_not_shared') return DEMAND_LETTER_NOT_SHARED_MESSAGE;
     return 'You can only upload documents for your own account.';
   }
   if (status === 409 && detail === 'booking_application_exists')
