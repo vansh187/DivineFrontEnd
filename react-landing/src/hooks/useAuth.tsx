@@ -83,8 +83,11 @@ interface AuthContextValue {
    * draft for this account from localStorage — only pass it for a deliberate,
    * user-initiated sign-out (the "Log out" menu action), never for an
    * involuntary 401/session-expired auto-logout, which would otherwise destroy
-   * an in-progress, not-yet-submitted form the visitor never chose to abandon. */
-  logout: (options?: { clearDocsCache?: boolean }) => void;
+   * an in-progress, not-yet-submitted form the visitor never chose to abandon.
+   * `userInitiated` marks the visitor's own choice to log out (a "Log out"
+   * button or the chat's "logout"): a customer's is recorded in their activity
+   * log. Leave it out for an automatic sign-out after a 401 or expiry. */
+  logout: (options?: { clearDocsCache?: boolean; userInitiated?: boolean }) => void;
   isModalOpen: boolean;
   modalMode: ModalMode;
   modalRole: Role;
@@ -211,7 +214,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // they don't linger in localStorage on a shared/public device — only requested
   // for a deliberate sign-out, never an involuntary 401 auto-logout.
   const logout = useCallback(
-    (options?: { clearDocsCache?: boolean }) => {
+    (options?: { clearDocsCache?: boolean; userInitiated?: boolean }) => {
+      // Sent before the token is deleted, but never waited for: the token goes
+      // whatever the server says. An expired token can't be recorded (401).
+      if (options?.userInitiated && session?.role === 'customer' && !isTokenExpired(session.token)) {
+        authApi.recordCustomerLogout(session.token);
+      }
       if (options?.clearDocsCache && session) {
         if (session.role === 'broker') clearBrokerDocsCache(session.email);
         else clearCustomerDocsCache(session.email);

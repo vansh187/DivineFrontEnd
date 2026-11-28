@@ -82,7 +82,7 @@ export function ForcePasswordChange() {
         {error && <p className="mt-3 text-sm text-terracotta" role="alert">{error}</p>}
 
         <div className="mt-5 flex items-center justify-between gap-3">
-          <button type="button" onClick={() => logout()} disabled={busy}
+          <button type="button" onClick={() => logout({ userInitiated: true })} disabled={busy}
                   className="text-xs font-semibold text-ink-muted hover:text-ink disabled:opacity-60">
             Log out
           </button>

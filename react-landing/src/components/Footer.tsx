@@ -75,7 +75,7 @@ export function Footer() {
                 <li>
                   <button
                     type="button"
-                    onClick={() => logout({ clearDocsCache: true })}
+                    onClick={() => logout({ clearDocsCache: true, userInitiated: true })}
                     className="text-sm text-white/70 transition-colors hover:text-terracotta-light"
                   >
                     Log out

@@ -213,6 +213,22 @@ export async function authedRequest<T>(
   return data as T;
 }
 
+/** Tells the API a customer is signing out, so it appears in their activity log
+ * (POST /customer/logout). Best effort and never throws: tokens can't be revoked
+ * on the server, so the caller deletes its own token straight away, whatever this
+ * returns. `keepalive` lets the request finish even if the page navigates away. */
+export function recordCustomerLogout(token: string): void {
+  try {
+    fetch(`${API_BASE_URL}/customer/logout`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    // fetch unavailable or refused synchronously - signing out still goes ahead.
+  }
+}
+
 export function decodeJwtClaims(token: string): JwtClaims | null {
   try {
     const payload = token.split('.')[1];
