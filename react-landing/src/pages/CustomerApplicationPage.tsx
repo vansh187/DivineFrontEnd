@@ -2002,8 +2002,12 @@ export function CustomerApplicationPage() {
               <div>
                 <p className="font-semibold text-ink">Plot booking payment</p>
                 <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                  The booking amount is the first instalment of the payment plan chosen on the Pricing page. Online payment is temporarily unavailable while the payment gateway dashboard is being confirmed. Record cash here, confirm a cheque or NEFT / RTGS payment, or enter demand draft details on the &ldquo;Fill application form&rdquo;
-                  page. PDF generation unlocks once any of these is done.
+                  The booking amount is the first instalment of the payment plan chosen on the Pricing page.{' '}
+                  {ONLINE_PAYMENTS_ENABLED
+                    ? 'Pay online with Razorpay, record cash here, confirm a cheque or NEFT / RTGS payment,'
+                    : 'Online payment is temporarily unavailable while the payment gateway dashboard is being confirmed. Record cash here, confirm a cheque or NEFT / RTGS payment,'}{' '}
+                  or enter demand draft details on the &ldquo;Fill application form&rdquo; page. PDF generation unlocks
+                  once any of these is done.
                 </p>
               </div>
               <span
@@ -2091,11 +2095,15 @@ export function CustomerApplicationPage() {
                 </div>
                 <div className="grid gap-4 md:grid-cols-3">
                   <div className="rounded-lg border border-hairline bg-surface p-4">
-                    <p className="text-xs font-semibold text-ink">Online payment temporarily unavailable</p>
+                    <p className="text-xs font-semibold text-ink">
+                      {ONLINE_PAYMENTS_ENABLED ? 'Online payment' : 'Online payment temporarily unavailable'}
+                    </p>
                     <p className="mt-1 text-xs text-ink-muted">
                       {onlineAmountTooLarge
                         ? 'Online payments are limited to Rs. 1 crore. Please pay this booking amount by cash, cheque or NEFT / RTGS.'
-                        : 'Available again once the payment gateway dashboard is confirmed.'}
+                        : ONLINE_PAYMENTS_ENABLED
+                          ? 'Pay securely by UPI, debit / credit card or net banking through Razorpay.'
+                          : 'Available again once the payment gateway dashboard is confirmed.'}
                     </p>
                     <button
                       type="button"

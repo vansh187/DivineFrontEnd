@@ -962,7 +962,10 @@ export function CustomerProfilePage() {
           <h2 className="mt-2 font-display text-2xl font-bold text-ink">What you pay, and when</h2>
           <p className="mt-2 max-w-[60ch] text-sm leading-[1.65] text-ink-muted">
             Your plot cost is split across these milestones. You can pay the next instalment any time before its due
-            date — record cash, cheque or NEFT/RTGS. Online payment is temporarily unavailable while the payment gateway dashboard is being confirmed.
+            date{' '}
+            {ONLINE_PAYMENTS_ENABLED
+              ? '— pay online with Razorpay, or record cash, cheque or NEFT/RTGS.'
+              : '— record cash, cheque or NEFT/RTGS. Online payment is temporarily unavailable while the payment gateway dashboard is being confirmed.'}
           </p>
           {profile.bookingOptions.length > 1 && <div className="mt-5">{renderBookingSelector('profile-booking-payments')}</div>}
           {schedule.plan && (
