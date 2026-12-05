@@ -2,10 +2,11 @@ import { authedRequest as authedRequestBase } from './authApi';
 import { messageForPlanDetail, type BookingPlanSelection } from './paymentPlansApi';
 
 /**
- * Razorpay checkout stays off until live keys are configured on the payment server.
- * Set VITE_ONLINE_PAYMENTS_ENABLED=true at build time to turn it back on.
+ * Razorpay checkout is on now that the payment server has its keys configured
+ * (test or live mode is decided by the key the server returns with each order).
+ * Set VITE_ONLINE_PAYMENTS_ENABLED=false at build time to switch it off again.
  */
-export const ONLINE_PAYMENTS_ENABLED = import.meta.env.VITE_ONLINE_PAYMENTS_ENABLED === 'true';
+export const ONLINE_PAYMENTS_ENABLED = import.meta.env.VITE_ONLINE_PAYMENTS_ENABLED !== 'false';
 
 /** Contract with POST /payments/create-order for Razorpay Checkout. */
 export interface PaymentOrder {

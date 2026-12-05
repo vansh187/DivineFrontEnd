@@ -216,7 +216,7 @@ export function LoginMenu({ light = false }: { light?: boolean }) {
                   type="button"
                   role="menuitem"
                   onClick={() => {
-                    logout({ clearDocsCache: true });
+                    logout({ clearDocsCache: true, userInitiated: true });
                     setOpen(false);
                     // Always land on the public home page after signing out,
                     // whatever page the menu was opened from.

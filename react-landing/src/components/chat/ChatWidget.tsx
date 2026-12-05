@@ -385,7 +385,7 @@ export function ChatWidget() {
       chatInitiatedAuthChangeRef.current = true;
       pendingChatNavRef.current = null;
       pendingChatLoginRef.current = false;
-      logout({ clearDocsCache: true });
+      logout({ clearDocsCache: true, userInitiated: true });
       greetingSentRef.current = false;
       greetingInFlightRef.current = false;
       greetingRetriedSinceOpenRef.current = false;

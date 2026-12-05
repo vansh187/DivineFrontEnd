@@ -59,6 +59,9 @@ export interface CustomerBookingInfo {
   /** Plot bought offline and imported by our team before its price / payment
    * details were loaded: the letters stay unavailable until they are. */
   finance_pending?: boolean | null;
+  /** Whether our team lets the customer download this plot's demand letter here
+   * (set per plot in the admin panel). Anything but true: the button is disabled. */
+  demand_letter_on_website?: boolean | null;
   /** Full plot address, e.g. "Plot No -C61, Suraksha Enclave Sec-15, ...". */
   plot_address?: string | null;
   applicant_name?: string | null;
