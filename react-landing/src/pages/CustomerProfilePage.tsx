@@ -35,7 +35,6 @@ import {
 import { ApiError } from '../services/authApi';
 import {
   downloadBlob,
-  generateAllotmentLetterPdf,
   generateDemandLetterPdf,
   PAYMENT_SCHEDULE,
   type ProfilePdfInput,
@@ -43,7 +42,9 @@ import {
 import { blobToDataUrl } from '../services/applicationPdf';
 import { downloadPdfBlob, generatePaymentReceiptPdf } from '../services/applicationPdf';
 import {
+  ALLOTMENT_LETTER_NOT_SHARED_MESSAGE,
   DEMAND_LETTER_NOT_SHARED_MESSAGE,
+  fetchAllotmentLetterPdf,
   fetchDemandLetterPdf,
   getDocument,
   getLatestDocumentByType,
@@ -82,6 +83,17 @@ function MilestoneStatusPill({ status }: { status: MilestoneStatus }) {
 }
 
 /** First non-empty trimmed string, or '' when none. */
+/** The booking-application document of this plot's own record, or null when it has none. */
+function ownDocumentId(booking?: CustomerBookingInfo | null): string | null {
+  return firstText(booking?.document_id, booking?.backend_document_id) || null;
+}
+
+/** "Divine-Vision-Allotment-Letter-C61.pdf": each plot's letter under its own name. */
+function allotmentLetterFilename(unitNumber?: string | null): string {
+  const unit = (unitNumber ?? '').trim().replace(/[^A-Za-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+  return unit ? `Divine-Vision-Allotment-Letter-${unit}.pdf` : 'Divine-Vision-Allotment-Letter.pdf';
+}
+
 function firstText(...values: Array<string | null | undefined>): string {
   for (const value of values) {
     const trimmed = (value ?? '').trim();
@@ -587,6 +599,11 @@ export function CustomerProfilePage() {
       // may be older than our team's last change.
       demandLetterShared:
         (remoteBookings.length ? selectedBooking : legacyBooking)?.demand_letter_on_website === true,
+      allotmentLetterShared:
+        (remoteBookings.length ? selectedBooking : legacyBooking)?.allotment_letter_on_website === true,
+      // The allotment letter comes only from the server, for the record that setting belongs to:
+      // never a booking id or an application id remembered in this browser.
+      allotmentDocumentId: ownDocumentId(remoteBookings.length ? selectedBooking : legacyBooking),
     };
   }, [session, remote, remoteBookings, visibleBookings, selectedBookingKey, photoVersion]);
 
@@ -706,7 +723,8 @@ export function CustomerProfilePage() {
     setDownloading(kind);
     setError('');
     try {
-      if (profile.financePending) {
+      // The allotment letter has no prices on it: our team can issue it before they are loaded.
+      if (profile.financePending && kind !== 'allotment') {
         setError(kind === 'application'
           ? 'The application form for this plot is kept at our office. Please contact us for a copy.'
           : FINANCE_PENDING_MESSAGE);
@@ -727,8 +745,24 @@ export function CustomerProfilePage() {
       }
 
       if (kind === 'allotment') {
-        const blob = await generateAllotmentLetterPdf(profile.pdfInput);
-        downloadBlob(blob, 'Divine-Vision-Allotment-Letter.pdf');
+        // Only the server's letter, and only once our team shows it for this plot:
+        // it carries the date it was issued and the plot's own payment plan.
+        if (!profile.allotmentLetterShared || !profile.allotmentDocumentId) {
+          setError(ALLOTMENT_LETTER_NOT_SHARED_MESSAGE);
+          return;
+        }
+        try {
+          const blob = await fetchAllotmentLetterPdf(session.token, profile.allotmentDocumentId);
+          downloadBlob(blob, allotmentLetterFilename(profile.selectedBooking?.unit_number));
+        } catch (err) {
+          if (err instanceof ApiError && err.status === 401) {
+            logout();
+            openModal('signin', 'customer');
+            return;
+          }
+          // Includes allotment_letter_not_shared: our team hid it after the page loaded.
+          setError(err instanceof ApiError ? err.message : 'Could not download the allotment letter. Please try again.');
+        }
         return;
       }
 
@@ -1242,16 +1276,20 @@ export function CustomerProfilePage() {
           <IconBadge icon={<FileIcon />} accent="green" interactive />
           <h3 className="mt-4 font-display text-lg font-bold text-ink">Allotment letter</h3>
           <p className="mt-1.5 text-sm leading-[1.6] text-ink-muted">
-            Your provisional allotment letter for the booked plot, with the indicative payment schedule.
+            Your allotment letter for the selected plot, with its terms and payment plan.
           </p>
           <button
             type="button"
             onClick={() => handleDownload('allotment')}
-            disabled={downloading !== null || profile.financePending}
-            title={profile.financePending ? FINANCE_PENDING_MESSAGE : undefined}
+            disabled={downloading !== null || !profile.allotmentLetterShared || !profile.allotmentDocumentId}
+            title={!profile.allotmentLetterShared || !profile.allotmentDocumentId ? ALLOTMENT_LETTER_NOT_SHARED_MESSAGE : undefined}
             className="mt-4 rounded-full bg-green px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-green-soft disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {downloading === 'allotment' ? 'Preparing…' : profile.financePending ? 'Payment details pending' : 'Download PDF'}
+            {downloading === 'allotment'
+              ? 'Preparing…'
+              : !profile.allotmentLetterShared || !profile.allotmentDocumentId
+                ? 'Not available yet'
+                : 'Download PDF'}
           </button>
         </div>
 

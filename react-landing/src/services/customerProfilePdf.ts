@@ -77,7 +77,6 @@ function resolveScheduleRows(input: ProfilePdfInput): ResolvedRow[] {
 const chrome = rgb(44 / 255, 62 / 255, 80 / 255);
 const ink = rgb(0.05, 0.12, 0.16);
 const muted = rgb(0.35, 0.45, 0.5);
-const hairline = rgb(0.8, 0.85, 0.88);
 const border = rgb(0.45, 0.5, 0.54);
 
 const PAGE: [number, number] = [595.28, 841.89];
@@ -96,10 +95,6 @@ export const PAYMENT_SCHEDULE: Array<{ label: string; share: number; days: numbe
 
 function formatRs(amount: number): string {
   return `Rs. ${Math.round(amount).toLocaleString('en-IN')}`;
-}
-
-function today(): string {
-  return new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
 }
 
 function formatDate(date: Date): string {
@@ -148,14 +143,6 @@ function rupeesInWords(value: number): string {
   return `Rupees ${numberToIndianWords(value)} Only`;
 }
 
-interface Doc {
-  pdfDoc: PDFDocument;
-  page: PDFPage;
-  font: PDFFont;
-  bold: PDFFont;
-  y: number;
-}
-
 function wrap(font: PDFFont, value: string, size: number, maxWidth: number): string[] {
   const words = value.split(/\s+/);
   const lines: string[] = [];
@@ -177,118 +164,6 @@ async function toBlob(pdfDoc: PDFDocument): Promise<Blob> {
   const bytes = await pdfDoc.save();
   const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
   return new Blob([buffer], { type: 'application/pdf' });
-}
-
-/* -------------------------------------------------------------------------- */
-/*  Allotment letter                                                          */
-/* -------------------------------------------------------------------------- */
-
-async function startBrandedDoc(kicker: string, title: string): Promise<Doc> {
-  const pdfDoc = await PDFDocument.create();
-  const page = pdfDoc.addPage(PAGE);
-  const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
-  const bold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-
-  page.drawRectangle({ x: 0, y: PAGE[1] - 96, width: PAGE[0], height: 96, color: chrome });
-  page.drawText('DIVINE VISION INFRA', { x: MARGIN, y: PAGE[1] - 44, size: 16, font: bold, color: rgb(1, 1, 1) });
-  page.drawText(kicker, { x: MARGIN, y: PAGE[1] - 66, size: 9, font, color: rgb(0.85, 0.89, 0.92) });
-  page.drawText(`Issued ${today()}`, { x: MARGIN, y: PAGE[1] - 82, size: 9, font, color: rgb(0.85, 0.89, 0.92) });
-
-  const doc: Doc = { pdfDoc, page, font, bold, y: PAGE[1] - 140 };
-  doc.page.drawText(title, { x: MARGIN, y: doc.y, size: 18, font: bold, color: ink });
-  doc.y -= 28;
-  return doc;
-}
-
-function text(doc: Doc, value: string, opts: { size?: number; bold?: boolean; color?: ReturnType<typeof rgb>; gap?: number } = {}) {
-  const size = opts.size ?? 10.5;
-  doc.page.drawText(value, { x: MARGIN, y: doc.y, size, font: opts.bold ? doc.bold : doc.font, color: opts.color ?? ink });
-  doc.y -= opts.gap ?? size + 8;
-}
-
-function paragraph(doc: Doc, value: string, size = 10.5) {
-  for (const line of wrap(doc.font, value, size, PAGE[0] - MARGIN * 2)) {
-    doc.page.drawText(line, { x: MARGIN, y: doc.y, size, font: doc.font, color: ink });
-    doc.y -= size + 5;
-  }
-  doc.y -= 6;
-}
-
-function infoRow(doc: Doc, label: string, value: string) {
-  doc.page.drawText(label, { x: MARGIN, y: doc.y, size: 10, font: doc.bold, color: muted });
-  for (const line of wrap(doc.font, value || '—', 10.5, PAGE[0] - MARGIN * 2 - 150)) {
-    doc.page.drawText(line, { x: MARGIN + 150, y: doc.y, size: 10.5, font: doc.font, color: ink });
-    doc.y -= 15;
-  }
-  doc.y -= 4;
-}
-
-export async function generateAllotmentLetterPdf(input: ProfilePdfInput): Promise<Blob> {
-  const doc = await startBrandedDoc('Provisional Allotment Letter', 'Provisional Allotment Letter');
-
-  paragraph(
-    doc,
-    `Dear ${input.name || 'Applicant'}, we are pleased to confirm the provisional allotment of the residential plot detailed below in ${input.township || 'our township'}, subject to the terms and conditions of the booking application form and the Agreement for Sale.`,
-  );
-
-  text(doc, 'Allottee details', { bold: true, size: 12, gap: 20 });
-  infoRow(doc, 'Name', input.name);
-  infoRow(doc, 'Gender', input.gender);
-  infoRow(doc, 'Address', input.address);
-  infoRow(doc, 'Email', input.email);
-  infoRow(doc, 'Phone', input.phone);
-  doc.y -= 8;
-
-  text(doc, 'Plot details', { bold: true, size: 12, gap: 20 });
-  infoRow(doc, 'Township', input.township);
-  infoRow(doc, 'Plot / Unit no.', input.unitNo);
-  infoRow(doc, 'Plot area', input.plotArea);
-  infoRow(doc, 'Unit type', input.unitType);
-  infoRow(doc, 'Total consideration', input.totalAmount ? formatRs(input.totalAmount) : 'As per price list');
-  doc.y -= 12;
-
-  paragraph(
-    doc,
-    'This provisional allotment is subject to realisation of the booking amount and timely payment of all instalments as per the payment schedule. The allotment may be cancelled and earnest money forfeited as per applicable RERA rules in case of breach. This letter does not by itself create any right, title or interest in the plot until the Agreement for Sale is executed and registered.',
-    9.5,
-  );
-
-  doc.y -= 24;
-  doc.page.drawLine({ start: { x: MARGIN, y: doc.y }, end: { x: MARGIN + 180, y: doc.y }, thickness: 0.75, color: hairline });
-  doc.y -= 14;
-  text(doc, 'For Divine Vision Infra', { size: 9.5, color: muted });
-  text(doc, 'Authorised Signatory', { size: 9.5, color: muted });
-
-  // Keep the payment-milestone reference on the allotment letter.
-  doc.y -= 18;
-  text(doc, 'Indicative payment schedule', { bold: true, size: 11, gap: 16 });
-  let allotCumulative = 0;
-  resolveScheduleRows(input).forEach(({ label, amount, percentText, dueDate }) => {
-    allotCumulative += amount;
-    doc.page.drawText(percentText, { x: MARGIN, y: doc.y, size: 9, font: doc.bold, color: muted });
-    doc.page.drawText(`${label}  (by ${formatDate(dueDate)})`, { x: MARGIN + 40, y: doc.y, size: 9, font: doc.font, color: ink });
-    doc.page.drawText(amount > 0 ? formatRs(amount) : '—', {
-      x: PAGE[0] - MARGIN - 90,
-      y: doc.y,
-      size: 9,
-      font: doc.font,
-      color: ink,
-    });
-    doc.y -= 14;
-  });
-  if (input.totalAmount || allotCumulative) {
-    doc.page.drawText('Total', { x: MARGIN + 40, y: doc.y, size: 9, font: doc.bold, color: ink });
-    doc.page.drawText(formatRs(input.totalAmount ?? allotCumulative), {
-      x: PAGE[0] - MARGIN - 90,
-      y: doc.y,
-      size: 9,
-      font: doc.bold,
-      color: ink,
-    });
-    doc.y -= 14;
-  }
-
-  return toBlob(doc.pdfDoc);
 }
 
 /* -------------------------------------------------------------------------- */

@@ -65,6 +65,10 @@ const MISSING_DOCUMENT_LABELS: Record<string, string> = {
   co_applicant_photo: 'Co-Applicant photo',
 };
 
+/** Our team hasn't made this plot's allotment letter available on the website yet. */
+export const ALLOTMENT_LETTER_NOT_SHARED_MESSAGE =
+  'The allotment letter for this plot is not available here yet. Please contact our team for a copy.';
+
 /** Our team hasn't made this plot's demand letter available on the website yet. */
 export const DEMAND_LETTER_NOT_SHARED_MESSAGE =
   'The demand letter for this plot is not available here yet. Please contact our team for a copy.';
@@ -80,6 +84,7 @@ function messageForDocumentsError(status: number, detail: unknown): string {
   if (status === 403) {
     if (detail === 'password_change_required') return 'Please set your new password first.';
     if (detail === 'demand_letter_not_shared') return DEMAND_LETTER_NOT_SHARED_MESSAGE;
+    if (detail === 'allotment_letter_not_shared') return ALLOTMENT_LETTER_NOT_SHARED_MESSAGE;
     return 'You can only upload documents for your own account.';
   }
   if (status === 409 && detail === 'booking_application_exists')
@@ -282,15 +287,50 @@ async function readErrorDetail(res: Response): Promise<unknown> {
  * not-found / not-ready, rate limit, server error, empty or non-PDF body) so
  * the caller can decide whether to surface it or fall back to a local render.
  */
-export async function fetchDemandLetterPdf(token: string, documentId: string): Promise<Blob> {
+export function fetchDemandLetterPdf(token: string, documentId: string): Promise<Blob> {
+  return fetchLetterPdf(token, documentId, 'demand');
+}
+
+/**
+ * Downloads the server-rendered allotment letter for a booking-application
+ * document: `GET /documents/{id}/allotment-letter` → application/pdf. Refused
+ * (403 allotment_letter_not_shared) until our team shows it on the website.
+ * Same typed `ApiError`s as fetchDemandLetterPdf.
+ */
+export function fetchAllotmentLetterPdf(token: string, documentId: string): Promise<Blob> {
+  return fetchLetterPdf(token, documentId, 'allotment');
+}
+
+type LetterKind = 'demand' | 'allotment';
+
+/**
+ * The customer's message when a letter download fails, worded for that letter
+ * (the shared upload messages talk about saving documents, or about the demand
+ * letter only).
+ */
+function messageForLetterError(status: number, detail: unknown, letter: LetterKind): string {
+  const name = `${letter} letter`;
+  const article = letter === 'allotment' ? 'An' : 'A';
+  if (status === 400 && (detail === 'not_a_booking_application' || detail === 'wrong_document_type'))
+    return `${article} ${name} is only available for a booking application document.`;
+  if (status === 404) {
+    if (detail === 'demand_letter_not_available' || detail === 'letter_not_generated')
+      return `The ${name} is not ready for this booking yet. Please try again shortly.`;
+    return `The ${name} for this plot could not be found. Please contact our team.`;
+  }
+  if (status >= 500) return `The ${name} could not be prepared right now. Please try again shortly.`;
+  return messageForDocumentsError(status, detail);
+}
+
+async function fetchLetterPdf(token: string, documentId: string, letter: LetterKind): Promise<Blob> {
   const id = documentId?.trim();
   if (!id) {
-    throw new ApiError(400, 'document_id_required', 'This booking has not been submitted yet, so a demand letter is not available.');
+    throw new ApiError(400, 'document_id_required', `This booking has not been submitted yet, so ${letter === 'demand' ? 'a demand' : 'an allotment'} letter is not available.`);
   }
 
   let res: Response;
   try {
-    res = await fetch(`${API_BASE_URL}/documents/${encodeURIComponent(id)}/demand-letter`, {
+    res = await fetch(`${API_BASE_URL}/documents/${encodeURIComponent(id)}/${letter}-letter`, {
       method: 'GET',
       headers: { Authorization: `Bearer ${token}`, Accept: 'application/pdf' },
       redirect: 'follow',
@@ -301,14 +341,14 @@ export async function fetchDemandLetterPdf(token: string, documentId: string): P
 
   if (!res.ok) {
     const detail = await readErrorDetail(res);
-    throw new ApiError(res.status, detail, messageForDocumentsError(res.status, detail));
+    throw new ApiError(res.status, detail, messageForLetterError(res.status, detail, letter));
   }
 
   const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
   const blob = await res.blob().catch(() => null);
 
   if (!blob || blob.size === 0) {
-    throw new ApiError(502, 'empty_pdf', 'The demand letter came back empty. Please try again in a moment.');
+    throw new ApiError(502, 'empty_pdf', `The ${letter} letter came back empty. Please try again in a moment.`);
   }
   // A 200 that isn't a PDF is usually an error page or JSON that slipped through.
   if (contentType && !contentType.includes('application/pdf') && !contentType.includes('octet-stream')) {
@@ -319,7 +359,7 @@ export async function fetchDemandLetterPdf(token: string, documentId: string): P
         return null;
       }
     });
-    throw new ApiError(502, detail ?? 'unexpected_response', messageForDocumentsError(502, detail));
+    throw new ApiError(502, detail ?? 'unexpected_response', messageForLetterError(502, detail, letter));
   }
 
   return blob.type === 'application/pdf' ? blob : new Blob([blob], { type: 'application/pdf' });

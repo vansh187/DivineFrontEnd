@@ -62,6 +62,9 @@ export interface CustomerBookingInfo {
   /** Whether our team lets the customer download this plot's demand letter here
    * (set per plot in the admin panel). Anything but true: the button is disabled. */
   demand_letter_on_website?: boolean | null;
+  /** The same for its allotment letter (served by the server, dated the day our
+   * team first showed it). Anything but true: the button is disabled. */
+  allotment_letter_on_website?: boolean | null;
   /** Full plot address, e.g. "Plot No -C61, Suraksha Enclave Sec-15, ...". */
   plot_address?: string | null;
   applicant_name?: string | null;
