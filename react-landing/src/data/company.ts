@@ -5,3 +5,6 @@ export const company = {
   compliance: ['RERA'],
   locations: ['Karnal', 'Ganaur', 'Kurukshetra'],
 };
+
+/** Years since founding — rolls over on its own each new year. */
+export const yearsInOperation = new Date().getFullYear() - company.foundedYear;

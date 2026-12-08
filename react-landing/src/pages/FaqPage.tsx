@@ -72,7 +72,7 @@ export function FaqPage() {
           <button
             type="button"
             onClick={onBookVisit}
-            className="rounded-none border border-terracotta bg-terracotta px-6 py-3 text-sm font-semibold uppercase tracking-[0.04em] text-white transition-colors hover:border-white hover:bg-white hover:text-chrome"
+            className="rounded-none border border-white bg-white px-6 py-3 text-sm font-semibold uppercase tracking-[0.04em] text-chrome transition-colors hover:border-terracotta-light hover:bg-terracotta-light hover:text-chrome"
           >
             Book a site visit
           </button>

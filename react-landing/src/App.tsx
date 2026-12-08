@@ -40,6 +40,9 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ de
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage })));
 const TermsPage = lazy(() => import('./pages/TermsPage').then((m) => ({ default: m.TermsPage })));
 const FaqPage = lazy(() => import('./pages/FaqPage').then((m) => ({ default: m.FaqPage })));
+const NewsroomPage = lazy(() => import('./pages/NewsroomPage').then((m) => ({ default: m.NewsroomPage })));
+const BlogPage = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogPage })));
+const BlogPostPage = lazy(() => import('./pages/BlogPostPage').then((m) => ({ default: m.BlogPostPage })));
 
 const roleHome: Record<Role, string> = {
   customer: '/customer',
@@ -203,6 +206,9 @@ function AppRoutes() {
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
             <Route path="/terms-conditions" element={<TermsPage />} />
             <Route path="/faq" element={<FaqPage />} />
+            <Route path="/newsroom" element={<NewsroomPage />} />
+            <Route path="/blogs" element={<BlogPage />} />
+            <Route path="/blogs/:slug" element={<BlogPostPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
           <Route path="/book-plots" element={<Navigate to="/book-plot" replace />} />

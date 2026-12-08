@@ -40,6 +40,31 @@
     "description": "Answers about plot booking, payments, KYC, RERA registration and Divine Vision Infratech townships."
   },
   {
+    "path": "/newsroom",
+    "title": "Newsroom | Divine Vision Infratech",
+    "description": "Press releases, media coverage and milestones from Divine Vision Infratech townships in Ganaur and Karnal, latest first."
+  },
+  {
+    "path": "/blogs",
+    "title": "Blog | Divine Vision Infratech",
+    "description": "Buyer guides, location insights and investment advice for plotted townships along the NH-1 corridor in Ganaur and Karnal, from Divine Vision Infratech."
+  },
+  {
+    "path": "/blogs/rera-plot-checklist",
+    "title": "Buying a RERA-Approved Plot: A Checklist | Divine Vision Infratech",
+    "description": "The RERA registration, DTCP licence, layout plan, agreement and site checks worth confirming before you pay a booking amount on a plot."
+  },
+  {
+    "path": "/blogs/nh1-corridor-living",
+    "title": "Living on the NH-1 Corridor: Karnal and Ganaur | Divine Vision Infratech",
+    "description": "What daily life looks like around Ganaur and Karnal on the NH-1 corridor: the highway, rail links, schools, hospitals and what to check on a visit."
+  },
+  {
+    "path": "/blogs/plot-or-apartment",
+    "title": "Plot or Apartment? Choosing Your First Property | Divine Vision Infratech",
+    "description": "How a plot and an apartment compare on ownership, freedom to build, costs and loans when choosing a first property for your family."
+  },
+  {
     "path": "/privacy-policy",
     "title": "Privacy Policy | Divine Vision Infratech",
     "description": "Read how Divine Vision Infratech handles personal information submitted through its website and customer services."

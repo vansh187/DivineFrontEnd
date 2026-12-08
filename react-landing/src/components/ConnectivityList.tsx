@@ -17,6 +17,7 @@ export function ConnectivityList({ items, className = '' }: ConnectivityListProp
   const baseId = useId();
   const [openLabel, setOpenLabel] = useState<string | null>(null);
   const [brokenLabels, setBrokenLabels] = useState<string[]>([]);
+  const listRef = useRef<HTMLDivElement>(null);
   // Small grace period so moving the pointer from the row across to the card
   // doesn't count as "left" and close it mid-travel.
   const closeTimer = useRef<number | null>(null);
@@ -39,8 +40,26 @@ export function ConnectivityList({ items, className = '' }: ConnectivityListProp
   };
   useEffect(() => cancelClose, []);
 
+  useEffect(() => {
+    if (openLabel === null) return;
+    const dismissOutside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !listRef.current?.contains(event.target)) {
+        setOpenLabel(null);
+      }
+    };
+    const dismissOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpenLabel(null);
+    };
+    document.addEventListener('pointerdown', dismissOutside);
+    document.addEventListener('keydown', dismissOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', dismissOutside);
+      document.removeEventListener('keydown', dismissOnEscape);
+    };
+  }, [openLabel]);
+
   return (
-    <div className={`divide-y divide-hairline border-t border-hairline ${className}`}>
+    <div ref={listRef} className={`divide-y divide-hairline border-t border-hairline ${className}`}>
       {items.map((item, index) => {
         const cardId = `${baseId}-${index}`;
         const isOpen = !!item.photo && openLabel === item.label;
@@ -66,14 +85,16 @@ export function ConnectivityList({ items, className = '' }: ConnectivityListProp
               if (event.pointerType !== 'touch') scheduleClose(item.label);
             }}
           >
-            <div className="relative">
+            <div className="connectivity-target relative">
               <button
                 type="button"
-                className="group -mx-1 -my-1 flex items-center gap-1.5 rounded px-1 py-1 text-left text-sm text-ink-muted underline decoration-dotted decoration-hairline underline-offset-4 transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+                className="connectivity-trigger group -mx-1 -my-1 flex items-center gap-1.5 rounded px-1 py-1 text-left text-sm text-ink-muted underline decoration-dotted decoration-hairline underline-offset-4 transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
                 aria-expanded={isOpen}
                 aria-describedby={isOpen ? cardId : undefined}
                 onClick={() => setOpenLabel((current) => (current === item.label ? null : item.label))}
-                onFocus={() => openCard(item.label)}
+                onFocus={(event) => {
+                  if (event.currentTarget.matches(':focus-visible')) openCard(item.label);
+                }}
                 onBlur={() => scheduleClose(item.label)}
               >
                 {item.label}
@@ -98,7 +119,7 @@ export function ConnectivityList({ items, className = '' }: ConnectivityListProp
                   // past the right edge of the screen. Fixed + viewport-
                   // centered there instead; the original hover-anchored
                   // positioning is unchanged from `sm` up.
-                  className="fixed inset-x-4 top-1/2 z-30 -translate-y-1/2 overflow-hidden rounded-xl border border-hairline bg-surface shadow-[0_24px_60px_-24px_rgba(6,31,45,0.4)] sm:absolute sm:inset-x-auto sm:left-full sm:top-1/2 sm:ml-3 sm:w-64 sm:max-w-[70vw] sm:-translate-y-1/2"
+                  className="connectivity-photo-card fixed inset-x-4 top-1/2 z-30 -translate-y-1/2 overflow-hidden rounded-xl border border-hairline bg-surface shadow-[0_24px_60px_-24px_rgba(6,31,45,0.4)] sm:absolute sm:inset-x-auto sm:left-full sm:top-1/2 sm:ml-3 sm:w-64 sm:max-w-[70vw] sm:-translate-y-1/2"
                 >
                 {photoBroken ? (
                   <div className="flex h-32 w-full items-center justify-center bg-bg text-xs font-medium text-ink-muted/70">

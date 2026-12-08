@@ -1,0 +1,319 @@
+/* Blog: the article grid (/blogs and "More from the blog") and the article
+   page (/blogs/<slug>). The page frame, heading and tabs come from
+   listing.css; the stretched card link from press.css. */
+
+/* Keeps terms like "NH-1" on one line. */
+.au-nowrap {
+  white-space: nowrap;
+}
+
+/* Article cards: a short, wide photo, then the text */
+.au-bl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.au-bl-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--au-line);
+  border-radius: 14px;
+  background: #fff;
+  transition:
+    transform 0.35s,
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+.au-bl-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(201, 164, 92, 0.55);
+  box-shadow: 0 18px 40px -26px rgba(7, 27, 67, 0.4);
+}
+.au-bl-media {
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+  background: var(--au-sand);
+}
+.au-bl-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+.au-bl-card:hover .au-bl-media img {
+  transform: scale(1.04);
+}
+.au-bl-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 20px 16px;
+}
+.au-bl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 7px;
+  font: 600 10px/1.3 var(--au-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--au-soft);
+}
+.au-bl-cat {
+  font-weight: 700;
+  color: var(--au-gold-d);
+}
+.au-bl-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font: 500 1.18rem/1.3 var(--au-serif);
+  color: var(--au-navy);
+}
+.au-bl-excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font: 400 13.5px/1.6 var(--au-sans);
+  color: var(--au-soft);
+}
+.au-bl-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--au-line);
+  font: 600 10px var(--au-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--au-soft);
+}
+.au-bl-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--au-blue);
+}
+.au-bl-more svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.3s;
+}
+.au-bl-card:hover .au-bl-more svg {
+  transform: translateX(3px);
+}
+.au-bl-body > .au-bl-excerpt {
+  margin-bottom: 4px;
+}
+
+/* Article page */
+.au-article-col {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.au-article-top {
+  margin-bottom: 28px;
+}
+.au-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 11px var(--au-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--au-soft);
+}
+.au-crumbs a {
+  color: var(--au-soft);
+  transition: color 0.25s;
+}
+.au-crumbs a:hover {
+  color: var(--au-navy);
+}
+.au-crumbs a:last-child {
+  color: var(--au-gold-d);
+}
+.au-article-cat {
+  font: 700 11px var(--au-sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--au-gold-d);
+}
+.au-article-h1 {
+  margin: 12px 0 16px;
+  font: 400 clamp(32px, 4vw, 48px) / 1.12 var(--au-serif);
+  color: var(--au-navy);
+  text-wrap: balance;
+}
+.au-article-col > .au-text-link {
+  margin-top: 8px;
+}
+.au-article-media {
+  aspect-ratio: 2 / 1;
+  margin: 28px 0 32px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--au-sand);
+}
+.au-article-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Article text */
+.au-prose {
+  font: 400 16.5px/1.85 var(--au-sans);
+  color: var(--au-ink);
+}
+.au-prose > * + * {
+  margin-top: 18px;
+}
+.au-prose p,
+.au-prose li {
+  /* Justified, like the paragraphs on the home page. */
+  text-align: justify;
+  text-justify: inter-word;
+}
+.au-prose h2 {
+  margin-top: 40px;
+  font: 500 clamp(1.45rem, 2.2vw, 1.8rem) / 1.25 var(--au-serif);
+  color: var(--au-navy);
+}
+.au-prose h2 + * {
+  margin-top: 12px;
+}
+.au-prose ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.au-prose li {
+  position: relative;
+  padding-left: 26px;
+}
+.au-prose li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.92em;
+  width: 14px;
+  height: 1px;
+  background: var(--au-gold);
+}
+.au-article-cta {
+  margin-top: 44px;
+}
+
+/* More from the blog: in the same column as the article, two cards across. */
+.au-article-more {
+  max-width: 760px;
+  margin-right: auto;
+  margin-left: auto;
+  margin-top: clamp(56px, 7vw, 88px);
+  padding-top: clamp(40px, 5vw, 56px);
+  border-top: 1px solid var(--au-line);
+}
+.au-article-more-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.au-article-more-head h2 {
+  font: 400 clamp(28px, 2.8vw, 38px) / 1.08 var(--au-serif);
+  color: var(--au-navy);
+}
+.au-article-more-head h2 em {
+  font-style: italic;
+  color: var(--au-gold-d);
+}
+.au-article-more-head .au-text-link {
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+@media (min-width: 601px) {
+  .au-article-more .au-bl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .au-bl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phones: a compact row, small photo beside the text. */
+@media (max-width: 600px) {
+  .au-bl-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .au-bl-card {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .au-bl-media {
+    aspect-ratio: 1;
+    border-radius: 8px;
+  }
+  .au-bl-body {
+    gap: 6px;
+    padding: 0;
+  }
+  .au-bl-title {
+    font-size: 1.05rem;
+  }
+  .au-bl-excerpt,
+  .au-bl-foot {
+    display: none;
+  }
+  .au-article-media {
+    aspect-ratio: 16 / 9;
+    margin: 22px 0 24px;
+    border-radius: 12px;
+  }
+  .au-prose {
+    font-size: 15.5px;
+    line-height: 1.8;
+  }
+  /* Short phone lines: hyphenate long words so justified text has no wide gaps. */
+  .au-prose p,
+  .au-prose li {
+    hyphens: auto;
+  }
+  .au-article-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .au-article-more-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .au-bl-card,
+  .au-bl-media img,
+  .au-bl-more svg {
+    transition: none;
+  }
+  .au-bl-card:hover,
+  .au-bl-card:hover .au-bl-media img {
+    transform: none;
+  }
+}

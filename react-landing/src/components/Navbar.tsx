@@ -1,117 +1,112 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useScrolled } from '../hooks/useScrolled';
-import { navLinks } from '../data/navigation';
+import { projectMenuLinks } from '../data/navigation';
 import { prefetchRouteAssets } from '../utils/routePreload';
+import { scrollToSection } from '../utils/scrollToSection';
 import { LoginMenu } from './LoginMenu';
 import { DivineVisionLogo } from './DivineVisionLogo';
+import { FullScreenMenu } from './FullScreenMenu';
 
 type NavbarProps = {
   onBookVisit?: () => void;
+  /** Home page only: the bar sits transparent over the beige page until scrolled. */
   transparentOnTop?: boolean;
 };
 
+function ChevronDown() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
+function PhoneIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z" />
+    </svg>
+  );
+}
+
 export function Navbar({ onBookVisit, transparentOnTop = false }: NavbarProps) {
   const { pathname } = useLocation();
-  const scrolled = useScrolled(50);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const glass = transparentOnTop && !scrolled;
-  const links = pathname === '/' ? navLinks : [{ label: 'Home', href: '/' }, ...navLinks];
+  const scrolled = useScrolled(30);
+  const solid = !transparentOnTop || scrolled;
+  const [menuOpen, setMenuOpen] = useState(false);
+  const burgerRef = useRef<HTMLButtonElement>(null);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
 
-  // transparentOnTop flips instantly with the route (home vs. every other
-  // page), not gradually like the scroll-driven glass effect - without this,
-  // `transition-all` animates a colour flash across the whole bar on every
-  // navigation. Suppress the transition for one frame right after the
-  // pathname changes; scroll-driven changes still fade normally.
-  const [skipTransition, setSkipTransition] = useState(false);
-  const prevPathname = useRef(pathname);
-  useLayoutEffect(() => {
-    if (prevPathname.current === pathname) return;
-    prevPathname.current = pathname;
-    setSkipTransition(true);
-    const id = requestAnimationFrame(() => setSkipTransition(false));
-    return () => cancelAnimationFrame(id);
+  // A route change (from any link, including the menu's own) always closes it.
+  useEffect(() => {
+    setMenuOpen(false);
   }, [pathname]);
 
   return (
-    <nav
-      className={`fixed inset-x-0 top-0 z-[90] flex min-w-0 items-center justify-between gap-2 border-b px-3 py-3 sm:gap-3 sm:px-10 sm:py-4 ${
-        skipTransition ? '' : 'transition-all duration-300'
-      } ${
-        glass
-          ? 'border-transparent bg-transparent text-white shadow-none'
-          : 'border-hairline bg-bg/94 text-ink shadow-none backdrop-blur-xl'
-      }`}
-    >
-      <Link
-        to="/"
-        aria-label="Divine Vision home"
-        className="shrink-0 text-current"
-      >
-        <DivineVisionLogo />
-      </Link>
+    <>
+      <header className={`au-gh${solid ? ' is-solid' : ''}`}>
+        <div className="au-gh-in">
+          <Link to="/" aria-label="Divine Vision home" className="au-gh-logo">
+            <DivineVisionLogo />
+          </Link>
 
-      <div className="flex min-w-0 items-center gap-2 sm:gap-7">
-        <div className="hidden gap-6 sm:flex">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              to={link.href}
-              onMouseEnter={() => prefetchRouteAssets(link.href)}
-              onFocus={() => prefetchRouteAssets(link.href)}
-              onTouchStart={() => prefetchRouteAssets(link.href)}
-              className={`text-xs transition-colors hover:text-terracotta ${glass ? 'text-white/85' : 'text-ink/85'}`}
+          <nav className="au-gh-links" aria-label="Primary">
+            <div className="au-gh-dd">
+              <button type="button" aria-haspopup="true">
+                <span>Our Projects</span> <ChevronDown />
+              </button>
+              <div className="au-gh-drop">
+                {projectMenuLinks.map((link) => {
+                  const [path, section] = link.href.split('#');
+                  const route = path || '/';
+                  return (
+                    <Link
+                      key={link.href}
+                      to={link.href}
+                      onMouseEnter={() => prefetchRouteAssets(route)}
+                      onFocus={() => prefetchRouteAssets(route)}
+                      onClick={(event) => {
+                        // Drop focus so :focus-within doesn't hold the panel open after navigating.
+                        event.currentTarget.blur();
+                        // Already on the page: scroll smoothly instead of jumping.
+                        if (section && route === pathname && scrollToSection(section)) event.preventDefault();
+                      }}
+                    >
+                      <b>{link.label}</b>
+                      <small>{link.note}</small>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+
+            <button type="button" className="au-gh-link" onClick={onBookVisit}>
+              <PhoneIcon />
+              <span>Get In Touch</span>
+            </button>
+
+            <span className="au-gh-tools">
+              <LoginMenu />
+            </span>
+
+            <button
+              ref={burgerRef}
+              type="button"
+              className="au-gh-burger"
+              aria-label="Open menu"
+              aria-expanded={menuOpen}
+              aria-controls="au-fm"
+              onClick={() => setMenuOpen(true)}
             >
-              {link.label}
-            </Link>
-          ))}
+              <i />
+              <i />
+            </button>
+          </nav>
         </div>
+      </header>
 
-        <LoginMenu light={glass} />
-
-        <button
-          type="button"
-          onClick={onBookVisit}
-          className={`shrink-0 rounded-none border px-3 py-2 text-[11px] font-semibold tracking-[0.04em] uppercase transition-all duration-200 hover:bg-terracotta hover:border-terracotta hover:text-white max-[360px]:hidden sm:px-5 sm:py-2.5 sm:text-xs ${
-            glass ? 'border-white text-white' : 'border-ink text-ink'
-          }`}
-        >
-          <span className="sm:hidden">Visit</span>
-          <span className="hidden sm:inline">Book a site visit</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setMobileOpen((value) => !value)}
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={mobileOpen}
-          className={`flex h-9 w-9 shrink-0 flex-col items-center justify-center gap-1.5 border transition-colors sm:hidden ${
-            glass ? 'border-white/15 bg-white/8 text-white hover:bg-white/12' : 'border-ink/15 bg-ink/6 text-ink hover:bg-ink/10'
-          }`}
-        >
-          <span className="h-0.5 w-4 bg-current" />
-          <span className="h-0.5 w-4 bg-current" />
-          <span className="h-0.5 w-4 bg-current" />
-        </button>
-      </div>
-
-      {mobileOpen ? (
-        <div className="absolute inset-x-4 top-[calc(100%+8px)] rounded-xl border border-white/10 bg-chrome px-4 py-3 shadow-[0_18px_44px_-22px_rgba(0,0,0,0.75)] sm:hidden">
-          <div className="flex flex-col gap-2">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                to={link.href}
-                onClick={() => setMobileOpen(false)}
-                onTouchStart={() => prefetchRouteAssets(link.href)}
-                className="rounded-lg px-2 py-2 text-sm font-semibold text-white/82 transition-colors hover:bg-white/8 hover:text-terracotta-light"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        </div>
-      ) : null}
-    </nav>
+      <FullScreenMenu open={menuOpen} onClose={closeMenu} onBookVisit={onBookVisit} returnFocusRef={burgerRef} />
+    </>
   );
 }

@@ -1,27 +1,49 @@
 @import 'tailwindcss';
-@import '@fontsource/oswald/latin-700.css';
-@import '@fontsource/lato/latin-300.css';
-@import '@fontsource/lato/latin-400.css';
-@import '@fontsource/lato/latin-700.css';
+@import './styles/aurum.css';
+@import '@fontsource/cormorant-garamond/latin-400.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/cormorant-garamond/latin-700.css';
+@import '@fontsource/cormorant-garamond/latin-400-italic.css';
+@import '@fontsource/cormorant-garamond/latin-500-italic.css';
+@import '@fontsource/manrope/latin-300.css';
+@import '@fontsource/manrope/latin-400.css';
+@import '@fontsource/manrope/latin-500.css';
+@import '@fontsource/manrope/latin-600.css';
+@import '@fontsource/manrope/latin-700.css';
 
 @theme inline {
-  /* Guardian of Trust brand system — Trust Navy, Concrete Grey, Safety Orange. */
-  --color-bg: #f7f8f9;
-  --color-surface: #ffffff;
-  --color-chrome: #2c3e50;
-  --color-concrete-grey: #95a5a6;
-  --color-ink: #2c3e50;
-  --color-ink-muted: #5c6b74;
-  --color-green: #2c3e50;
-  --color-green-soft: #34495e;
-  --color-terracotta: #e67e22;
-  --color-terracotta-light: #f0a860;
-  --color-safety-orange: #e67e22;
-  --color-hairline: #d7dde0;
-  --color-hairline-dark: rgba(255, 255, 255, 0.22);
+  /* Aurum Signature brand system (2026 rebrand) — deep navy, champagne gold,
+     warm beige. The legacy token names (green, terracotta, chrome …) are kept
+     and remapped so every existing page and dashboard picks up the new
+     palette without per-component rewrites. */
+  --color-navy: #071b43;
+  --color-navy-soft: #1e2c4f;
+  --color-gold: #c9a45c;
+  --color-gold-deep: #a8743f;
+  --color-beige: #f7f3eb;
+  --color-ivory: #fbf9f4;
+  --color-sand: #efe6d6;
 
-  --font-display: 'Oswald', sans-serif;
-  --font-sans: 'Lato', sans-serif;
+  --color-bg: #f7f3eb;
+  --color-surface: #ffffff;
+  --color-chrome: #071b43;
+  --color-concrete-grey: #9aa0ae;
+  --color-ink: #071b43;
+  --color-ink-muted: #5a6580;
+  --color-green: #071b43;
+  --color-green-soft: #1e2c4f;
+  /* Accent for labels, links and hovers: a lifted brand blue. Gold is reserved
+     for subtle highlights (terracotta-light / gold). */
+  --color-blue: #1f3f7a;
+  --color-terracotta: #1f3f7a;
+  --color-terracotta-light: #c9a45c;
+  --color-safety-orange: #c9a45c;
+  --color-hairline: #e3dccf;
+  --color-hairline-dark: rgba(255, 255, 255, 0.18);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Manrope', system-ui, sans-serif;
 }
 
 :root {
@@ -43,7 +65,10 @@ html {
 body {
   width: 100%;
   min-width: 0;
-  overflow-x: hidden;
+  /* clip, not hidden: `hidden` on both html and body turns body into its own
+     scroll container, which silently breaks every position: sticky element
+     (the home project stack, the legal pages' contents panel). */
+  overflow-x: clip;
   background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
@@ -59,7 +84,7 @@ svg {
 }
 
 ::selection {
-  background: var(--color-green);
+  background: var(--color-navy);
   color: #fff;
 }
 
@@ -68,11 +93,11 @@ svg {
 }
 
 /* Themed scrollbar for scrollable panels (e.g. the auth modal) that should
-   match the Guardian of Trust palette instead of the browser default — a
+   match the Aurum brand palette instead of the browser default — a
    slim floating pill rather than a solid blocky bar. */
 .themed-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(230, 126, 34, 0.55) transparent;
+  scrollbar-color: rgba(7, 27, 67, 0.28) transparent;
 }
 
 .themed-scrollbar::-webkit-scrollbar {
@@ -84,23 +109,23 @@ svg {
 }
 
 .themed-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(230, 126, 34, 0.45);
+  background: rgba(7, 27, 67, 0.22);
   border-radius: 999px;
 }
 
 .themed-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(230, 126, 34, 0.85);
+  background: rgba(31, 63, 122, 0.7);
 }
 
 .themed-scrollbar::-webkit-scrollbar-thumb:hover {
   background: var(--color-chrome);
 }
 
-/* Horizontal scrollbar for the stories strip: a slim orange pill on a faint
+/* Horizontal scrollbar for the stories strip: a slim light pill on a faint
    track, sized to sit under the avatars on the dark card. */
 .stories-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(230, 126, 34, 0.75) rgba(255, 255, 255, 0.1);
+  scrollbar-color: rgba(255, 255, 255, 0.55) rgba(255, 255, 255, 0.1);
 }
 
 .stories-scrollbar::-webkit-scrollbar {
@@ -113,12 +138,12 @@ svg {
 }
 
 .stories-scrollbar::-webkit-scrollbar-thumb {
-  background: linear-gradient(90deg, #e67e22, #f0a860);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.75));
   border-radius: 999px;
 }
 
 .stories-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #f0a860;
+  background: rgba(255, 255, 255, 0.85);
 }
 
 /* Plain-document typography for the Privacy Policy / Terms & Conditions
@@ -157,11 +182,11 @@ svg {
   color: var(--color-ink);
 }
 
-/* Guardian labels use Lato, uppercase spacing, and solid weight. */
+/* Eyebrow labels: Manrope, wide uppercase tracking. */
 .eyebrow-label {
   font-family: var(--font-sans);
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -186,7 +211,7 @@ svg {
   border-radius: 50%;
   background: var(--color-green);
   border: 3px solid #fff;
-  box-shadow: 0 2px 8px rgba(44, 62, 80, 0.35);
+  box-shadow: 0 2px 8px rgba(7, 27, 67, 0.35);
   cursor: pointer;
 }
 
@@ -196,7 +221,7 @@ svg {
   border-radius: 50%;
   background: var(--color-green);
   border: 3px solid #fff;
-  box-shadow: 0 2px 8px rgba(44, 62, 80, 0.35);
+  box-shadow: 0 2px 8px rgba(7, 27, 67, 0.35);
   cursor: pointer;
 }
 

@@ -405,7 +405,7 @@ export function AuthModal() {
 
           <div className="relative z-10 flex h-full flex-col justify-between p-6 sm:p-8">
             <div className="text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]">
-              <DivineVisionLogo />
+              <DivineVisionLogo variant="menu" light />
             </div>
 
             <div className="hidden sm:block">

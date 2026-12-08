@@ -139,12 +139,20 @@ export function LoginMenu({ light = false }: { light?: boolean }) {
     <div className="relative" ref={rootRef}>
       <button
         type="button"
-        className={`inline-flex items-center gap-1.5 text-xs transition-colors hover:text-terracotta ${light ? 'text-white/85' : 'text-ink/85'}`}
+        className={`au-gh-pill ${light ? '!border-white/40 !bg-white/10 !text-white' : ''}`}
         aria-haspopup="menu"
         aria-expanded={open}
+        aria-label={session ? `Account menu for ${getDisplayName(session)}` : 'Login menu'}
         onClick={() => setOpen((prev) => !prev)}
       >
-        <span className="max-w-[110px] truncate">{label}</span>
+        {session ? (
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-full bg-chrome text-[11px] font-bold text-white">
+            {profilePhoto ? <img src={profilePhoto} alt="" className="h-full w-full object-cover" /> : initial}
+          </span>
+        ) : (
+          <ProfileIcon />
+        )}
+        <span className="max-w-[110px] truncate max-[420px]:hidden">{label}</span>
         <svg
           viewBox="0 0 10 6"
           aria-hidden="true"
@@ -171,7 +179,7 @@ export function LoginMenu({ light = false }: { light?: boolean }) {
           // anchored via `right-0` to the trigger ran off the left edge of
           // the screen. From `sm` up there's enough room for the original,
           // trigger-anchored positioning.
-          className={`fixed inset-x-4 top-16 z-20 overflow-hidden rounded-2xl border border-hairline bg-surface shadow-[0_30px_70px_-20px_rgba(19,21,17,0.35)] transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+16px)] sm:w-[280px] ${
+          className={`fixed inset-x-4 top-[72px] z-20 overflow-hidden rounded-2xl border border-hairline bg-surface shadow-[0_30px_70px_-20px_rgba(19,21,17,0.35)] transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+16px)] sm:w-[280px] ${
             entered ? 'translate-y-0 scale-100 opacity-100' : '-translate-y-1 scale-[0.97] opacity-0'
           }`}
         >

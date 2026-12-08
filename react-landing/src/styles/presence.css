@@ -1,0 +1,147 @@
+/* Our Growing Industry Presence: three category cards above the footer. */
+.au-presence {
+  padding: clamp(56px, 7vw, 88px) 0 clamp(64px, 8vw, 96px);
+  border-top: 1px solid var(--au-line);
+  background: var(--au-ivory);
+  scroll-margin-top: 92px;
+}
+.au-presence-heading {
+  max-width: 720px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+.au-presence-heading .au-h2 {
+  margin-top: 0;
+  font-size: clamp(32px, 3.4vw, 46px);
+  line-height: 1.08;
+}
+.au-presence-heading > p {
+  margin-top: 14px;
+  font: 400 1rem/1.6 var(--au-sans);
+  color: var(--au-soft);
+}
+
+.au-presence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.au-presence-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 28px 24px;
+  border: 1px solid var(--au-line);
+  border-radius: 16px;
+  background: #fff;
+  transition: transform 0.35s var(--au-ease), box-shadow 0.35s var(--au-ease), border-color 0.35s var(--au-ease);
+}
+.au-presence-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 28px;
+  width: 40px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--au-gold);
+}
+.au-presence-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(201, 164, 92, 0.45);
+  box-shadow: 0 18px 40px -24px rgba(7, 27, 67, 0.3);
+}
+.au-presence-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.au-presence-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  background: var(--au-navy);
+  color: #dfc18b;
+}
+.au-presence-num {
+  font: 400 2rem/1 var(--au-serif);
+  color: rgba(201, 164, 92, 0.55);
+}
+.au-presence-card h3 {
+  margin-top: 22px;
+  font: 500 1.625rem/1.15 var(--au-serif);
+  color: var(--au-navy);
+}
+.au-presence-summary {
+  margin-top: 8px;
+  font: 400 0.875rem/1.6 var(--au-sans);
+  color: var(--au-soft);
+}
+.au-presence-card ul {
+  margin-top: 20px;
+  border-top: 1px solid var(--au-line);
+}
+.au-presence-card li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--au-line);
+}
+.au-presence-card li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.au-presence-card time {
+  font: 600 0.6875rem/1.4 var(--au-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--au-gold-d);
+}
+.au-presence-card strong {
+  font: 500 1.125rem/1.3 var(--au-serif);
+  color: var(--au-navy);
+}
+.au-presence-card strong a {
+  color: inherit;
+}
+.au-presence-card strong a:hover {
+  color: var(--au-blue);
+}
+.au-presence-card strong a:focus-visible {
+  outline: 2px solid var(--au-gold);
+  outline-offset: 3px;
+}
+.au-presence-card li > span {
+  font: 500 0.75rem/1.4 var(--au-sans);
+  color: var(--au-blue);
+}
+
+@media (max-width: 980px) {
+  .au-presence-grid {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 640px) {
+  .au-presence {
+    padding: 48px 0 64px;
+  }
+  .au-presence-heading {
+    margin-bottom: 28px;
+  }
+  .au-presence-card {
+    padding: 24px 20px 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .au-presence-card {
+    transition: none;
+  }
+  .au-presence-card:hover {
+    transform: none;
+  }
+}

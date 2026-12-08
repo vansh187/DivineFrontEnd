@@ -16,7 +16,7 @@ export const brochures = {
   },
   divineVision: {
     id: 'divine-vision',
-    label: 'Divine Vision Portfolio',
+    label: 'Divine Vision Corporate Portfolio',
     meta: 'The complete group brochure — every township',
     href: '/brochures/divine-vision-portfolio.pdf',
     fileName: 'Divine-Vision-Group-Portfolio.pdf',
@@ -30,7 +30,13 @@ export const brochures = {
   },
 } as const satisfies Record<string, Brochure>;
 
-export const brochureList: Brochure[] = Object.values(brochures);
+/** The home page "Download brochure" menu, in this order: the corporate
+ *  portfolio first, then each township. */
+export const brochureList: Brochure[] = [
+  brochures.divineVision,
+  brochures.surakshaEnclave,
+  brochures.opsDivineGreens,
+];
 
 export const brochureByTownshipId: Record<string, Brochure> = {
   'suraksha-enclave': brochures.surakshaEnclave,

@@ -8,8 +8,7 @@ import { CloseIcon } from './icons/ChatIcons';
 import type { AgentMessageVariant, ChatButton, ChatMessage, PlotListItem } from '../../hooks/useChatSession';
 import { PlotIntelligencePanel } from './PlotIntelligencePanel';
 import { ErrorBoundary } from '../ErrorBoundary';
-
-const chatbotIcon = '/brand/chatbot-arch-icon-small.jpg';
+import { DivineAssistOrb } from './DivineAssistOrb';
 
 function PlotIntelligenceFallback({ onBack }: { onBack: () => void }) {
   return (
@@ -122,13 +121,9 @@ export function ChatWindow({
       className="flex h-[min(84svh,700px)] w-[min(calc(100dvw-24px),400px)] flex-col overflow-hidden rounded-2xl border border-green/15 bg-surface shadow-[0_24px_70px_-28px_rgba(6,31,45,0.46)] sm:h-[min(80vh,720px)] sm:w-[min(calc(100vw-40px),420px)] sm:rounded-3xl"
     >
       <div className="flex items-center gap-3 bg-chrome px-4 py-3 text-white">
-        <img
-          src={chatbotIcon}
-          alt=""
-          className="h-10 w-10 rounded-full border border-terracotta-light/40 object-cover shadow-[0_0_22px_rgba(242,163,92,0.35)]"
-        />
+        <DivineAssistOrb size={40} />
         <div className="min-w-0">
-          <p className="text-sm font-bold leading-tight">Divine Assistant</p>
+          <p className="text-sm font-bold leading-tight">Divine Assist</p>
           <p className="text-xs text-white/72">Property guidance</p>
         </div>
         <button

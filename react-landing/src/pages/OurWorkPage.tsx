@@ -76,8 +76,8 @@ export function OurWorkPage() {
             hero video, so "Our Work" reads as a flagship page, not a folder
             of thumbnails. */}
         <section className="relative overflow-hidden bg-chrome px-4 pb-16 pt-28 sm:px-10 sm:pb-20 sm:pt-32">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_15%_10%,rgba(230,126,34,0.16),transparent_58%)]" />
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_50%_at_100%_100%,rgba(230,126,34,0.1),transparent_60%)]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_15%_10%,rgba(201,164,92,0.16),transparent_58%)]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_50%_at_100%_100%,rgba(201,164,92,0.1),transparent_60%)]" />
           <div className="relative z-10 mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,0.98fr)_minmax(360px,0.72fr)] lg:items-center">
             <div>
             <span className="eyebrow-label text-terracotta-light">Our work</span>
@@ -225,7 +225,7 @@ export function OurWorkPage() {
         {/* Closing — full-bleed dark, mirrors the hero so the page opens and
             closes on the same note. */}
         <section className="relative mt-20 overflow-hidden bg-chrome px-4 py-16 text-center sm:px-10 sm:py-20">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_40%,rgba(230,126,34,0.12),transparent_65%)]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_40%,rgba(201,164,92,0.12),transparent_65%)]" />
           <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center">
             <h2 className="font-display text-balance text-2xl font-bold leading-[1.2] text-white sm:text-4xl">
               Seeing it on a screen only goes so far.

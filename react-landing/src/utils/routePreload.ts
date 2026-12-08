@@ -12,6 +12,8 @@ const publicRouteImporters: Record<string, Importer> = {
   '/privacy-policy': () => import('../pages/PrivacyPolicyPage'),
   '/terms-conditions': () => import('../pages/TermsPage'),
   '/faq': () => import('../pages/FaqPage'),
+  '/newsroom': () => import('../pages/NewsroomPage'),
+  '/blogs': () => import('../pages/BlogPage'),
 };
 
 const customerRouteImporters: Importer[] = [

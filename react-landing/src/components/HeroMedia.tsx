@@ -128,7 +128,7 @@ export function HeroSoundToggle({ sound }: { sound: HeroSound }) {
       disabled={!videoReady}
       aria-pressed={!muted}
       aria-label={muted ? 'Unmute background music' : 'Mute background music'}
-      className="absolute right-4 top-20 z-30 flex h-11 w-11 touch-manipulation items-center justify-center rounded-full border border-white/30 bg-black/45 text-white backdrop-blur-sm transition-colors duration-200 hover:bg-black/65 active:bg-black/65 disabled:cursor-wait disabled:opacity-60 sm:right-8 sm:top-24"
+      className="au-sound au-glass touch-manipulation"
     >
       {muted ? <SpeakerMutedIcon /> : <SpeakerOnIcon />}
     </button>

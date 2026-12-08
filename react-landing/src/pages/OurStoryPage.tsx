@@ -87,8 +87,8 @@ export function OurStoryPage() {
       <main className="bg-bg">
         {/* Hero — full-bleed dark, founder portrait carrying the weight the
             copy alone can't: this is a name behind the brand, not a logo. */}
-        <section className="relative overflow-hidden bg-chrome px-4 pb-10 pt-24 sm:px-10 sm:pb-14 sm:pt-28">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_18%_10%,rgba(230,126,34,0.14),transparent_58%)]" />
+        <section className="relative overflow-hidden bg-chrome px-4 pb-10 pt-28 sm:px-10 sm:pb-14 sm:pt-32">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_18%_10%,rgba(201,164,92,0.14),transparent_58%)]" />
           <div className="relative z-10 mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
             <div>
               <span className="eyebrow-label text-terracotta-light">Our story</span>
@@ -104,7 +104,7 @@ export function OurStoryPage() {
                 <button
                   type="button"
                   onClick={onBookVisit}
-                  className="rounded-none border border-terracotta bg-terracotta px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.04em] text-white transition-colors hover:border-white hover:bg-white hover:text-chrome"
+                  className="rounded-none border border-white bg-white px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.04em] text-chrome transition-colors hover:border-terracotta-light hover:bg-terracotta-light hover:text-chrome"
                 >
                   Book a site visit
                 </button>
@@ -157,39 +157,21 @@ export function OurStoryPage() {
           </div>
         </section>
 
-        {/* Director's vision — quote on the left, the family's own
-            three-beat history on the right, in the order it actually happened. */}
+        {/* The family's history, in the order it happened. */}
         <section className="border-b border-hairline bg-surface px-4 pb-16 pt-10 sm:px-10 sm:pb-24 sm:pt-14">
-          <div className="mx-auto max-w-6xl grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-            <div>
-              <span className="eyebrow-label text-terracotta">Managing Director&rsquo;s vision</span>
-              <h2 className="mt-4 max-w-[20ch] font-display text-balance text-3xl font-bold leading-[1.12] text-ink sm:text-4xl">
-                A township should feel complete before a family ever moves in.
-              </h2>
-              <div className="mt-8 border-l-4 border-terracotta pl-5">
-                <p className="text-[15px] leading-[1.85] text-ink-muted">
-                  Divine Vision is built around a simple belief: land ownership should feel as solid as the
-                  family behind it. Every decision — location, approvals, plot size, amenities — is made so a
-                  buyer can verify it, not just trust it.
-                </p>
-                <p className="mt-4 text-xs font-semibold uppercase tracking-[0.08em] text-chrome">
-                  Himashu Luthra, Managing Director
-                </p>
-              </div>
+          <div className="mx-auto max-w-6xl">
+            <div className="grid gap-px overflow-hidden rounded-xl border border-hairline bg-hairline md:grid-cols-3">
+              {timeline.map((stop) => (
+                <div key={stop.eyebrow} className="bg-surface p-6 sm:p-7">
+                  <p className="eyebrow-label text-terracotta">{stop.eyebrow}</p>
+                  <h3 className="mt-2.5 font-display text-xl font-bold leading-tight text-ink sm:text-2xl">
+                    {stop.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-[1.75] text-ink-muted">{stop.text}</p>
+                </div>
+              ))}
             </div>
-
-            <div className="grid gap-px overflow-hidden rounded-xl border border-hairline bg-hairline">
-                {timeline.map((stop) => (
-                  <div key={stop.eyebrow} className="bg-surface p-6 sm:p-7">
-                    <p className="eyebrow-label text-terracotta">{stop.eyebrow}</p>
-                    <h3 className="mt-2.5 font-display text-xl font-bold leading-tight text-ink sm:text-2xl">
-                      {stop.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-[1.75] text-ink-muted">{stop.text}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
+          </div>
         </section>
 
         {/* The Divine standard — the same three commitments the old page
@@ -255,7 +237,7 @@ export function OurStoryPage() {
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-10 sm:py-24">
           <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
             <div className="relative overflow-hidden rounded-xl bg-chrome p-6 text-white sm:p-8">
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_0%,rgba(230,126,34,0.14),transparent_65%)]" />
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_0%,rgba(201,164,92,0.14),transparent_65%)]" />
               <div className="relative">
                 <p className="eyebrow-label text-terracotta-light">The record</p>
                 <p className="mt-4 font-display text-5xl font-bold">

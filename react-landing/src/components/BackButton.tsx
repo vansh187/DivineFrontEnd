@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 
-/** Routes where a back control makes no sense (the site root is already home). */
-const HIDDEN_ON = new Set(['/']);
+/**
+ * Routes where this floating control is not shown: the site root is already
+ * home, and the newsroom and blog pages have their own back arrow beside
+ * their heading.
+ */
+const HIDDEN_ON = new Set(['/', '/newsroom', '/blogs']);
 
 function ChevronLeftIcon() {
   return (
@@ -44,7 +48,7 @@ export function BackButton() {
     return () => window.removeEventListener('scroll', onScroll);
   }, [location.pathname]);
 
-  if (HIDDEN_ON.has(location.pathname)) return null;
+  if (HIDDEN_ON.has(location.pathname) || location.pathname.startsWith('/blogs/')) return null;
 
   const handleBack = () => {
     if (window.history.length > 1) {

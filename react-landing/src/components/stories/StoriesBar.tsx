@@ -23,7 +23,7 @@ export function StoriesBar() {
               onClick={() => setOpenIndex(index)}
               className="group flex shrink-0 flex-col items-center gap-2"
             >
-              <span className="rounded-full bg-[linear-gradient(135deg,#e67e22_0%,#f0a860_50%,#e67e22_100%)] p-[2.5px] transition-transform duration-200 group-hover:scale-105 group-active:scale-95">
+              <span className="rounded-full bg-[linear-gradient(135deg,#b07a45_0%,#e2c27f_50%,#b07a45_100%)] p-[2.5px] transition-transform duration-200 group-hover:scale-105 group-active:scale-95">
                 <span className="block rounded-full bg-chrome p-[2.5px]">
                   <img
                     src={story.poster}

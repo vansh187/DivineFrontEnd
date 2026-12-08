@@ -55,7 +55,7 @@ export function ProjectDetailPage() {
     <>
       <header className="relative flex min-h-[52svh] items-end overflow-hidden pt-24">
         <img src={township.image.src} alt={township.image.alt} className="absolute inset-0 h-full w-full object-cover" />
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(44,62,80,0.35)_0%,rgba(44,62,80,0.2)_40%,rgba(44,62,80,0.86)_100%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(7,27,67,0.35)_0%,rgba(7,27,67,0.2)_40%,rgba(7,27,67,0.86)_100%)]" />
         <div className="relative z-10 px-4 pb-10 sm:px-10 sm:pb-14">
           <div className="flex items-center justify-between gap-4">
             <Link to="/residences" className="text-xs font-semibold text-white/75 hover:text-white">
@@ -126,7 +126,7 @@ export function ProjectDetailPage() {
 
           <div className="flex flex-col gap-6">
             {township.heroSrc && (
-              <div className="overflow-hidden rounded-2xl border border-hairline shadow-[0_30px_80px_-40px_rgba(44,62,80,0.2)]">
+              <div className="overflow-hidden rounded-2xl border border-hairline shadow-[0_30px_80px_-40px_rgba(7,27,67,0.2)]">
                 {detailVideo ? (
                   <video
                     key={detailVideo}
@@ -147,7 +147,7 @@ export function ProjectDetailPage() {
             )}
 
             {mapSrc && (
-              <div className="min-h-[280px] overflow-hidden rounded-2xl border border-hairline shadow-[0_30px_80px_-40px_rgba(44,62,80,0.2)]">
+              <div className="min-h-[280px] overflow-hidden rounded-2xl border border-hairline shadow-[0_30px_80px_-40px_rgba(7,27,67,0.2)]">
                 <iframe
                   title={`${township.heading} ${township.headingEmphasis} location`}
                   src={mapSrc}
@@ -166,7 +166,7 @@ export function ProjectDetailPage() {
               <button
                 type="button"
                 onClick={onBookVisit}
-                className="mt-5 w-full rounded-none border border-terracotta bg-terracotta px-5 py-3 text-sm font-semibold tracking-[0.04em] text-white uppercase transition-colors hover:border-white hover:bg-white hover:text-chrome"
+                className="mt-5 w-full rounded-none border border-white bg-white px-5 py-3 text-sm font-semibold tracking-[0.04em] text-chrome uppercase transition-colors hover:border-terracotta-light hover:bg-terracotta-light hover:text-chrome"
               >
                 Book a site visit
               </button>
@@ -179,7 +179,7 @@ export function ProjectDetailPage() {
             </div>
 
             {brochure && (
-              <div className="rounded-2xl border border-hairline bg-surface p-6 shadow-[0_30px_80px_-40px_rgba(44,62,80,0.2)] sm:p-7">
+              <div className="rounded-2xl border border-hairline bg-surface p-6 shadow-[0_30px_80px_-40px_rgba(7,27,67,0.2)] sm:p-7">
                 <p className="font-display text-xl font-bold text-ink">{brochure.label}</p>
                 <p className="mt-2 text-sm text-ink-muted">{brochure.meta}</p>
                 <a

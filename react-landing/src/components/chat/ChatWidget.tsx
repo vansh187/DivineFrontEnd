@@ -14,11 +14,8 @@ import type { Role } from '../../services/authApi';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { extractReportDownloadUrl, resolveReportUrl, triggerReportDownload } from '../../utils/chatReport';
 import { ChatLauncher } from './ChatLauncher';
-import { ChatTeaser } from './ChatTeaser';
 import { ChatWindow } from './ChatWindow';
 
-const TEASER_STORAGE_KEY = 'dvi_chat_teaser_dismissed';
-const TEASER_DELAY_MS = 1800;
 const EMAIL_PATTERN = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
 
 /** The most recent email address the visitor typed into the chat — used to tag
@@ -123,22 +120,6 @@ const WELCOME_MESSAGE =
   "Hi, I'm Divine Assistant. I can help with plot availability, pricing and payment plans, " +
   'home-loan guidance, RERA and approval details, or booking a site visit. What would you like to know?';
 
-function readTeaserDismissed(): boolean {
-  try {
-    return sessionStorage.getItem(TEASER_STORAGE_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
-function writeTeaserDismissed() {
-  try {
-    sessionStorage.setItem(TEASER_STORAGE_KEY, '1');
-  } catch {
-    /* private-browsing / storage-disabled — teaser just won't persist its dismissal */
-  }
-}
-
 function isLoginConfirmationPrompt(variant: AgentMessageVariant): boolean {
   return variant.kind === 'text' && /account has been created/i.test(variant.text) && /login now/i.test(variant.text);
 }
@@ -195,7 +176,6 @@ export function ChatWidget() {
   const navigate = useNavigate();
   const reducedMotion = usePrefersReducedMotion();
   const [entered, setEntered] = useState(false);
-  const [teaserVisible, setTeaserVisible] = useState(false);
   const [plotIntelligenceOpen, setPlotIntelligenceOpen] = useState(false);
   // Tracks the real backend greeting specifically — separate from
   // session.messages, because a *failed* greeting attempt still appends a
@@ -260,22 +240,7 @@ export function ChatWidget() {
     // effect constantly instead of only on an actual login/logout.
   }, [authSession?.token]);
 
-  // Shows once per tab session, after a short delay so it doesn't slap the
-  // visitor with a callout the instant the page paints. Dismissed for good
-  // (this tab) either by the close button or by opening the chat.
-  useEffect(() => {
-    if (readTeaserDismissed()) return;
-    const timer = window.setTimeout(() => setTeaserVisible(true), TEASER_DELAY_MS);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  const dismissTeaser = () => {
-    writeTeaserDismissed();
-    setTeaserVisible(false);
-  };
-
   const handleOpen = () => {
-    dismissTeaser();
     session.open();
   };
 
@@ -641,8 +606,6 @@ export function ChatWidget() {
           />
         </div>
       )}
-
-      {!session.isOpen && teaserVisible && <ChatTeaser onOpen={handleOpen} onDismiss={dismissTeaser} />}
 
       {!session.isOpen && <ChatLauncher onOpen={handleOpen} />}
     </div>

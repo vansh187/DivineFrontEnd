@@ -1,6 +1,6 @@
 import { CloseIcon } from './icons/ChatIcons';
+import { DivineAssistOrb } from './DivineAssistOrb';
 
-const chatbotIcon = '/brand/chatbot-arch-icon-small.jpg';
 
 interface ChatTeaserProps {
   onOpen: () => void;
@@ -10,11 +10,7 @@ interface ChatTeaserProps {
 export function ChatTeaser({ onOpen, onDismiss }: ChatTeaserProps) {
   return (
     <div className="flex w-[min(calc(100dvw-24px),280px)] items-start gap-2.5 rounded-2xl border border-green/15 bg-surface p-3 shadow-[0_18px_45px_-18px_rgba(6,31,45,0.45)]">
-      <img
-        src={chatbotIcon}
-        alt=""
-        className="h-9 w-9 shrink-0 rounded-full border border-terracotta-light/40 object-cover"
-      />
+      <DivineAssistOrb size={36} />
       <button
         type="button"
         onClick={onOpen}

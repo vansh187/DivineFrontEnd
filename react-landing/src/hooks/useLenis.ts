@@ -3,6 +3,8 @@ import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
+import { registerLenis } from '../utils/scrollToSection';
+
 gsap.registerPlugin(ScrollTrigger);
 
 /**
@@ -21,6 +23,7 @@ export function useLenis() {
 
     const lenis = new Lenis({ autoRaf: false });
     lenisRef.current = lenis;
+    registerLenis(lenis);
 
     // Mounting fresh on every route change (e.g. after chatbot logout) can pick up
     // a stale native scroll position left over from the previous page. Snap Lenis
@@ -41,6 +44,7 @@ export function useLenis() {
     return () => {
       gsap.ticker.remove(tick);
       lenis.off('scroll', onScroll);
+      registerLenis(null);
       lenis.destroy();
       lenisRef.current = null;
     };

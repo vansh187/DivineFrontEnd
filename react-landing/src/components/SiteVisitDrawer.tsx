@@ -137,8 +137,10 @@ export function SiteVisitDrawer({ open, onClose }: SiteVisitDrawerProps) {
         aria-modal="true"
         aria-labelledby="site-visit-title"
         data-lenis-prevent
-        className={`absolute right-0 top-0 flex h-full w-full max-w-[430px] flex-col bg-bg shadow-[0_24px_70px_rgba(0,0,0,0.32)] transition-transform duration-300 ease-out ${
-          open ? 'translate-x-0' : 'translate-x-full'
+        className={`absolute right-0 top-0 flex h-full w-full max-w-[430px] flex-col bg-bg transition-[transform,box-shadow] duration-300 ease-out ${
+          // The shadow only while open: a closed panel parked off-screen would
+          // otherwise cast a grey band along the right edge of every page.
+          open ? 'translate-x-0 shadow-[0_24px_70px_rgba(0,0,0,0.32)]' : 'translate-x-full shadow-none'
         }`}
       >
         <div className="flex items-center justify-between border-b border-hairline px-5 py-4">
