@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
-import { formatPressDate, pressAnchor, pressByDate, type PressItem } from '../data/pressReleases';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { pressAnchor, pressWhen, pressByDate, type PressItem } from '../data/pressReleases';
 import { ArrowRight } from '../components/home/AuReveal';
 import { MediaEnquiries } from '../components/home/PressSection';
 import { PageBackArrow } from '../components/PageBackArrow';
@@ -27,11 +27,10 @@ function CloseIcon() {
 }
 
 function ReadMore({ item }: { item: PressItem }) {
-  if (!item.href) return null;
   return (
-    <a className="au-nr-read" href={item.href} target="_blank" rel="noreferrer">
-      Read story <ArrowRight />
-    </a>
+    <StoryLink item={item} className="au-nr-read">
+      {item.linkLabel ?? 'Read story'} <ArrowRight />
+    </StoryLink>
   );
 }
 
@@ -40,7 +39,7 @@ function Meta({ item }: { item: PressItem }) {
     <p className="au-nr-meta">
       <span className="au-nr-kind">{item.kind}</span>
       <span aria-hidden="true">·</span>
-      <time dateTime={item.date}>{formatPressDate(item.date)}</time>
+      <time dateTime={item.date}>{pressWhen(item)}</time>
     </p>
   );
 }
@@ -52,21 +51,47 @@ interface CardProps {
   onView: (item: PressItem) => void;
 }
 
-/** One story: photo (opens full size), publication, headline, type and date. */
+/** Opens the story: an outside article in a new tab, a print clipping's page here. */
+function StoryLink({ item, className, children, tabIndex }: { item: PressItem; className?: string; children: ReactNode; tabIndex?: number }) {
+  if (!item.href) return <span className={className}>{children}</span>;
+  if (item.href.startsWith('/')) {
+    return (
+      <Link className={className} to={item.href} tabIndex={tabIndex}>
+        {children}
+      </Link>
+    );
+  }
+  return (
+    <a className={className} href={item.href} target="_blank" rel="noreferrer" tabIndex={tabIndex}>
+      {children}
+    </a>
+  );
+}
+
+/**
+ * One story: its coverage screenshot, publication, headline, type and month.
+ * The screenshot and headline open the story; the corner button shows the
+ * screenshot full size.
+ */
 function StoryCard({ item, current, latest, onView }: CardProps) {
   return (
     <li id={pressAnchor(item)} className={`au-nr-card${current ? ' is-current' : ''}`}>
-      <button type="button" className="au-nr-card-media" onClick={() => onView(item)} aria-label={`View image: ${item.headline}`}>
-        <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" />
+      <div className="au-nr-card-media">
+        {/* Same target as the headline link, so it stays out of the tab order. */}
+        <StoryLink item={item} className="au-nr-card-shot" tabIndex={-1}>
+          <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" />
+        </StoryLink>
         {latest && <span className="au-nr-flag">Latest</span>}
-        <span className="au-nr-zoom">
+        <button type="button" className="au-nr-zoom" onClick={() => onView(item)} aria-label={`View screenshot: ${item.headline}`}>
           <ExpandIcon />
-        </span>
-      </button>
+        </button>
+      </div>
       <div className="au-nr-card-body">
         <p className="au-nr-source">{item.source}</p>
-        <h3 className="au-nr-card-title">{item.headline}</h3>
-        <p className="au-nr-excerpt">{item.excerpt}</p>
+        <h3 className="au-nr-card-title">
+          <StoryLink item={item}>{item.headline}</StoryLink>
+        </h3>
+        {item.excerpt && <p className="au-nr-excerpt">{item.excerpt}</p>}
         <div className="au-nr-card-foot">
           <Meta item={item} />
           <ReadMore item={item} />
@@ -91,7 +116,7 @@ function StoryViewer({ item, onClose }: { item: PressItem | null; onClose: () =>
     <dialog
       ref={ref}
       className="au-nr-viewer"
-      aria-label={item?.headline ?? 'Story image'}
+      aria-label={item?.headline ?? 'Story screenshot'}
       onClose={onClose}
       onClick={(event) => {
         // A click on the backdrop (the dialog itself, not its content) closes it.
@@ -100,7 +125,7 @@ function StoryViewer({ item, onClose }: { item: PressItem | null; onClose: () =>
     >
       {item && (
         <figure>
-          <img src={item.image} alt={item.imageAlt} />
+          <img src={item.image} alt={item.imageAlt} style={{ maxWidth: item.clipping?.scan ? undefined : item.clipping?.maxWidth, marginInline: 'auto' }} />
           <figcaption>
             <p className="au-nr-source">{item.source}</p>
             <p className="au-nr-viewer-title">{item.headline}</p>

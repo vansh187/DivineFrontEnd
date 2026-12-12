@@ -17,8 +17,8 @@
 }
 .au-presence-heading > p {
   margin-top: 14px;
-  font: 400 1rem/1.6 var(--au-sans);
-  color: var(--au-soft);
+  font: 400 16px/1.85 var(--au-sans);
+  color: var(--au-ink);
 }
 
 .au-presence-grid {

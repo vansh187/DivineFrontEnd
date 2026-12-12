@@ -1,5 +1,5 @@
 /**
- * Blog articles: the home page "From Our Blog" row, /blogs and /blogs/<slug>.
+ * Blog articles: /blogs and /blogs/<slug>.
  *
  * SAMPLE CONTENT: these articles are general buyer guidance written so the
  * blog can be reviewed. Have the team check or replace every article before

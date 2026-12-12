@@ -142,10 +142,14 @@ export function FullScreenMenu({ open, onClose, onBookVisit, returnFocusRef }: F
     <div id="au-fm" className={`au-fm${open ? ' is-open' : ''}`} aria-hidden={!open} inert={!open}>
       <div className="au-fm-img" aria-hidden="true">
         {hasOpened &&
+          // Each slide: a blurred copy filling the panel, and the photo itself
+          // framed near its own size so small photos never look pixelated.
           fullMenu.map((item, index) => (
-            <img key={item.label} src={item.image} alt="" className={index === active ? 'is-on' : ''} decoding="async" />
+            <span key={item.label} className={`au-fm-slide${index === active ? ' is-on' : ''}`}>
+              <img className="au-fm-bg" src={item.image} alt="" decoding="async" />
+              <img className="au-fm-photo" src={item.image} alt="" decoding="async" />
+            </span>
           ))}
-        <span className="au-fm-cap">{fullMenu[active]?.caption}</span>
       </div>
 
       <aside

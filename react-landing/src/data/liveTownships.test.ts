@@ -23,8 +23,8 @@ describe('liveTownships', () => {
     }
   });
 
-  it('gives the full-screen menu "Our Projects" right after About, matching the header dropdown', () => {
-    expect(fullMenu.map((item) => item.label).slice(0, 2)).toEqual(['About', 'Our Projects']);
+  it('gives the full-screen menu "Our Projects" right after About Us, matching the header dropdown', () => {
+    expect(fullMenu.map((item) => item.label).slice(0, 2)).toEqual(['About Us', 'Our Projects']);
     const projects = fullMenu.find((item) => item.label === 'Our Projects');
     expect(projects?.subs).toEqual(projectMenuLinks.map(({ label, href }) => ({ label, href })));
     expect(fullMenu.some((item) => item.label === 'Delivered')).toBe(false);

@@ -34,11 +34,8 @@ export function VisitCtaSection({ onBookVisit }: { onBookVisit?: () => void }) {
       </div>
       <div className="au-wrap">
         <span className="au-eyebrow">Site visits · 7 days a week</span>
-        <h2>
-          Walk the plot
-          <br />
-          <em>before you book it.</em>
-        </h2>
+        <h2>See It. Experience It. Make It Yours.</h2>
+        <p className="au-cta-sub">Visit the site before you make your decision.</p>
 
         <div className="au-cta-actions">
           <button type="button" className="au-btn au-btn-line" onClick={onBookVisit}>

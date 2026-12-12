@@ -14,12 +14,19 @@ function Tile({ project, hidden }: { project: PortfolioProject; hidden?: boolean
       onFocus={live ? prefetchProjectDetail : undefined}
     >
       <span className="au-pt-photo">
-        <img src={project.image} alt={hidden ? '' : project.alt} loading="lazy" decoding="async" style={{ objectPosition: project.focus }} />
+        <img
+          src={project.image}
+          alt={hidden ? '' : project.alt}
+          width={project.width}
+          height={project.height}
+          loading="lazy"
+          decoding="async"
+        />
       </span>
       <span className="au-pt-cap">
         <span>
           <b>{project.name}</b>
-          <small>{project.meta}</small>
+          {project.location && <small>{project.location}</small>}
         </span>
         <span className="au-pt-go" aria-hidden="true">
           <ArrowRight />
@@ -30,11 +37,19 @@ function Tile({ project, hidden }: { project: PortfolioProject; hidden?: boolean
 }
 
 /**
- * "Projects That Reflect Our Vision": project cards (photo, a gold rule, then
- * a navy band with the name and location) drifting in a continuous loop. The list is rendered twice so the -50% loop is seamless;
- * the copy is hidden from assistive tech. Hover or focus pauses the flow.
+ * "Projects That Reflect Our Vision": project cards (the whole photo, a gold
+ * rule, then a navy band with the name and location) drifting in a
+ * continuous loop. Every card is the same height and as wide as its photo. The
+ * list is rendered as two identical sets so the -50% loop is seamless; with
+ * few projects each set repeats the list so it still outruns a wide screen.
+ * Every copy but the first is hidden from assistive tech. Hover or focus
+ * pauses the flow.
  */
+/** Repeats per set, so one set is always wider than a wide screen and the loop never shows a gap. */
+const REPEATS = Math.max(1, Math.ceil(4 / portfolioProjects.length));
+
 export function ProjectTiles() {
+  const rounds = Array.from({ length: REPEATS }, (_, round) => round);
   return (
     <section className="au-projects" id="projects" aria-labelledby="projects-title">
       <div className="au-wrap">
@@ -46,15 +61,20 @@ export function ProjectTiles() {
 
       <div className="au-pt-rail">
         <div className="au-pt-track">
+          {/* Only the first round of the first set is announced and focusable. */}
           <div className="au-pt-set">
-            {portfolioProjects.map((project) => (
-              <Tile key={project.name} project={project} />
-            ))}
+            {rounds.map((round) =>
+              portfolioProjects.map((project) => (
+                <Tile key={`${round}-${project.name}`} project={project} hidden={round > 0} />
+              )),
+            )}
           </div>
           <div className="au-pt-set" aria-hidden="true">
-            {portfolioProjects.map((project) => (
-              <Tile key={project.name} project={project} hidden />
-            ))}
+            {rounds.map((round) =>
+              portfolioProjects.map((project) => (
+                <Tile key={`${round}-${project.name}`} project={project} hidden />
+              )),
+            )}
           </div>
         </div>
       </div>

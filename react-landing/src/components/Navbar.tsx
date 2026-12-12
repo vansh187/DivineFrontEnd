@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useScrolled } from '../hooks/useScrolled';
-import { projectMenuLinks } from '../data/navigation';
+import { projectMenuLinks, type HeaderMenuLink } from '../data/navigation';
 import { prefetchRouteAssets } from '../utils/routePreload';
 import { scrollToSection } from '../utils/scrollToSection';
 import { LoginMenu } from './LoginMenu';
@@ -30,6 +30,40 @@ function PhoneIcon() {
   );
 }
 
+/** A header item that opens a panel of links on hover or keyboard focus. */
+function HeaderDropdown({ label, links, pathname }: { label: string; links: HeaderMenuLink[]; pathname: string }) {
+  return (
+    <div className="au-gh-dd">
+      <button type="button" aria-haspopup="true">
+        <span>{label}</span> <ChevronDown />
+      </button>
+      <div className="au-gh-drop">
+        {links.map((link) => {
+          const [path, section] = link.href.split('#');
+          const route = path || '/';
+          return (
+            <Link
+              key={link.href}
+              to={link.href}
+              onMouseEnter={() => prefetchRouteAssets(route)}
+              onFocus={() => prefetchRouteAssets(route)}
+              onClick={(event) => {
+                // Drop focus so :focus-within doesn't hold the panel open after navigating.
+                event.currentTarget.blur();
+                // Already on the page: scroll smoothly instead of jumping.
+                if (section && route === pathname && scrollToSection(section)) event.preventDefault();
+              }}
+            >
+              <b>{link.label}</b>
+              <small>{link.note}</small>
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function Navbar({ onBookVisit, transparentOnTop = false }: NavbarProps) {
   const { pathname } = useLocation();
   const scrolled = useScrolled(30);
@@ -52,34 +86,7 @@ export function Navbar({ onBookVisit, transparentOnTop = false }: NavbarProps) {
           </Link>
 
           <nav className="au-gh-links" aria-label="Primary">
-            <div className="au-gh-dd">
-              <button type="button" aria-haspopup="true">
-                <span>Our Projects</span> <ChevronDown />
-              </button>
-              <div className="au-gh-drop">
-                {projectMenuLinks.map((link) => {
-                  const [path, section] = link.href.split('#');
-                  const route = path || '/';
-                  return (
-                    <Link
-                      key={link.href}
-                      to={link.href}
-                      onMouseEnter={() => prefetchRouteAssets(route)}
-                      onFocus={() => prefetchRouteAssets(route)}
-                      onClick={(event) => {
-                        // Drop focus so :focus-within doesn't hold the panel open after navigating.
-                        event.currentTarget.blur();
-                        // Already on the page: scroll smoothly instead of jumping.
-                        if (section && route === pathname && scrollToSection(section)) event.preventDefault();
-                      }}
-                    >
-                      <b>{link.label}</b>
-                      <small>{link.note}</small>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
+            <HeaderDropdown label="Our Projects" links={projectMenuLinks} pathname={pathname} />
 
             <button type="button" className="au-gh-link" onClick={onBookVisit}>
               <PhoneIcon />

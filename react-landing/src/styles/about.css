@@ -1,0 +1,473 @@
+/* /about-us: team-photo hero banner, the company statement, Our Brand Promise,
+   Our Vision, then Our Core Values. */
+
+/* The page ends on the full-width Our Core Values band, so no bottom padding. */
+.au-about-page .au-wrap {
+  max-width: 1160px;
+}
+
+/* Hero banner: the team photo alone, full width under the solid header. */
+.au-about-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 76px;
+  height: clamp(440px, 52vw, min(78vh, 760px));
+  background: var(--au-navy);
+}
+.au-about-hero img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 80%;
+}
+.au-about-hero::after {
+  /* fine gold rule where the banner meets the page */
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(201, 164, 92, 0.2), var(--au-gold), rgba(201, 164, 92, 0.2));
+}
+/* Company statement: one centred column, paragraphs justified edge to edge */
+.au-about-body {
+  max-width: 820px;
+  margin: clamp(48px, 6vw, 80px) auto 0;
+}
+.au-about-text p {
+  margin: 0 0 18px;
+  font: 400 16px/1.85 var(--au-sans);
+  color: var(--au-ink);
+  text-align: justify;
+  hyphens: auto;
+}
+.au-about-text .au-about-lead {
+  margin-bottom: 26px;
+  font: 400 clamp(26px, 2.6vw, 36px) / 1.3 var(--au-serif);
+  color: var(--au-navy);
+  text-align: center;
+  text-wrap: balance;
+  hyphens: none;
+}
+.au-about-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px 28px;
+  margin-top: 32px;
+}
+
+/* Our Brand Promise: three white cards. The photo sits on top in full colour;
+   a navy icon badge straddles its lower edge, the title sits below, and a
+   gold bar draws across the foot of the card on hover. */
+.au-promise {
+  margin-top: clamp(72px, 9vw, 120px);
+}
+.au-promise-head {
+  margin-bottom: clamp(28px, 3.4vw, 44px);
+}
+.au-promise-head .au-h2 {
+  margin-top: 14px;
+}
+.au-promise-grid {
+  display: grid;
+  gap: clamp(18px, 2vw, 28px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 760px) {
+  .au-promise-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.au-promise-grid > .au-promise-tile:nth-child(2) { transition-delay: 0.1s; }
+.au-promise-grid > .au-promise-tile:nth-child(3) { transition-delay: 0.2s; }
+
+.au-promise-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid rgba(7, 27, 67, 0.08);
+  box-shadow: 0 24px 50px -36px rgba(7, 27, 67, 0.35);
+}
+.au-promise-media {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+.au-promise-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--au-ease);
+}
+.au-promise-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px clamp(28px, 2.8vw, 36px);
+  text-align: center;
+}
+.au-promise-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-top: -32px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--au-navy);
+  color: #e2c98f;
+  box-shadow: 0 10px 24px -10px rgba(7, 27, 67, 0.6);
+  transition:
+    background-color 0.5s var(--au-ease),
+    color 0.5s var(--au-ease);
+}
+.au-promise-icon svg {
+  width: 28px;
+  height: 28px;
+}
+.au-promise-body h3 {
+  position: relative;
+  margin: 20px 0 0;
+  padding-bottom: 18px;
+  font: 400 clamp(26px, 2.3vw, 32px) / 1.15 var(--au-serif);
+  color: var(--au-navy);
+}
+.au-promise-body h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 32px;
+  height: 1px;
+  background: var(--au-gold);
+  transform: translateX(-50%);
+}
+/* gold bar across the foot of the card, drawn on hover */
+.au-promise-tile::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: var(--au-gold);
+  transform: translateX(-50%);
+  transition: width 0.6s var(--au-ease);
+}
+.au-promise-tile:hover {
+  box-shadow: 0 34px 60px -34px rgba(7, 27, 67, 0.45);
+}
+.au-promise-tile:hover .au-promise-media img {
+  transform: scale(1.06);
+}
+.au-promise-tile:hover .au-promise-icon {
+  background: var(--au-gold);
+  color: var(--au-navy);
+}
+.au-promise-tile:hover::after {
+  width: calc(100% + 2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .au-promise-media img,
+  .au-promise-icon,
+  .au-promise-tile::after {
+    transition: none;
+  }
+  .au-promise-tile:hover .au-promise-media img {
+    transform: none;
+  }
+}
+
+/* Our Vision: full-width band, the street render under a navy wash, text centred in white */
+.au-vision {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: clamp(72px, 9vw, 120px);
+  padding: clamp(72px, 9vw, 128px) 0;
+  background: var(--au-navy);
+  text-align: center;
+}
+.au-vision > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+}
+.au-vision::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(7, 27, 67, 0.82), rgba(7, 27, 67, 0.72) 50%, rgba(7, 27, 67, 0.85));
+}
+.au-vision::after {
+  /* fine gold rule along the top edge, matching the hero banner */
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(201, 164, 92, 0.2), var(--au-gold), rgba(201, 164, 92, 0.2));
+}
+.au-vision .au-eyebrow {
+  color: #e2c98f;
+}
+.au-vision .au-eyebrow::after {
+  content: '';
+  width: 34px;
+  height: 1px;
+  background: var(--au-gold);
+}
+.au-vision-h2 {
+  margin: 18px 0 0;
+  font: 400 clamp(36px, 4.4vw, 62px) / 1.08 var(--au-serif);
+  color: #fff;
+  text-wrap: balance;
+}
+.au-vision-h2 em {
+  font-style: italic;
+  color: #e2c98f;
+}
+.au-vision-copy p {
+  max-width: 820px;
+  margin: clamp(24px, 2.6vw, 34px) auto 0;
+  font: 400 16px/1.85 var(--au-sans);
+  color: rgba(255, 255, 255, 0.86);
+  text-align: justify;
+  text-align-last: center;
+  hyphens: auto;
+}
+
+/* Our Core Values: ivory band, heading across the top. Below it, left: a
+   sticky navy showcase that shows the hovered value (icon and name) over an
+   outlined "DIVINE VISION" watermark. Right: the values as a large serif list on hairlines; the active row
+   turns gold, slides in, fills its icon and draws a gold line beneath. */
+.au-values {
+  padding: clamp(56px, 6.5vw, 88px) 0 clamp(84px, 10vw, 140px);
+  background: var(--au-ivory);
+}
+.au-values-grid {
+  display: grid;
+  gap: clamp(40px, 6vw, 96px);
+}
+@media (min-width: 960px) {
+  .au-values-grid {
+    grid-template-columns: minmax(300px, 5fr) 7fr;
+    align-items: start;
+  }
+  .au-values-side {
+    position: sticky;
+    top: 110px;
+  }
+}
+/* Heading sits at the top of the band, above both columns */
+.au-values-head {
+  margin-bottom: clamp(32px, 3.6vw, 48px);
+}
+.au-values-head .au-h2 {
+  margin-top: 16px;
+}
+
+/* Showcase panel */
+.au-values-show {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: none;
+  aspect-ratio: 1 / 0.92;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(226, 201, 143, 0.2), transparent 58%),
+    linear-gradient(160deg, #0f2d63 0%, var(--au-navy) 62%);
+  box-shadow: 0 40px 80px -48px rgba(7, 27, 67, 0.75);
+}
+@media (min-width: 960px) {
+  .au-values-show {
+    display: block;
+  }
+}
+.au-values-show::before {
+  /* fine inner gold frame */
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(226, 201, 143, 0.3);
+  pointer-events: none;
+}
+.au-values-show-in {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  height: 100%;
+  padding: 40px 32px;
+  text-align: center;
+  animation: au-value-in 0.7s var(--au-ease) both;
+}
+/* "DIVINE VISION" watermark behind the icon, in outlined gold capitals */
+.au-values-show-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: 100%;
+  font: 400 clamp(64px, 6.6vw, 96px) / 0.98 var(--au-serif);
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(226, 201, 143, 0.24);
+  transform: translate(-50%, -58%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.au-values-show-icon {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border: 1px solid rgba(226, 201, 143, 0.7);
+  border-radius: 50%;
+  background: rgba(7, 27, 67, 0.55);
+  color: #e2c98f;
+  box-shadow: 0 0 0 10px rgba(226, 201, 143, 0.06);
+}
+.au-values-show-icon svg {
+  width: 46px;
+  height: 46px;
+}
+.au-values-show-title {
+  margin-top: 26px;
+  font: 400 clamp(26px, 2.3vw, 32px) / 1.15 var(--au-serif);
+  color: #fff;
+  text-wrap: balance;
+}
+@keyframes au-value-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Editorial list */
+.au-values-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(7, 27, 67, 0.14);
+}
+.au-values-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: clamp(24px, 2.6vw, 34px) 0;
+  border-bottom: 1px solid rgba(7, 27, 67, 0.14);
+  cursor: default;
+}
+.au-values-row::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--au-gold);
+  transition: width 0.7s var(--au-ease);
+}
+.au-values-row-num {
+  font: 600 12px/1 var(--au-sans);
+  letter-spacing: 0.26em;
+  color: var(--au-gold-d);
+}
+.au-values-row h3 {
+  margin: 0;
+  font: 400 clamp(28px, 3.1vw, 46px) / 1.08 var(--au-serif);
+  color: var(--au-navy);
+  transition:
+    color 0.5s var(--au-ease),
+    transform 0.6s var(--au-ease);
+}
+.au-values-row-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(168, 116, 63, 0.45);
+  border-radius: 50%;
+  color: var(--au-gold-d);
+  transition:
+    background-color 0.5s var(--au-ease),
+    border-color 0.5s var(--au-ease),
+    color 0.5s var(--au-ease);
+}
+.au-values-row-icon svg {
+  width: 24px;
+  height: 24px;
+}
+.au-values-row.is-active::after {
+  width: 100%;
+}
+.au-values-row.is-active h3 {
+  color: var(--au-gold-d);
+  transform: translateX(12px);
+}
+.au-values-row.is-active .au-values-row-icon {
+  border-color: var(--au-navy);
+  background: var(--au-navy);
+  color: #e2c98f;
+}
+
+/* Below desktop the showcase is hidden, so no row is singled out. */
+@media (max-width: 959px) {
+  .au-values-row::after {
+    display: none;
+  }
+  .au-values-row.is-active h3 {
+    color: var(--au-navy);
+    transform: none;
+  }
+  .au-values-row.is-active .au-values-row-icon {
+    border-color: rgba(168, 116, 63, 0.45);
+    background: transparent;
+    color: var(--au-gold-d);
+  }
+}
+@media (max-width: 599px) {
+  .au-values-row {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    gap: 14px;
+  }
+  .au-values-row-icon {
+    width: 44px;
+    height: 44px;
+  }
+  .au-values-row-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .au-values-show-in {
+    animation: none;
+  }
+  .au-values-row::after,
+  .au-values-row h3,
+  .au-values-row-icon {
+    transition: none;
+  }
+}

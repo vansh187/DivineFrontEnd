@@ -95,14 +95,8 @@
   border-color: rgba(201, 164, 92, 0.45);
   box-shadow: 0 14px 32px -18px rgba(7, 27, 67, 0.28);
 }
-.au-trust-mark {
-  display: block;
-  height: 22px;
-  font: 400 48px/1 var(--au-serif);
-  color: var(--au-gold);
-}
 .au-trust-card blockquote {
-  margin: 10px 0 20px;
+  margin: 0 0 20px;
   font: 500 1.2rem/1.45 var(--au-serif);
   color: var(--au-ink);
   text-wrap: pretty;

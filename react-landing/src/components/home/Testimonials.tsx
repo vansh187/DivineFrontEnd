@@ -78,7 +78,6 @@ export function Testimonials() {
           <div className="au-trust-track" ref={trackRef} role="list" tabIndex={0} aria-label="Customer testimonials">
             {testimonials.map((story) => (
               <figure key={story.id} className="au-trust-card" role="listitem">
-                <span className="au-trust-mark" aria-hidden="true">“</span>
                 <blockquote>
                   <p>{story.quote}</p>
                 </blockquote>

@@ -40,7 +40,7 @@ export function HomeStatement() {
   return (
     <section className="au-statement au-wrap">
       <h2 className="au-statement-title">
-        Development with <span className="au-w is-g">Purpose.</span>
+        Shaping Spaces. <span className="au-w is-g">Enriching Lives.</span>
       </h2>
       <div className="au-statement-body">
         <p>

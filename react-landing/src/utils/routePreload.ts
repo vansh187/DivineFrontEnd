@@ -6,6 +6,7 @@ type Importer = () => Promise<unknown>;
 // fires first wins, the browser/module cache does the rest.
 const publicRouteImporters: Record<string, Importer> = {
   '/residences': () => import('../pages/ResidencesPage'),
+  '/about-us': () => import('../pages/AboutUsPage'),
   '/our-story': () => import('../pages/OurStoryPage'),
   '/our-work': () => import('../pages/OurWorkPage'),
   '/book-plot': () => import('../pages/BookPlotPage'),
@@ -14,6 +15,8 @@ const publicRouteImporters: Record<string, Importer> = {
   '/faq': () => import('../pages/FaqPage'),
   '/newsroom': () => import('../pages/NewsroomPage'),
   '/blogs': () => import('../pages/BlogPage'),
+  '/life-at-divine-vision': () => import('../pages/ComingSoonPage'),
+  '/awards': () => import('../pages/ComingSoonPage'),
 };
 
 const customerRouteImporters: Importer[] = [
@@ -36,7 +39,8 @@ const brokerRouteImporters: Importer[] = [
 // to download once the page has already mounted.
 const routeHeroImages: Record<string, string> = {
   '/our-work': '/townships/ops-hero.jpg',
-  '/our-story': '/founder/himashu-luthra.jpg',
+  '/about-us': '/about/team-banner.jpg',
+  '/our-story': '/our-story/our-story-hero-poster.jpg',
 };
 
 const startedRoutes = new Set<string>();

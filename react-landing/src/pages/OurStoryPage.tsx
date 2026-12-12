@@ -1,307 +1,176 @@
 import { Link, useOutletContext } from 'react-router-dom';
 import { deliveredRecords } from '../data/deliveredRecords';
-import { company } from '../data/company';
+import { yearsInOperation } from '../data/company';
 import type { SiteOutletContext } from '../components/SiteLayout';
+import { ArrowRight, AuReveal } from '../components/home/AuReveal';
+import { VisitCtaSection } from '../components/VisitCtaSection';
+import '../styles/listing.css';
+import '../styles/founder.css';
 
-const HERO_IMAGE = '/founder/himashu-luthra.jpg';
-
-function StandardIcon({ path }: { path: string }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
-      <path d={path} />
-    </svg>
-  );
-}
-
-const pinPath = 'M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Zm0-8.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z';
-const shieldPath = 'M12 3l7 3v5.5c0 4.7-3 8.9-7 10-4-1.1-7-5.3-7-10V6l7-3Zm-1.1 10.6L8.5 11l-1.2 1.2 3.6 3.6 6-6-1.2-1.2-4.8 4.8Z';
-const buildingPath = 'M5 21V6l7-3 7 3v15M9 21v-5h6v5M9 10h.01M9 13h.01M15 10h.01M15 13h.01';
-const compassPath = 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm3.5-12.5-2 5-5 2 2-5 5-2Z';
-
-/** Standing plotted-township standard, told the way a founder would say it to
- *  a buyer's face — not as a service menu. */
-const standards = [
+/** "Meet the Family": the client's own words for each, in the order they sent them. */
+const family = [
   {
-    icon: pinPath,
-    title: 'Location discipline',
-    text: 'Every township sits on the NH-1 growth corridor itself, not two districts from an announced expressway — plots you can drive to today.',
+    name: 'Jawahar Lal Luthra',
+    role: 'Chairman',
+    image: '/founder/jawahar-lal-luthra.jpg',
+    quote: 'Our journey is guided by a simple principle: to build not just structures, but legacies.',
   },
   {
-    icon: shieldPath,
-    title: 'Approval clarity',
-    text: 'RERA compliance, plot documentation and buyer paperwork are settled before launch, not fixed after a booking is made.',
-  },
-  {
-    icon: buildingPath,
-    title: 'Refined handover',
-    text: 'Landscape, internal roads and common areas are planned to still look considered five years after the last plot sells.',
+    name: 'Himashu Luthra',
+    role: 'Managing Director',
+    image: '/founder/himashu-luthra-md.jpg',
+    quote:
+      'As the founder of Divine Vision Infratech, I believe in creating real estate solutions that blend luxury with accessibility. Our mission is to provide exceptional value to our customers without compromising on quality.',
   },
 ];
 
-const goals = [
+/** The family's history, in the order it happened (facts from the group's brochure). */
+const journey = [
   {
-    title: 'Approval-led, always',
-    text: 'No township is announced before its compliance is settled — buyer confidence starts before the brochure does.',
-  },
-  {
-    title: 'Site-first, not brochure-first',
-    text: 'Progress is meant to be walked and photographed on ground, so a buyer never has to take a rendering on faith.',
-  },
-  {
-    title: 'Built to mature',
-    text: 'Infrastructure and landscape are planned for the fifth year of a neighbourhood, not just the ribbon-cutting.',
-  },
-];
-
-/** Founder-first narrative, in the order the family actually lived it —
- *  Jawahar Luthra's first venture, Himashu Luthra taking Divine Vision
- *  forward from 2005, and the corridor record that followed. Facts pulled
- *  from the group's own brochure so this reads as history, not marketing. */
-const timeline = [
-  {
+    when: '1985',
     eyebrow: 'How it started',
     title: "A father's belief that ordinary land deserved better",
-    text: 'In 1985, Jawahar Luthra left Indri for Delhi to trade electronic parts in Lajpat Rai Market. Two decades later, in 2004, that same discipline turned toward real estate with Divine City on NH-1 — one plotted township that has since grown into 5 million+ sq. ft. delivered.',
+    text: 'In 1985, Jawahar Lal Luthra left Indri for Delhi to trade electronic parts in Lajpat Rai Market. Two decades later, in 2004, that same discipline turned toward real estate with Divine City on NH-1 — one plotted township that has since grown into 5 million+ sq. ft. delivered.',
   },
   {
+    when: '2005',
     eyebrow: 'How we are growing',
     title: 'A second generation, trained on trust rather than scale',
     text: 'Himashu Luthra joined Divine Vision Infratech in 2005 after years in global electronics trade across five countries, choosing to build value the slower way: through approvals, plot planning and a name families in Ganaur, Karnal and Kurukshetra were willing to bet on.',
   },
   {
+    when: 'Today',
     eyebrow: 'Where we are headed',
     title: 'A corridor legacy, handed to the next family in line',
     text: 'Suraksha Enclave and OPS Divine Greens carry that same standard forward — RERA-approved, club-amenitied, and planned for people who intend to actually live there, not just hold the paperwork.',
   },
 ];
 
+/**
+ * /our-story ("Founder's Page" in the menu): a cinematic opening (the MD's
+ * office film beside the headline), Meet the Family (Chairman and MD cards,
+ * each with their own words), the family's journey, the delivered record,
+ * then the site-visit prompt.
+ */
+const HERO_FILM = '/our-story/our-story-hero.mp4';
+const HERO_POSTER = '/our-story/our-story-hero-poster.jpg';
+
 export function OurStoryPage() {
   const { onBookVisit } = useOutletContext<SiteOutletContext>();
+  // Visitors who ask for less motion get the still frame instead of the film.
+  const reduceMotion =
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   return (
-    <>
-      {/* Preloaded at high priority so the founder portrait is already
-          decoded by the time the hero paints. React 19 hoists this <link>
-          into <head> automatically. */}
-      <link rel="preload" as="image" href={HERO_IMAGE} fetchPriority="high" />
-      <main className="bg-bg">
-        {/* Hero — full-bleed dark, founder portrait carrying the weight the
-            copy alone can't: this is a name behind the brand, not a logo. */}
-        <section className="relative overflow-hidden bg-chrome px-4 pb-10 pt-28 sm:px-10 sm:pb-14 sm:pt-32">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_18%_10%,rgba(201,164,92,0.14),transparent_58%)]" />
-          <div className="relative z-10 mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
-            <div>
-              <span className="eyebrow-label text-terracotta-light">Our story</span>
-              <h1 className="mt-4 max-w-[14ch] font-display text-balance text-4xl font-bold leading-[1.08] text-white sm:text-6xl">
-                Honouring Our Legacy. Securing Your Family&rsquo;s Tomorrow.
-              </h1>
-              <p className="mt-6 max-w-[54ch] text-[15px] leading-[1.85] text-white/72 sm:text-[16px]">
-                Divine Vision Infratech has spent {new Date().getFullYear() - company.foundedYear}+ years turning
-                NH-1 corridor land into {company.compliance.join(' & ')}-approved townships families actually
-                live in — Ganaur to Karnal to Kurukshetra, five delivered, two more taking shape.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={onBookVisit}
-                  className="rounded-none border border-white bg-white px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.04em] text-chrome transition-colors hover:border-terracotta-light hover:bg-terracotta-light hover:text-chrome"
-                >
-                  Book a site visit
-                </button>
-                <Link
-                  to="/residences"
-                  className="rounded-none border border-white/40 px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.04em] text-white transition-colors hover:border-white"
-                >
-                  Explore residences
-                </Link>
-              </div>
-
-              <div className="mt-10 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-white/12 bg-white/12 max-w-md">
-                {[
-                  [`${new Date().getFullYear() - company.foundedYear}+`, 'years'],
-                  ['5', 'delivered'],
-                  ['2', 'active'],
-                ].map(([value, label]) => (
-                  <div key={label} className="bg-white/6 px-3 py-4 text-center">
-                    <p className="font-display text-2xl font-bold text-white">{value}</p>
-                    <p className="eyebrow-label mt-1 text-[9px] text-terracotta-light">{label}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="mx-auto w-full max-w-[400px]">
-              <div className="overflow-hidden rounded-2xl border border-white/18 bg-white/[0.04] shadow-[0_50px_120px_-40px_rgba(0,0,0,0.7)]">
-                <div className="relative aspect-square w-full overflow-hidden bg-black">
-                  <img
-                    src={HERO_IMAGE}
-                    alt="Himashu Luthra, Managing Director of Divine Vision Infratech"
-                    loading="eager"
-                    decoding="async"
-                    fetchPriority="high"
-                    className="h-full w-full object-cover"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(6,31,45,0.05)_0%,transparent_30%,rgba(6,31,45,0.25)_100%)]" />
-                </div>
-                <div className="flex items-center justify-between gap-3 border-t border-white/12 bg-white/[0.06] px-5 py-4">
-                  <div>
-                    <p className="text-sm font-bold text-white">Himashu Luthra</p>
-                    <p className="mt-0.5 text-xs text-white/62">Managing Director, Divine Vision Infratech</p>
-                  </div>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-terracotta text-xs font-bold text-white">
-                    HL
-                  </span>
-                </div>
-              </div>
-            </div>
+    <main className="au-page au-fs">
+      {/* Cinematic opening: the MD's office film plays silently on the right
+          and melts into navy on the left, where the headline sits. */}
+      <section className="au-fs-hero" aria-labelledby="fs-title">
+        <video
+          className="au-fs-hero-film"
+          src={HERO_FILM}
+          poster={HERO_POSTER}
+          autoPlay={!reduceMotion}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+        />
+        <div className="au-wrap au-fs-hero-copy">
+          <span className="au-eyebrow">Founder&rsquo;s Page</span>
+          <h1 className="au-fs-h1" id="fs-title">
+            Honouring Our Legacy.
+            <em>Securing Your Family&rsquo;s Tomorrow.</em>
+          </h1>
+          <p className="au-fs-intro">
+            For {yearsInOperation}+ years, two generations of the Luthra family have turned NH-1 corridor land into
+            RERA-approved townships that families actually live in, from Ganaur to Karnal to Kurukshetra.
+          </p>
+          <div className="au-fs-hero-actions">
+            <a className="au-fs-btn is-gold" href="#family">
+              Meet the Family
+            </a>
+            <button type="button" className="au-fs-btn" onClick={onBookVisit}>
+              Book a Site Visit
+            </button>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* The family's history, in the order it happened. */}
-        <section className="border-b border-hairline bg-surface px-4 pb-16 pt-10 sm:px-10 sm:pb-24 sm:pt-14">
-          <div className="mx-auto max-w-6xl">
-            <div className="grid gap-px overflow-hidden rounded-xl border border-hairline bg-hairline md:grid-cols-3">
-              {timeline.map((stop) => (
-                <div key={stop.eyebrow} className="bg-surface p-6 sm:p-7">
-                  <p className="eyebrow-label text-terracotta">{stop.eyebrow}</p>
-                  <h3 className="mt-2.5 font-display text-xl font-bold leading-tight text-ink sm:text-2xl">
-                    {stop.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-[1.75] text-ink-muted">{stop.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* The Divine standard — the same three commitments the old page
-            listed, now given room and an icon each. */}
-        <section className="bg-bg px-4 py-16 sm:px-10 sm:py-24">
-          <div className="mx-auto max-w-6xl">
-            <div className="max-w-2xl">
-              <span className="eyebrow-label text-terracotta">The Divine standard</span>
-              <h2 className="mt-4 max-w-[18ch] font-display text-balance text-3xl font-bold leading-[1.12] text-ink sm:text-5xl">
-                What every township is built to deliver.
-              </h2>
-            </div>
-            <div className="mt-10 grid gap-5 sm:grid-cols-3">
-              {standards.map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-xl border border-hairline bg-surface p-6 shadow-[0_22px_58px_-46px_rgba(6,31,45,0.34)] sm:p-7"
-                >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-terracotta/12 text-terracotta">
-                    <StandardIcon path={item.icon} />
-                  </span>
-                  <h3 className="mt-5 font-display text-xl font-bold leading-tight text-ink">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-[1.75] text-ink-muted">{item.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Our goals — numbered, the way a promise reads better than a
-            service list. */}
-        <section className="border-y border-hairline bg-surface px-4 py-16 sm:px-10 sm:py-24">
-          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
-            <div>
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-chrome/8 text-chrome">
-                <StandardIcon path={compassPath} />
+      <section className="au-fs-family" id="family" aria-labelledby="family-title">
+        <div className="au-wrap">
+          <AuReveal className="au-fs-head is-centred">
+            <span className="au-eyebrow">Meet the Family</span>
+            <h2 className="au-h2" id="family-title">
+              The family behind <em>Divine Vision.</em>
+            </h2>
+          </AuReveal>
+        </div>
+        <div className="au-wrap au-fs-cards">
+          {family.map(({ name, role, image, quote }) => (
+            <AuReveal as="article" key={name} className="au-fs-card">
+              <span className="au-fs-photo">
+                <img src={image} alt={`${name}, ${role}`} width={480} height={600} decoding="async" />
               </span>
-              <span className="eyebrow-label mt-5 block text-terracotta">Our goals</span>
-              <h2 className="mt-3 max-w-[14ch] font-display text-balance text-3xl font-bold leading-[1.12] text-ink sm:text-4xl">
-                Growth measured in handovers, not headlines.
-              </h2>
-            </div>
-            <div className="grid gap-0">
-              {goals.map((goal, index) => (
-                <div
-                  key={goal.title}
-                  className="grid grid-cols-[56px_minmax(0,1fr)] gap-4 border-t border-hairline py-6 first:border-t-0 first:pt-0 sm:grid-cols-[72px_minmax(0,1fr)]"
-                >
-                  <span className="font-display text-2xl font-bold text-terracotta sm:text-3xl">
-                    0{index + 1}
-                  </span>
-                  <div>
-                    <h3 className="font-display text-lg font-bold leading-tight text-ink sm:text-xl">{goal.title}</h3>
-                    <p className="mt-2 text-sm leading-[1.75] text-ink-muted">{goal.text}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+              <span className="au-fs-role">{role}</span>
+              <h2>{name}</h2>
+              <blockquote>
+                <p>{quote}</p>
+              </blockquote>
+            </AuReveal>
+          ))}
+        </div>
+      </section>
 
-        {/* Corridor legacy + delivered record — the receipts. */}
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-10 sm:py-24">
-          <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="relative overflow-hidden rounded-xl bg-chrome p-6 text-white sm:p-8">
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_0%,rgba(201,164,92,0.14),transparent_65%)]" />
-              <div className="relative">
-                <p className="eyebrow-label text-terracotta-light">The record</p>
-                <p className="mt-4 font-display text-5xl font-bold">
-                  {new Date().getFullYear() - company.foundedYear}+
-                </p>
-                <p className="mt-2 text-sm leading-[1.7] text-white/72">
-                  Years on the NH-1 corridor, guided by a clear goal: deliver refined plotted communities with
-                  credible approvals, visible progress and long-term value.
-                </p>
-                <div className="mt-6 grid grid-cols-2 gap-3">
-                  {company.locations.map((location) => (
-                    <span key={location} className="rounded-lg border border-white/12 bg-white/8 px-3 py-3 text-sm font-semibold">
-                      {location}
-                    </span>
-                  ))}
-                  <span className="rounded-lg border border-white/12 bg-white/8 px-3 py-3 text-sm font-semibold">
-                    {company.compliance.join(' & ')}-approved
-                  </span>
-                </div>
+      <section className="au-fs-journey" aria-labelledby="journey-title">
+        <div className="au-wrap">
+          <AuReveal className="au-fs-head">
+            <span className="au-eyebrow">Our Journey</span>
+            <h2 className="au-h2" id="journey-title">
+              From one township <em>to a legacy.</em>
+            </h2>
+          </AuReveal>
+          <ol className="au-fs-steps">
+            {journey.map((stop) => (
+              <AuReveal as="li" key={stop.eyebrow} className="au-fs-step">
+                <span className="au-fs-when">{stop.when}</span>
+                <span className="au-fs-step-eyebrow">{stop.eyebrow}</span>
+                <h3>{stop.title}</h3>
+                <p>{stop.text}</p>
+              </AuReveal>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-                <div className="mt-8 border-t border-white/12 pt-8">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-terracotta-light/50 text-terracotta-light">
-                    <StandardIcon path={compassPath} />
-                  </span>
-                  <p className="eyebrow-label mt-4 text-terracotta-light">Our vision</p>
-                  <h2 className="mt-3 font-display text-balance text-2xl font-bold leading-[1.2] sm:text-3xl">
-                    To make land ownership along NH-1 something a family is proud to inherit.
-                  </h2>
-                  <p className="mt-3 text-sm leading-[1.75] text-white/70">
-                    Not a plot number on a certificate — a place the next generation points to and says their
-                    family built it, on purpose, on this road.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={onBookVisit}
-                    className="mt-6 rounded-none border border-terracotta-light bg-terracotta-light px-6 py-3 text-sm font-semibold uppercase tracking-[0.04em] text-chrome transition-colors hover:border-white hover:bg-white"
-                  >
-                    Book a site visit
-                  </button>
+      <section className="au-fs-record" aria-labelledby="record-title">
+        <div className="au-wrap">
+          <AuReveal className="au-fs-head">
+            <span className="au-eyebrow">The Record</span>
+            <h2 className="au-h2" id="record-title">
+              {deliveredRecords.length} projects, <em>delivered.</em>
+            </h2>
+          </AuReveal>
+          <ol className="au-fs-records">
+            {deliveredRecords.map((record) => (
+              <li key={`${record.name}-${record.location}`}>
+                <span className="au-fs-year">{record.year}</span>
+                <div>
+                  <h3>{record.name}</h3>
+                  {record.detail && <p>{record.detail}</p>}
                 </div>
-              </div>
-            </div>
+                <span className="au-fs-place">{record.location}</span>
+              </li>
+            ))}
+          </ol>
+          <Link className="au-text-link au-fs-more" to="/residences">
+            Explore our projects <ArrowRight />
+          </Link>
+        </div>
+      </section>
 
-            <div className="overflow-hidden rounded-xl border border-hairline bg-surface">
-              {deliveredRecords.map((record, index) => (
-                <div
-                  key={`${record.name}-${record.location}`}
-                  className={`grid gap-2 px-5 py-5 sm:grid-cols-[96px_minmax(0,1fr)] sm:items-center ${
-                    index > 0 ? 'border-t border-hairline' : ''
-                  }`}
-                >
-                  <span className="eyebrow-label text-terracotta">{record.year}</span>
-                  <div>
-                    <h2 className="text-lg font-bold text-ink">{record.name}</h2>
-                    <p className="mt-1 text-sm text-ink-muted">{record.location}</p>
-                    {record.detail && <p className="mt-1 text-xs leading-relaxed text-ink-muted">{record.detail}</p>}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-      </main>
-    </>
+      <VisitCtaSection onBookVisit={onBookVisit} />
+    </main>
   );
 }

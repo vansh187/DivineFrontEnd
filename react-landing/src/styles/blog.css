@@ -168,9 +168,60 @@
   object-fit: cover;
 }
 
+/* Print clipping page (/newsroom/<id>): the whole clipping, then its text. */
+.au-clip-media {
+  display: flex;
+  justify-content: center;
+  aspect-ratio: auto;
+  padding: 12px;
+  border: 1px solid var(--au-line);
+  background: #fff;
+}
+.au-clip-media img {
+  height: auto;
+  border-radius: 6px;
+}
+.au-clip-standfirst {
+  font: italic 400 1.3rem/1.5 var(--au-serif);
+  color: var(--au-navy);
+}
+.au-prose .au-clip-standfirst,
+.au-prose .au-clip-byline,
+.au-prose .au-clip-note {
+  text-align: left;
+}
+.au-clip-byline {
+  font: 600 12px var(--au-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--au-gold-d);
+}
+.au-clip-note {
+  padding: 10px 14px;
+  border-left: 2px solid var(--au-gold);
+  background: var(--au-ivory);
+  font-size: 14px;
+  color: var(--au-soft);
+}
+.au-clip-original {
+  margin-top: 40px;
+}
+.au-clip-original figcaption {
+  font: 700 11px var(--au-sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--au-gold-d);
+}
+.au-clip-original .au-clip-media {
+  margin: 14px 0 0;
+}
+.au-clip-back {
+  margin-top: 36px;
+}
+
 /* Article text */
 .au-prose {
-  font: 400 16.5px/1.85 var(--au-sans);
+  font: 400 16px/1.85 var(--au-sans);
   color: var(--au-ink);
 }
 .au-prose > * + * {
@@ -286,10 +337,6 @@
     aspect-ratio: 16 / 9;
     margin: 22px 0 24px;
     border-radius: 12px;
-  }
-  .au-prose {
-    font-size: 15.5px;
-    line-height: 1.8;
   }
   /* Short phone lines: hyphenate long words so justified text has no wide gaps. */
   .au-prose p,

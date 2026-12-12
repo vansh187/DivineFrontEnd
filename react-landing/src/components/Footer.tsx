@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { contact, socialLinks } from '../data/contact';
 import { company } from '../data/company';
 import { liveTownships } from '../data/liveTownships';
-import { getGoogleMapsSearchHref, siteMapLocations } from '../data/mapLocations';
+import { footerLocations, getGoogleMapsSearchHref } from '../data/mapLocations';
 import { useAuth, getDisplayName } from '../hooks/useAuth';
 import { prefetchRouteAssets } from '../utils/routePreload';
 import { DivineVisionLogo } from './DivineVisionLogo';
@@ -69,7 +69,7 @@ export function Footer() {
 
           <div>
             <h5>Where we build</h5>
-            {siteMapLocations.map((location) => (
+            {footerLocations.map((location) => (
               <a key={location.label} href={getGoogleMapsSearchHref(location.query)} target="_blank" rel="noreferrer">
                 {location.label}
               </a>

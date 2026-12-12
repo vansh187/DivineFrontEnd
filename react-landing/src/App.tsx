@@ -33,6 +33,7 @@ const BrokerCommissionPage = lazy(() =>
 );
 const ResidencesPage = lazy(() => import('./pages/ResidencesPage').then((m) => ({ default: m.ResidencesPage })));
 const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage').then((m) => ({ default: m.ProjectDetailPage })));
+const AboutUsPage = lazy(() => import('./pages/AboutUsPage').then((m) => ({ default: m.AboutUsPage })));
 const OurStoryPage = lazy(() => import('./pages/OurStoryPage').then((m) => ({ default: m.OurStoryPage })));
 const OurWorkPage = lazy(() => import('./pages/OurWorkPage').then((m) => ({ default: m.OurWorkPage })));
 const BookPlotPage = lazy(() => import('./pages/BookPlotPage').then((m) => ({ default: m.BookPlotPage })));
@@ -40,6 +41,10 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ de
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage })));
 const TermsPage = lazy(() => import('./pages/TermsPage').then((m) => ({ default: m.TermsPage })));
 const FaqPage = lazy(() => import('./pages/FaqPage').then((m) => ({ default: m.FaqPage })));
+const ComingSoonPage = lazy(() => import('./pages/ComingSoonPage').then((m) => ({ default: m.ComingSoonPage })));
+const PressClippingPage = lazy(() =>
+  import('./pages/PressClippingPage').then((m) => ({ default: m.PressClippingPage })),
+);
 const NewsroomPage = lazy(() => import('./pages/NewsroomPage').then((m) => ({ default: m.NewsroomPage })));
 const BlogPage = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogPage })));
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage').then((m) => ({ default: m.BlogPostPage })));
@@ -200,6 +205,7 @@ function AppRoutes() {
             <Route path="/" element={<HomeRoute />} />
             <Route path="/residences" element={<ResidencesPage />} />
             <Route path="/residences/:id" element={<ProjectDetailPage />} />
+            <Route path="/about-us" element={<AboutUsPage />} />
             <Route path="/our-story" element={<OurStoryPage />} />
             <Route path="/our-work" element={<OurWorkPage />} />
             <Route path="/book-plot" element={<BookPlotPage />} />
@@ -207,7 +213,13 @@ function AppRoutes() {
             <Route path="/terms-conditions" element={<TermsPage />} />
             <Route path="/faq" element={<FaqPage />} />
             <Route path="/newsroom" element={<NewsroomPage />} />
+            <Route path="/newsroom/:id" element={<PressClippingPage />} />
             <Route path="/blogs" element={<BlogPage />} />
+            <Route
+              path="/life-at-divine-vision"
+              element={<ComingSoonPage eyebrow="Life at Divine Vision" title="Life at Divine Vision," />}
+            />
+            <Route path="/awards" element={<ComingSoonPage eyebrow="Awards" title="Our awards," />} />
             <Route path="/blogs/:slug" element={<BlogPostPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
