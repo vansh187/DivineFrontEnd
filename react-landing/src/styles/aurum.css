@@ -1370,14 +1370,17 @@ html:has(> body.au-lock) {
     transform: translateX(-50%);
   }
 }
-/* Every card is one height; its width follows its photo, so the whole photo shows. */
+/* Every card is one size. The photos are 9:16 portraits; the card keeps a
+   roomy width but a shorter 3:4 frame, trimming the sky at the top so the
+   buildings stay in view. */
 .au-pt {
-  --pt-photo-h: clamp(220px, 21vw, 320px);
+  --pt-w: clamp(230px, 20vw, 270px);
+  --pt-photo-h: calc(var(--pt-w) * 4 / 3);
   position: relative;
   flex: none;
   display: flex;
   flex-direction: column;
-  width: max-content;
+  width: var(--pt-w);
   overflow: hidden;
   border-radius: 14px;
   background: var(--au-navy);
@@ -1396,10 +1399,10 @@ html:has(> body.au-lock) {
 }
 .au-pt-photo img {
   display: block;
-  width: auto;
-  max-width: none;
+  width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 80%;
   transition: transform 1.2s var(--au-ease);
 }
 .au-pt:hover,
@@ -1956,7 +1959,7 @@ html:has(> body.au-lock) {
     display: none;
   }
   .au-pt {
-    --pt-photo-h: 190px;
+    --pt-w: 190px;
   }
   /* The whole card is the link; on phones the caption keeps the space. */
   .au-pt-go {
@@ -1966,7 +1969,7 @@ html:has(> body.au-lock) {
     padding: 14px 14px;
   }
   .au-pt-cap b {
-    font-size: 17.5px;
+    font-size: 17px;
   }
   .au-pt-set {
     gap: 14px;
