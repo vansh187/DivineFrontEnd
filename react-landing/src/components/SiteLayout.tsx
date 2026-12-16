@@ -26,6 +26,9 @@ function RouteProgressBar() {
  * <Outlet/> content underneath swaps, which is what actually stops the
  * navbar-remount flicker on route changes.
  */
+/** Pages whose hero runs up behind the header, so the bar stays clear until scrolled. */
+const TRANSPARENT_HEADER_ROUTES = new Set(['/', '/about-us']);
+
 export function SiteLayout() {
   const { pathname } = useLocation();
   const [siteVisitOpen, setSiteVisitOpen] = useState(false);
@@ -33,7 +36,7 @@ export function SiteLayout() {
 
   return (
     <>
-      <Navbar onBookVisit={onBookVisit} transparentOnTop={pathname === '/'} />
+      <Navbar onBookVisit={onBookVisit} transparentOnTop={TRANSPARENT_HEADER_ROUTES.has(pathname)} />
       <Suspense fallback={<RouteProgressBar />}>
         <Outlet context={{ onBookVisit } satisfies SiteOutletContext} />
       </Suspense>

@@ -39,7 +39,7 @@ const brokerRouteImporters: Importer[] = [
 // to download once the page has already mounted.
 const routeHeroImages: Record<string, string> = {
   '/our-work': '/townships/ops-hero.jpg',
-  '/about-us': '/about/team-banner.jpg',
+  '/about-us': '/about/office-reception.jpg',
   '/our-story': '/our-story/our-story-hero-poster.jpg',
 };
 

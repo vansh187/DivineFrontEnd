@@ -1690,12 +1690,23 @@ html:has(> body.au-lock) {
   outline: 2px solid var(--au-gold);
   outline-offset: 3px;
 }
-.au-f-brand > p {
+/* Brand column: as wide as the stacked logo, with the line and the social
+   icons centred under it on the logo's own axis. */
+.au-f-brand {
+  display: grid;
+  justify-items: center;
+  justify-self: start;
+  width: fit-content;
+  text-align: center;
+}
+.au-f-grid .au-f-brand > p {
   max-width: 30ch;
   margin-top: 22px;
+  text-align: center;
 }
 .au-f-soc {
   display: flex;
+  justify-content: center;
   gap: 10px;
   margin-top: 18px;
 }

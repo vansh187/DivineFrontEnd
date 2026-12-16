@@ -10,7 +10,7 @@ import { FullScreenMenu } from './FullScreenMenu';
 
 type NavbarProps = {
   onBookVisit?: () => void;
-  /** Home page only: the bar sits transparent over the beige page until scrolled. */
+  /** Home and Our Company: the bar sits transparent over the page top until scrolled. */
   transparentOnTop?: boolean;
 };
 

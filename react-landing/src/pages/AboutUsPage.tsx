@@ -1,53 +1,22 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { DvEmblem } from '../components/DivineVisionLogo';
 import { ArrowRight, AuReveal } from '../components/home/AuReveal';
 import '../styles/listing.css';
 import '../styles/about.css';
 
-export const ABOUT_BANNER = '/about/team-banner.jpg';
+export const ABOUT_BANNER = '/about/office-reception.jpg';
 
-/**
- * "Our Brand Promise": three photo cards, each with a gold line icon.
- * Commitment and Communication are free Unsplash License photos (commercial
- * use, no credit needed): images.unsplash.com photo-1582213782179-e0d53f98f2ca
- * and photo-1577962917302-cd874c4e31d2 (Smartworks Coworking).
- */
-const promises = [
-  {
-    title: 'Commitment',
-    image: '/about/promise-commitment.jpg',
-    alt: 'Hands stacked together in a shared pledge',
-    icon: ['M12 3l7 3v5.5c0 4.7-3 8.9-7 10-4-1.1-7-5.3-7-10V6l7-3Z', 'M8.5 12l2.5 2.5 4.5-5'],
-  },
-  {
-    title: 'Communication',
-    image: '/about/promise-communication.jpg',
-    alt: 'A team meeting, with one colleague presenting to the others',
-    icon: [
-      'M4 4h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z',
-      'M19 8h1a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-1v3l-4-3h-4a1 1 0 0 1-1-1v-1',
-    ],
-  },
-  {
-    title: 'Client Satisfaction',
-    image: '/townships/suraksha-hero.jpg',
-    alt: 'Residents walking through Suraksha Enclave',
-    icon: [
-      'M3 11l9-7 9 7',
-      'M5 9.5V20h14V9.5',
-      'M12 17.5s-3.5-2.2-3.5-4.4a1.9 1.9 0 0 1 3.5-1.1 1.9 1.9 0 0 1 3.5 1.1c0 2.2-3.5 4.4-3.5 4.4Z',
-    ],
-  },
-];
-
-/** "Our Core Values", in the client's order, each with a gold line icon. */
+/** "Our Core Values", in the client's order and words, each with a gold line icon. */
 const coreValues = [
   {
     title: 'Customer First',
+    text: 'Our customers are at the heart of everything we do. We strive to understand their needs, build lasting relationships and deliver experiences rooted in trust and satisfaction.',
     icon: ['M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z', 'M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6'],
   },
   {
-    title: 'Win Win for All',
+    title: 'Win-Win for All',
+    text: 'We believe in creating value for everyone we work with. Through collaboration, fairness and mutual growth, we build relationships where everyone succeeds.',
     icon: [
       'M8 3.5h8v5.5a4 4 0 0 1-8 0V3.5Z',
       'M16 5h3v1.5a3.5 3.5 0 0 1-3.4 3.5',
@@ -58,7 +27,8 @@ const coreValues = [
     ],
   },
   {
-    title: 'Be Humble to Each Other',
+    title: 'Respect & Humility',
+    text: 'We treat everyone with respect, honesty and humility. We value every individual, encourage open communication and believe that mutual respect builds stronger relationships.',
     icon: [
       'M8 10a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
       'M16 10a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
@@ -67,11 +37,13 @@ const coreValues = [
     ],
   },
   {
-    title: 'On Time is Our Commitment',
+    title: 'Commitment to Timeliness',
+    text: 'We value time and take our commitments seriously. We believe in accountability, disciplined execution and working consistently towards our goals.',
     icon: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z', 'M12 7v5l3.5 2'],
   },
   {
     title: 'Learn, Inspire & Grow',
+    text: 'We embrace continuous learning, encourage new ideas and inspire one another to grow. We believe that progress begins with knowledge, innovation and a willingness to improve.',
     icon: [
       'M9.5 18h5',
       'M10.5 21h3',
@@ -91,8 +63,8 @@ function LineIcon({ paths }: { paths: string[] }) {
 }
 
 /**
- * Our Core Values: an editorial list of the five values beside a navy
- * showcase panel. Hovering a value brings its icon, number and name into the
+ * Our Core Values: an editorial list of the five values (name and the
+ * client's line under it) beside a navy showcase panel (the brand emblem as its watermark). Hovering a value brings its icon, number and name into the
  * panel (decorative, so hidden from screen readers; the list carries the text).
  */
 function CoreValues() {
@@ -113,11 +85,8 @@ function CoreValues() {
       <div className="au-wrap au-values-grid">
         <div className="au-values-side">
           <div className="au-values-show" aria-hidden="true">
-            <span className="au-values-show-mark">
-              Divine
-              <br />
-              Vision
-            </span>
+            {/* The Divine Vision emblem as a faint gold watermark behind the value. */}
+            <DvEmblem className="au-values-show-mark" />
             <div className="au-values-show-in" key={active}>
               <span className="au-values-show-icon">
                 <LineIcon paths={shown.icon} />
@@ -128,7 +97,7 @@ function CoreValues() {
         </div>
 
         <ol className="au-values-list">
-          {coreValues.map(({ title, icon }, index) => (
+          {coreValues.map(({ title, text, icon }, index) => (
             <li
               key={title}
               className={`au-values-row${index === active ? ' is-active' : ''}`}
@@ -137,7 +106,10 @@ function CoreValues() {
               <span className="au-values-row-num" aria-hidden="true">
                 {number(index)}
               </span>
-              <h3>{title}</h3>
+              <div className="au-values-row-text">
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
               <span className="au-values-row-icon">
                 <LineIcon paths={icon} />
               </span>
@@ -150,22 +122,22 @@ function CoreValues() {
 }
 
 /**
- * /about-us ("Our Company" in the menu): the team banner, then the company
- * statement as the client wrote it (one justified column), Our Brand Promise,
- * Our Vision and Our Core Values.
+ * /about-us ("Our Company" in the menu): the office reception banner, the
+ * client's introduction (three centred serif paragraphs) and its links, then
+ * Our Vision and Mission, Our Core Values and Our Future Direction.
  */
 export function AboutUsPage() {
   return (
     <>
       <link rel="preload" as="image" href={ABOUT_BANNER} fetchPriority="high" />
       <main className="au-page au-about-page">
-        {/* Hero banner: the team photo alone, full width under the header. */}
+        {/* Hero banner: the reception photo alone, full width under the header. */}
         <section className="au-about-hero" aria-labelledby="about-title">
           <img
             src={ABOUT_BANNER}
-            alt="The Divine Vision Infratech team together at a festive celebration"
-            width={1470}
-            height={862}
+            alt="The Divine Vision reception: a marble front desk beneath the gold Divine Vision logo and the line Shaping Spaces. Enriching Lives."
+            width={1082}
+            height={608}
             decoding="async"
             fetchPriority="high"
           />
@@ -177,80 +149,90 @@ export function AboutUsPage() {
 
         <div className="au-wrap">
           <section className="au-about-body" aria-labelledby="about-company-title">
-            <AuReveal className="au-about-text">
-              <h2 className="sr-only" id="about-company-title">
-                About Divine Vision Infratech
-              </h2>
-              <p className="au-about-lead">
-                Divine Vision Infratech, established in 2005, has become a distinguished name in the real estate arena.
+            <h2 className="sr-only" id="about-company-title">
+              About Divine Vision Infratech
+            </h2>
+            {/* The client's introduction, straight after the banner: three
+                paragraphs in one style, framed by two short gold rules. */}
+            <AuReveal className="au-about-intro">
+              <p>
+                Established in 2005, Divine Vision Infratech is shaping Haryana’s real estate landscape through
+                thoughtfully planned developments. Built on trust, transparency and quality, our journey continues to
+                create spaces and enrich lives.
               </p>
               <p>
-                We are steadfast in our commitment to uncompromising quality and pioneering innovation. Our success
-                speaks for itself: 7 projects delivered and over 5,000 thrilled homeowners stand as a testament to our
-                dedication.
+                Divine Vision Infratech Pvt. Ltd. is a Haryana-based real estate development company specialising in
+                plotted developments and thoughtfully planned residential communities.
               </p>
               <p>
-                We are driven by a passion to transform dreams into tangible realities. This is achieved through
-                synergistic collaboration with our clients and an unwavering adherence to the most rigorous construction
-                standards.
+                With a presence across Ganaur, Sonipat, Karnal and Kurukshetra, our journey is built on transparency,
+                quality and customer trust. Guided by a vision for responsible growth, we continue to explore emerging
+                opportunities and contribute to Haryana’s evolving real estate landscape.
               </p>
-              <div className="au-about-links">
-                <Link className="au-btn au-btn-line" to="/residences">
-                  Explore our projects <ArrowRight />
-                </Link>
-                <Link className="au-text-link" to="/our-story">
-                  Meet our founder <ArrowRight />
-                </Link>
-              </div>
             </AuReveal>
-
-          </section>
-
-          <section className="au-promise" aria-labelledby="promise-title">
-            <AuReveal className="au-promise-head">
-              <span className="au-eyebrow">What we stand by</span>
-              <h2 className="au-h2" id="promise-title">
-                Our Brand <em>Promise.</em>
-              </h2>
-            </AuReveal>
-            <ul className="au-promise-grid">
-              {promises.map(({ title, image, alt, icon }) => (
-                <AuReveal as="li" key={title} className="au-promise-tile">
-                  <div className="au-promise-media">
-                    <img src={image} alt={alt} loading="lazy" decoding="async" />
-                  </div>
-                  <div className="au-promise-body">
-                    <span className="au-promise-icon">
-                      <LineIcon paths={icon} />
-                    </span>
-                    <h3>{title}</h3>
-                  </div>
-                </AuReveal>
-              ))}
-            </ul>
+            <div className="au-about-links">
+              <Link className="au-btn au-btn-line" to="/residences">
+                Explore our projects <ArrowRight />
+              </Link>
+              <Link className="au-text-link" to="/our-story">
+                Meet our founder <ArrowRight />
+              </Link>
+            </div>
           </section>
         </div>
 
-        {/* Our Vision: full-width band over the OPS Divine Greens street render. */}
-        <section className="au-vision" aria-labelledby="vision-title">
+        {/* Our Vision and Our Mission: full-width band over the OPS Divine Greens
+            street render, the two side by side on wide screens. */}
+        <section className="au-vision" aria-label="Our vision and mission">
           <img src="/townships/ops-hero.jpg" alt="" loading="lazy" decoding="async" />
-          <AuReveal className="au-wrap au-vision-copy">
-            <span className="au-eyebrow">Our Vision</span>
-            <h2 className="au-vision-h2" id="vision-title">
-              Your Success is <em>Our Priority.</em>
-            </h2>
-            <p>
-              We are dedicated to transforming the landscape of real estate with a focus on creating spaces that resonate
-              with the dreams and aspirations of our clients. Every project we undertake is a commitment to excellence,
-              innovation, and the highest standards of quality. We believe that a home is more than just a
-              structure&mdash;it&rsquo;s a sanctuary, a place where memories are made. Our vision is to build not just
-              properties, but thriving communities where people can live, grow, and prosper. With an unwavering
-              commitment to transparency and client satisfaction, we aim to be the most trusted name in real estate.
-            </p>
-          </AuReveal>
+          <div className="au-wrap au-vision-grid">
+            <AuReveal className="au-vision-copy">
+              <span className="au-eyebrow">Our Vision</span>
+              <h2 className="au-vision-h2">
+                Building a Legacy <em>Beyond Developments</em>
+              </h2>
+              <p>
+                To become one of Haryana’s most trusted and progressive real estate brands by creating thoughtfully
+                planned communities that inspire better living, encourage growth and shape the future of the region.
+              </p>
+            </AuReveal>
+            <AuReveal className="au-vision-copy">
+              <span className="au-eyebrow">Our Mission</span>
+              <h2 className="au-vision-h2">
+                Turning Aspirations into <em>Meaningful Spaces</em>
+              </h2>
+              <p>
+                To develop well-planned, quality-driven and strategically located projects that bring together
+                connectivity, thoughtful design and customer-focused development. We are committed to transparency,
+                lasting relationships and creating long-term value for our customers and stakeholders.
+              </p>
+            </AuReveal>
+          </div>
         </section>
 
         <CoreValues />
+
+        {/* Our Future Direction, closing on the company name and tagline. */}
+        <section className="au-future" aria-labelledby="future-title">
+          <AuReveal className="au-wrap au-future-in">
+            <span className="au-eyebrow">Our Future Direction</span>
+            <h2 className="au-h2" id="future-title">
+              Growing with <em>Tomorrow’s Aspirations</em>
+            </h2>
+            <p>
+              As Haryana’s real estate landscape evolves, Divine Vision aims to expand its regional presence, explore
+              emerging growth opportunities and develop thoughtfully planned communities.
+            </p>
+            <p>
+              With a focus on quality, connectivity, customer relationships and responsible growth, we strive to create
+              lasting value and contribute to the future of modern living.
+            </p>
+            <div className="au-future-sign">
+              <span className="au-future-name">Divine Vision Infratech Pvt. Ltd.</span>
+              <span className="au-future-tag">Shaping Spaces. Enriching Lives.</span>
+            </div>
+          </AuReveal>
+        </section>
       </main>
     </>
   );
