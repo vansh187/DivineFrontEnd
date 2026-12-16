@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DvEmblem } from '../components/DivineVisionLogo';
 import { ArrowRight, AuReveal } from '../components/home/AuReveal';
+import { PageBackArrow } from '../components/PageBackArrow';
 import '../styles/listing.css';
 import '../styles/about.css';
 
@@ -148,6 +149,11 @@ export function AboutUsPage() {
         </section>
 
         <div className="au-wrap">
+          {/* In the page under the banner, not floating over the photo. */}
+          <div className="au-about-back">
+            <PageBackArrow />
+          </div>
+
           <section className="au-about-body" aria-labelledby="about-company-title">
             <h2 className="sr-only" id="about-company-title">
               About Divine Vision Infratech

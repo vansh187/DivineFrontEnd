@@ -4,9 +4,10 @@ import { useNavigate, useLocation } from 'react-router-dom';
 /**
  * Routes where this floating control is not shown: the site root is already
  * home, the newsroom and blog pages have their own back arrow beside their
- * heading, and the Founder's Page opens on a centred navy band it would sit on.
+ * heading, the Founder's Page opens on a centred navy band it would sit on,
+ * and Our Company has its own back arrow under its full-bleed banner.
  */
-const HIDDEN_ON = new Set(['/', '/newsroom', '/blogs', '/our-story']);
+const HIDDEN_ON = new Set(['/', '/newsroom', '/blogs', '/our-story', '/about-us']);
 
 function ChevronLeftIcon() {
   return (

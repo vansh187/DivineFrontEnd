@@ -71,10 +71,14 @@
 .au-about-intro p:last-child {
   margin-bottom: 0;
 }
+/* Back arrow: top left of the content, just under the banner. */
+.au-about-back {
+  margin-top: clamp(20px, 2.4vw, 32px);
+}
 /* The introduction and its links: one centred column under the banner. */
 .au-about-body {
   max-width: 860px;
-  margin: clamp(56px, 7vw, 96px) auto 0;
+  margin: clamp(16px, 3vw, 48px) auto 0;
 }
 .au-about-links {
   display: flex;
