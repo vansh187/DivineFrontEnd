@@ -14,6 +14,7 @@ import { AuthProvider, useAuth } from './hooks/useAuth';
 import { idlePrefetchForRole } from './utils/routePreload';
 import type { Role } from './services/authApi';
 import seoPages from './data/seo-pages.json';
+import { findClipping } from './data/pressReleases';
 
 // Only the landing page ships in the initial bundle. Every other route is
 // fetched on navigation so a first-time visitor isn't downloading the whole
@@ -56,10 +57,12 @@ const roleHome: Record<Role, string> = {
 
 const pageMetadataByPath = Object.fromEntries(seoPages.map(({ path, title, description }) => [path, { title, description }]));
 
-/** Tab titles for the signed-in workspaces. They aren't in seo-pages.json (no
- * crawlable HTML is generated for them) and stay noindex, but they are real
- * pages - without this every one of them was titled "Page not found". */
-const workspacePageTitles: Record<string, string> = {
+/** Tab titles for real pages that aren't in seo-pages.json (no crawlable HTML
+ * is generated for them) and stay noindex: the signed-in workspaces and the
+ * coming-soon pages. Without this every one of them was titled "Page not found". */
+const unlistedPageTitles: Record<string, string> = {
+  '/awards': 'Awards',
+  '/life-at-divine-vision': 'Life at Divine Vision',
   '/customer': 'Customer Dashboard',
   '/customer/plots': 'Available Plots',
   '/customer/profile': 'My Profile',
@@ -72,14 +75,22 @@ const workspacePageTitles: Record<string, string> = {
 };
 const SITE_NAME = 'Divine Vision Infratech';
 
+/** A noindex page's tab title: a listed one above, or a print clipping's headline. */
+function unlistedPageTitle(path: string) {
+  if (unlistedPageTitles[path]) return unlistedPageTitles[path];
+  if (path.startsWith('/newsroom/')) return findClipping(path.slice('/newsroom/'.length))?.headline;
+  return undefined;
+}
+
 function RouteMetadata() {
   const { pathname } = useLocation();
   useEffect(() => {
     const normalizedPath = pathname.replace(/\/$/, '') || '/';
     const metadata = pageMetadataByPath[normalizedPath];
     const noindex = !metadata;
-    const workspaceTitle = workspacePageTitles[normalizedPath];
-    document.title = metadata?.title ?? (workspaceTitle ? `${workspaceTitle} | ${SITE_NAME}` : `Page not found | ${SITE_NAME}`);
+    const unlistedTitle = unlistedPageTitle(normalizedPath);
+    const title = metadata?.title ?? (unlistedTitle ? `${unlistedTitle} | ${SITE_NAME}` : `Page not found | ${SITE_NAME}`);
+    document.title = title;
     const setMeta = (selector: string, attribute: string, value: string) => {
       let element = document.head.querySelector<HTMLMetaElement>(selector);
       if (!element) { element = document.createElement('meta'); document.head.appendChild(element); }
@@ -90,7 +101,7 @@ function RouteMetadata() {
     setMeta('meta[name="robots"]', 'name', 'robots');
     document.head.querySelector('meta[name="robots"]')?.setAttribute('content', noindex ? 'noindex, nofollow' : 'index, follow');
     setMeta('meta[property="og:title"]', 'property', 'og:title');
-    document.head.querySelector('meta[property="og:title"]')?.setAttribute('content', metadata?.title ?? 'Page not found');
+    document.head.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
     setMeta('meta[property="og:description"]', 'property', 'og:description');
     document.head.querySelector('meta[property="og:description"]')?.setAttribute('content', metadata?.description ?? '');
     setMeta('meta[property="og:url"]', 'property', 'og:url');
@@ -98,7 +109,7 @@ function RouteMetadata() {
     setMeta('meta[name="twitter:card"]', 'name', 'twitter:card');
     document.head.querySelector('meta[name="twitter:card"]')?.setAttribute('content', 'summary_large_image');
     setMeta('meta[name="twitter:title"]', 'name', 'twitter:title');
-    document.head.querySelector('meta[name="twitter:title"]')?.setAttribute('content', metadata?.title ?? 'Page not found');
+    document.head.querySelector('meta[name="twitter:title"]')?.setAttribute('content', title);
     setMeta('meta[name="twitter:description"]', 'name', 'twitter:description');
     document.head.querySelector('meta[name="twitter:description"]')?.setAttribute('content', metadata?.description ?? '');
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');

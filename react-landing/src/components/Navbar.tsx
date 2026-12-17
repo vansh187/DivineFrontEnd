@@ -55,7 +55,7 @@ function HeaderDropdown({ label, links, pathname }: { label: string; links: Head
               }}
             >
               <b>{link.label}</b>
-              <small>{link.note}</small>
+              {link.note && <small>{link.note}</small>}
             </Link>
           );
         })}

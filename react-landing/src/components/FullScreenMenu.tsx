@@ -18,14 +18,17 @@ interface FullScreenMenuProps {
 
 const roleHome = { customer: '/customer', broker: '/broker' } as const;
 
+/** The one photo on the menu's left: the office reception, under the Divine Vision wall logo. */
+const MENU_PHOTO = '/about/office-reception.jpg';
+
 /**
- * Split-screen site menu: a photograph on the left that follows whichever
- * section is hovered, the section list and its sub-links on the right.
- * Below 980px the photo is dropped and sub-links expand under their section.
+ * Split-screen site menu: the reception photo on the left, the section list
+ * and its sub-links on the right. Below 980px the photo is dropped and
+ * sub-links expand under their section.
  */
 export function FullScreenMenu({ open, onClose, onBookVisit, returnFocusRef }: FullScreenMenuProps) {
   const [active, setActive] = useState(0);
-  // Don't download eight full-bleed photos until someone actually opens the menu.
+  // Don't download the menu photo until someone actually opens the menu.
   const [hasOpened, setHasOpened] = useState(false);
   const panelRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -141,15 +144,7 @@ export function FullScreenMenu({ open, onClose, onBookVisit, returnFocusRef }: F
   return (
     <div id="au-fm" className={`au-fm${open ? ' is-open' : ''}`} aria-hidden={!open} inert={!open}>
       <div className="au-fm-img" aria-hidden="true">
-        {hasOpened &&
-          // Each slide: a blurred copy filling the panel, and the photo itself
-          // framed near its own size so small photos never look pixelated.
-          fullMenu.map((item, index) => (
-            <span key={item.label} className={`au-fm-slide${index === active ? ' is-on' : ''}`}>
-              <img className="au-fm-bg" src={item.image} alt="" decoding="async" />
-              <img className="au-fm-photo" src={item.image} alt="" decoding="async" />
-            </span>
-          ))}
+        {hasOpened && <img className="au-fm-photo" src={MENU_PHOTO} alt="" decoding="async" />}
       </div>
 
       <aside

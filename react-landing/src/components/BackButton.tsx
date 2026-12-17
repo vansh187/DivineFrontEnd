@@ -3,9 +3,10 @@ import { useNavigate, useLocation } from 'react-router-dom';
 
 /**
  * Routes where this floating control is not shown: the site root is already
- * home, the newsroom and blog pages have their own back arrow beside their
- * heading, the Founder's Page opens on a centred navy band it would sit on,
- * and Our Company has its own back arrow under its full-bleed banner.
+ * home, the newsroom and blog pages (and each blog post and print clipping)
+ * have their own back arrow beside their heading, the Founder's Page opens on
+ * a centred navy band it would sit on, and Our Company has its own back arrow
+ * under its full-bleed banner.
  */
 const HIDDEN_ON = new Set(['/', '/newsroom', '/blogs', '/our-story', '/about-us']);
 
@@ -49,10 +50,19 @@ export function BackButton() {
     return () => window.removeEventListener('scroll', onScroll);
   }, [location.pathname]);
 
-  if (HIDDEN_ON.has(location.pathname) || location.pathname.startsWith('/blogs/')) return null;
+  if (
+    HIDDEN_ON.has(location.pathname) ||
+    location.pathname.startsWith('/blogs/') ||
+    location.pathname.startsWith('/newsroom/')
+  ) {
+    return null;
+  }
 
+  // `key` is 'default' only on the page the visitor arrived on, so going back
+  // stays on this site: a visitor who came from a search result goes home
+  // rather than back to the search page.
   const handleBack = () => {
-    if (window.history.length > 1) {
+    if (location.key !== 'default') {
       navigate(-1);
     } else {
       navigate('/');

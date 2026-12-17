@@ -488,44 +488,19 @@ html:has(> body.au-lock) {
   clip-path: inset(0 0 0 0);
   transition-delay: 0.12s;
 }
-/* One slide per menu item: the photo framed near its own pixel size over a
-   blurred, darkened copy of itself that fills the panel. Blur cannot
-   pixelate, so the panel stays full while the photo stays sharp. */
-.au-fm-slide {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 48px;
-  opacity: 0;
-  transition: opacity 0.8s;
-}
-.au-fm-slide.is-on {
-  opacity: 1;
-}
-.au-fm-bg {
+/* One photo fills the panel edge to edge, centred on the wall logo, and
+   settles from a slight zoom as the menu opens. */
+.au-fm-photo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: blur(34px) saturate(1.15) brightness(0.62);
-  transform: scale(1.2);
+  object-position: center 35%;
+  transform: scale(1.06);
+  transition: transform 1.6s var(--au-ease);
 }
-.au-fm-photo {
-  position: relative;
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: min(100%, 720px);
-  max-height: 100%;
-  padding: 8px;
-  background: #fff;
-  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.65);
-  transform: scale(0.96) translateY(10px);
-  transition: transform 1.4s var(--au-ease);
-}
-.au-fm-slide.is-on .au-fm-photo {
+.au-fm.is-open .au-fm-photo {
   transform: none;
 }
 .au-fm-panel {

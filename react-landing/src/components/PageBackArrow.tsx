@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 function ArrowLeftIcon() {
   return (
@@ -10,18 +10,21 @@ function ArrowLeftIcon() {
 
 /**
  * The small back arrow that sits beside a page's heading (styled by
- * listing.css). Goes to the previous page, or to `fallback` when the page was
- * opened directly.
+ * listing.css). Goes to the previous page on this site, or to `fallback` when
+ * this is the page the visitor arrived on (opened directly, or from a search
+ * result or another site), so it never takes them off the site.
  */
 export function PageBackArrow({ fallback = '/' }: { fallback?: string }) {
   const navigate = useNavigate();
+  // 'default' marks the entry page: there is no earlier page of ours to go back to.
+  const { key } = useLocation();
   return (
     <button
       type="button"
       className="au-page-back"
       aria-label="Go back"
       title="Back"
-      onClick={() => (window.history.length > 1 ? navigate(-1) : navigate(fallback))}
+      onClick={() => (key !== 'default' ? navigate(-1) : navigate(fallback))}
     >
       <ArrowLeftIcon />
     </button>

@@ -30,9 +30,10 @@ describe('liveTownships', () => {
     expect(fullMenu.some((item) => item.label === 'Delivered')).toBe(false);
   });
 
-  it('lists every live township under Residential Projects in the header dropdown', () => {
-    const residential = projectMenuLinks.find((l) => l.label === 'Residential Projects');
-    expect(residential?.href).toBe('/residences');
-    for (const t of liveTownships) expect(residential?.note).toContain(t.name);
+  it('shows the header "Our Projects" dropdown as headings only, with no project names under them', () => {
+    expect(projectMenuLinks).toEqual([
+      { label: 'Residential Projects', href: '/residences' },
+      { label: 'Industrial Projects', href: '/#projects' },
+    ]);
   });
 });

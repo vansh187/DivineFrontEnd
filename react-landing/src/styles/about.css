@@ -75,24 +75,10 @@
 .au-about-back {
   margin-top: clamp(20px, 2.4vw, 32px);
 }
-/* The introduction and its links: one centred column under the banner. */
+/* The introduction: one centred column under the banner. */
 .au-about-body {
   max-width: 860px;
   margin: clamp(16px, 3vw, 48px) auto 0;
-}
-.au-about-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 18px 28px;
-  margin-top: 32px;
-}
-/* Side by side with the button: drop the text link's usual top margin and
-   balance its underline padding, so both labels share one centre line. */
-.au-about-links .au-text-link {
-  margin-top: 0;
-  padding-top: 5px;
 }
 
 /* Our Vision and Our Mission: full-width band, the street render under a navy

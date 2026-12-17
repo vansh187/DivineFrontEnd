@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { DvEmblem } from '../components/DivineVisionLogo';
-import { ArrowRight, AuReveal } from '../components/home/AuReveal';
+import { AuReveal } from '../components/home/AuReveal';
 import { PageBackArrow } from '../components/PageBackArrow';
 import '../styles/listing.css';
 import '../styles/about.css';
@@ -124,7 +123,7 @@ function CoreValues() {
 
 /**
  * /about-us ("Our Company" in the menu): the office reception banner, the
- * client's introduction (three centred serif paragraphs) and its links, then
+ * client's introduction (three centred serif paragraphs), then
  * Our Vision and Mission, Our Core Values and Our Future Direction.
  */
 export function AboutUsPage() {
@@ -176,14 +175,6 @@ export function AboutUsPage() {
                 opportunities and contribute to Haryana’s evolving real estate landscape.
               </p>
             </AuReveal>
-            <div className="au-about-links">
-              <Link className="au-btn au-btn-line" to="/residences">
-                Explore our projects <ArrowRight />
-              </Link>
-              <Link className="au-text-link" to="/our-story">
-                Meet our founder <ArrowRight />
-              </Link>
-            </div>
           </section>
         </div>
 
