@@ -687,6 +687,10 @@ html:has(> body.au-lock) {
 .au-fm-sub ul.is-on li:nth-child(4) > * {
   transition-delay: 0.15s;
 }
+/* Inline sub-options under their item: phones only. */
+.au-fm-inline {
+  display: none;
+}
 .au-fm-foot {
   display: flex;
   align-items: center;
@@ -1819,7 +1823,8 @@ html:has(> body.au-lock) {
   .au-da-fab {
     padding: 8px;
   }
-  .au-da-fab span {
+  /* Hide only the text label; the orb is a span too and must stay visible. */
+  .au-da-fab > span:not(.au-orb) {
     display: none;
   }
 }
@@ -1878,15 +1883,27 @@ html:has(> body.au-lock) {
   .au-fm-cols {
     grid-template-columns: 1fr;
   }
+  /* The side column gives way to sub-options opening under their item. */
   .au-fm-sub {
-    padding: 18px 0 0;
-  }
-  .au-fm-sub ul {
-    position: static;
     display: none;
   }
-  .au-fm-sub ul.is-on {
+  .au-fm-inline.is-on {
     display: block;
+    list-style: none;
+    margin: 2px 0 10px;
+    padding: 0 0 0 18px;
+    border-left: 1px solid rgba(201, 164, 92, 0.6);
+  }
+  .au-fm-main .au-fm-inline a,
+  .au-fm-main .au-fm-inline button {
+    padding: 6px 0;
+    font: 500 16px/1.3 var(--au-serif);
+    letter-spacing: 0.06em;
+    color: var(--au-soft);
+  }
+  .au-fm-main .au-fm-inline a::after,
+  .au-fm-main .au-fm-inline button::after {
+    display: none;
   }
   .au-hero {
     /* Clears the 64px header with the same small gap as the sides. */
@@ -1939,18 +1956,22 @@ html:has(> body.au-lock) {
   .au-statement-body p {
     hyphens: auto;
   }
-  /* On phones the card sits at the top of the frame: the message is the first
-     thing read, and the chat bubble at the bottom can't cover the buttons. */
+  /* Exactly one screen tall on phones (no 640px floor), so the card pinned to
+     the frame's foot is always on screen at first paint. Its headline and
+     buttons need only ~170px, which fits any phone taller than ~320px. */
+  .au-hero {
+    min-height: 0;
+  }
+  /* On phones the card sits at the foot of the frame, lifted just enough that
+     the round chat button (48px, 12px from the corner) never covers the buttons. */
   .au-hero-card {
     left: 30px;
-    /* hero padding (72) + clearance below the sound toggle (12 + 44) */
-    top: 136px;
-    bottom: auto;
+    bottom: 64px;
     width: calc(100% - 60px);
   }
-  /* Copy sits at the top on phones, so the scrim darkens from the top instead. */
+  /* Scrim darkens from the bottom, behind the copy. */
   .au-frame::after {
-    background: linear-gradient(180deg, rgba(6, 12, 30, 0.78) 0%, rgba(6, 12, 30, 0.55) 45%, rgba(6, 12, 30, 0.08) 75%);
+    background: linear-gradient(0deg, rgba(6, 12, 30, 0.82) 0%, rgba(6, 12, 30, 0.55) 40%, rgba(6, 12, 30, 0.08) 72%);
   }
   .au-hero h1 {
     font-size: clamp(38px, 11.5vw, 48px);

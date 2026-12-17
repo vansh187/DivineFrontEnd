@@ -189,6 +189,15 @@ export function FullScreenMenu({ open, onClose, onBookVisit, returnFocusRef }: F
                   ) : item.link ? (
                     renderLink(item.link, { className: isOn ? 'is-on' : '', style, onActivate: activate })
                   ) : null}
+                  {/* Phones: the sub-options open right under their item
+                      (the side column is hidden there). */}
+                  {item.subs?.length ? (
+                    <ul className={`au-fm-inline${isOn ? ' is-on' : ''}`}>
+                      {item.subs.map((sub) => (
+                        <li key={sub.label}>{renderLink(sub)}</li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </li>
               );
             })}
