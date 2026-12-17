@@ -1818,8 +1818,10 @@ html:has(> body.au-lock) {
   .au-f-grid {
     grid-template-columns: 1.4fr 1fr 1fr;
   }
+  /* On its own row the brand block is centred on the page. */
   .au-f-brand {
     grid-column: 1 / -1;
+    justify-self: center;
   }
 }
 
@@ -1982,8 +1984,27 @@ html:has(> body.au-lock) {
     gap: 14px;
     padding-right: 14px;
   }
+  /* Two columns of links under the centred logo. The first is never narrower
+     than the email address (188px), which sits in it and must not split. A
+     fixed length, as max-content would also stretch to the logo's width. The
+     foot leaves room for the round chat button below the legal links. */
+  .au-footer {
+    padding: 56px 0 76px;
+  }
   .au-f-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(192px, 1fr) minmax(0, 1fr);
+    gap: 36px 16px;
+  }
+  .au-f-grid h5 {
+    letter-spacing: 0.16em;
+  }
+  .au-legal {
+    justify-content: center;
+    margin-top: 36px;
+    text-align: center;
+  }
+  .au-legal nav {
+    justify-content: center;
   }
   .au-cta {
     width: calc(100% - 20px);
