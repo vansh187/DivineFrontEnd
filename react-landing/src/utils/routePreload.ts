@@ -40,7 +40,6 @@ const brokerRouteImporters: Importer[] = [
 const routeHeroImages: Record<string, string> = {
   '/our-work': '/townships/ops-hero.jpg',
   '/about-us': '/about/office-reception.jpg',
-  '/our-story': '/our-story/our-story-hero-poster.jpg',
 };
 
 const startedRoutes = new Set<string>();

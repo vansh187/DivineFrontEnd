@@ -1,407 +1,295 @@
-/* /our-story (Founder's Page): cinematic opening (the MD's office film beside
-   the headline), Meet the Family cards, Our Journey, The Record, then the
-   shared site-visit panel. */
+/* /our-story (Founder's Page): the "Founder's Vision" opening, the company
+   statement, alternating family portraits, then a closing line. */
 
 .au-fs .au-wrap {
   max-width: 1160px;
 }
-.au-fs-head {
-  margin-bottom: clamp(40px, 4.6vw, 64px);
-}
-.au-fs-head .au-h2 {
-  margin-top: 16px;
-}
 
-/* ── Opening: cinematic. The film fills the right of a tall band and fades
-   into deep navy on the left, where the headline sits. ───────────────────── */
-.au-fs-hero {
+/* ── Opening: the client's "Founder's Vision" card, built live. Gold lockup
+   left, the founder's words right, inside a double gold frame on navy. ──── */
+.au-fh {
+  --fh-gap: clamp(12px, 1.7vw, 24px);
   position: relative;
   isolation: isolate;
   overflow: hidden;
   display: flex;
-  align-items: center;
-  min-height: clamp(560px, calc(100vh - 76px), 820px);
+  min-height: clamp(540px, calc(100vh - 76px), 800px);
   margin-top: 76px;
-  background: #050f2a;
+  padding: calc(var(--fh-gap) + 8px);
+  background: radial-gradient(ellipse 62% 78% at 46% 46%, #12306a 0%, #0c2453 45%, #071a40 78%, #051434 100%);
   color: #fff;
 }
-.au-fs-hero-film {
+/* the double frame */
+.au-fh::before,
+.au-fh::after {
+  content: '';
   position: absolute;
+  z-index: -1;
+  inset: var(--fh-gap);
+  border: 1px solid rgba(213, 178, 106, 0.75);
+  pointer-events: none;
+}
+.au-fh::after {
+  inset: calc(var(--fh-gap) + 7px);
+  border-color: rgba(213, 178, 106, 0.4);
+}
+.au-fh-blueprint,
+.au-fh-skyline {
+  position: absolute;
+  z-index: -2;
+  color: #d9bd83;
+  pointer-events: none;
+}
+.au-fh-blueprint {
   top: 0;
   right: 0;
-  z-index: -2;
-  width: 66%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 55% center;
+  width: min(32%, 480px);
+  opacity: 0.16;
 }
-.au-fs-hero::before {
-  /* navy veil: solid on the left, clear over the film, deep at the foot */
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(90deg, #050f2a 0%, #050f2a 40%, rgba(5, 15, 42, 0.86) 50%, rgba(5, 15, 42, 0.25) 68%, rgba(5, 15, 42, 0.05) 100%),
-    linear-gradient(0deg, rgba(5, 15, 42, 0.85) 0%, transparent 28%),
-    radial-gradient(ellipse 40% 60% at 8% 30%, rgba(201, 164, 92, 0.16), transparent 70%);
+.au-fh-skyline {
+  right: calc(var(--fh-gap) + 22px);
+  bottom: calc(var(--fh-gap) + 7px);
+  width: min(22%, 370px);
+  opacity: 0.3;
 }
-.au-fs-hero::after {
-  /* fine gold rule along the foot of the band */
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--au-gold), rgba(201, 164, 92, 0.15) 70%);
-}
-.au-fs-hero-copy {
-  padding-block: clamp(64px, 8vw, 112px);
-}
-.au-fs-hero .au-eyebrow {
-  color: #e2c98f;
-}
-.au-fs-h1 {
-  max-width: 640px;
-  margin-top: 26px;
-  font: 400 clamp(44px, 5.2vw, 80px) / 1.04 var(--au-serif);
-  text-wrap: balance;
-  letter-spacing: -0.01em;
-  color: #fff;
-}
-.au-fs-h1 em {
-  display: block;
-  margin-top: 6px;
-  font-style: italic;
-  background: linear-gradient(100deg, #f3dfae 0%, #c9a45c 45%, #e9cf96 70%, #b88a4a 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.au-fs-intro {
-  max-width: 44ch;
-  margin-top: clamp(22px, 2.4vw, 32px);
-  padding-left: 20px;
-  border-left: 1px solid rgba(201, 164, 92, 0.6);
-  font: 400 16px/1.85 var(--au-sans);
-  color: rgba(255, 255, 255, 0.78);
-}
-.au-fs-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: clamp(30px, 3.4vw, 44px);
-}
-.au-fs-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 50px;
-  padding: 0 28px;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 999px;
-  background: transparent;
-  font: 600 11.5px/1 var(--au-sans);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #fff;
-  cursor: pointer;
-  transition:
-    background-color 0.4s var(--au-ease),
-    border-color 0.4s var(--au-ease),
-    color 0.4s var(--au-ease),
-    transform 0.4s var(--au-ease);
-}
-.au-fs-btn:hover {
-  border-color: #fff;
-  background: #fff;
-  color: var(--au-navy);
-}
-.au-fs-btn.is-gold {
-  border-color: transparent;
-  background: linear-gradient(100deg, #e9cf96, #c9a45c 55%, #b88a4a);
-  color: #0a1a3f;
-}
-.au-fs-btn.is-gold:hover {
-  transform: translateY(-2px);
-  background: linear-gradient(100deg, #f3dfae, #d4b06a 55%, #c69455);
-  color: #0a1a3f;
-}
-.au-fs-hero .au-fs-btn:focus-visible {
-  outline: 2px solid #e2c98f;
-  outline-offset: 3px;
-}
-/* Tablet and phone: the film becomes a frame across the top that fades
-   into navy, and the words sit beneath it, clear of his face. */
-@media (max-width: 980px) {
-  .au-fs-hero {
-    display: block;
-    min-height: 0;
-    margin-top: 64px;
-  }
-  .au-fs-hero-film {
-    position: relative;
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3.4;
-    object-position: 40% center;
-    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
-  }
-  .au-fs-hero::before {
-    background: radial-gradient(ellipse 80% 40% at 10% 70%, rgba(201, 164, 92, 0.12), transparent 70%);
-  }
-  .au-fs-hero-copy {
-    margin-top: -36px;
-    padding-block: 0 52px;
-  }
-}
-
-/* ── Meet the Family ───────────────────────────────────────────────────── */
-.au-fs {
-  padding-bottom: clamp(72px, 8vw, 112px);
-  background: var(--au-ivory);
-}
-.au-fs-family {
-  padding: clamp(80px, 9vw, 128px) 0;
-}
-.au-fs-head.is-centred {
-  text-align: center;
-}
-.au-fs-head.is-centred .au-eyebrow::after {
-  content: '';
-  width: 34px;
-  height: 1px;
-  background: var(--au-gold);
-}
-.au-fs-cards {
+.au-fh-in {
   display: grid;
-  gap: clamp(20px, 2.4vw, 32px);
-  max-width: 1080px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(40px, 5vw, 88px);
+  width: min(1200px, 88%);
+  margin: auto;
+  padding-block: clamp(36px, 4vw, 64px);
 }
-@media (min-width: 860px) {
-  .au-fs-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .au-fs-cards > .au-fs-card:nth-child(2) {
-    transition-delay: 0.12s;
-  }
-}
-.au-fs-card {
-  position: relative;
+.au-fh-brand,
+.au-fh-quote {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(44px, 4.4vw, 60px) clamp(28px, 3.4vw, 52px) clamp(44px, 4.4vw, 56px);
-  background: #fff;
-  border: 1px solid rgba(201, 164, 92, 0.3);
-  box-shadow: 0 50px 90px -60px rgba(7, 27, 67, 0.55);
+  margin: 0;
   text-align: center;
 }
-.au-fs-card::before {
-  /* gold bar across the top of the card */
-  content: '';
-  position: absolute;
-  inset: -1px -1px auto;
-  height: 3px;
-  background: linear-gradient(90deg, rgba(201, 164, 92, 0.35), var(--au-gold), rgba(201, 164, 92, 0.35));
+.au-fh-logo {
+  --dv-w: clamp(250px, 35vw, 480px);
+  /* the emblem's open faces show the navy behind, as on the client's card */
+  --facet: transparent;
+  color: #fff;
 }
-/* Portrait: an upright 4:5 photo on a white mat inside a fine gold frame,
-   kept near the photos' own size (about 200px wide) so they stay sharp. */
-.au-fs-photo {
-  position: relative;
+.au-fh-logo .dv-wm {
+  background: linear-gradient(105deg, #c8923f 0%, #f0d48f 32%, #d3a455 58%, #f0d594 80%, #bf8a3e 100%);
+}
+.au-fh-infratech {
   display: block;
-  width: clamp(180px, 15vw, 210px);
-  aspect-ratio: 4 / 5;
-  padding: 7px;
-  border: 1px solid var(--au-gold);
-  background: #fff;
-  box-shadow: 0 24px 44px -26px rgba(7, 27, 67, 0.55);
+  width: 58.7%;
+  height: auto;
+  margin-top: 2.6%;
 }
-.au-fs-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.au-fs-role {
-  margin-top: 26px;
-  font: 600 10.5px/1 var(--au-sans);
-  letter-spacing: 0.3em;
+.au-fh-label {
+  margin: 0;
+  font: 500 clamp(12px, 1vw, 14px) / 1.4 var(--au-sans);
+  letter-spacing: 0.22em;
+  /* balances the trailing letter-space so the line sits truly centred */
+  text-indent: 0.22em;
   text-transform: uppercase;
-  color: var(--au-gold-d);
+  color: #dcbd7f;
 }
-.au-fs-card h2 {
-  position: relative;
-  margin: 12px 0 0;
-  padding-bottom: 22px;
-  font: 400 clamp(32px, 3vw, 42px) / 1.1 var(--au-serif);
+.au-fh-brand .au-fh-label {
+  margin-top: clamp(26px, 3vw, 44px);
+}
+.au-fh-mark {
+  width: clamp(46px, 4.8vw, 68px);
+  height: auto;
+  filter: drop-shadow(0 0 16px rgba(226, 190, 112, 0.45));
+}
+.au-fh-quote blockquote {
+  margin: clamp(18px, 2vw, 28px) 0 0;
+}
+.au-fh-quote blockquote p {
+  max-width: 21em;
+  margin: 0;
+  font: 500 clamp(25px, 2.6vw, 37px) / 1.32 var(--au-serif);
+  color: #fff;
+  text-wrap: balance;
+}
+.au-fh-quote em {
+  font-style: normal;
+  color: #e3bf78;
+}
+.au-fh-quote em:last-child {
+  white-space: nowrap;
+}
+.au-fh-rule {
+  width: min(308px, 78%);
+  height: auto;
+  margin: clamp(22px, 2.4vw, 32px) 0 clamp(14px, 1.4vw, 20px);
+  color: #cda55c;
+}
+/* Tablet and phone: the lockup above, the words beneath. */
+@media (max-width: 980px) {
+  .au-fh {
+    min-height: 0;
+    margin-top: 64px;
+  }
+  .au-fh-in {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+    padding-block: 44px 64px;
+  }
+  .au-fh-logo {
+    --dv-w: clamp(210px, 66vw, 380px);
+  }
+  .au-fh-blueprint {
+    width: min(56%, 340px);
+  }
+  .au-fh-skyline {
+    width: min(34%, 260px);
+    opacity: 0.16;
+  }
+}
+
+/* ── The company statement under the opening ───────────────────────────── */
+.au-fs {
+  background: var(--au-ivory);
+}
+.au-fs-statement {
+  padding: clamp(64px, 7.4vw, 108px) 0 clamp(48px, 5.4vw, 76px);
+  text-align: center;
+}
+.au-fs-statement h2,
+.au-fs-closing h2 {
+  margin: 0;
+  font: 500 clamp(27px, 3.1vw, 44px) / 1.2 var(--au-serif);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
   color: var(--au-navy);
 }
-.au-fs-card h2::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 40px;
-  height: 1px;
-  background: var(--au-gold);
-  transform: translateX(-50%);
-}
-.au-fs-card blockquote {
-  margin: 22px 0 0;
-}
-.au-fs-card blockquote p {
-  max-width: 40ch;
-  margin: 0 auto;
-  font: italic 400 clamp(19px, 1.6vw, 22px) / 1.6 var(--au-serif);
+.au-fs-statement p {
+  max-width: 68ch;
+  margin: clamp(20px, 2vw, 28px) auto 0;
+  font: 400 16px/1.9 var(--au-sans);
   color: var(--au-ink);
   text-wrap: pretty;
 }
+@media (min-width: 981px) {
+  .au-fs-statement h2 span {
+    display: block;
+  }
+}
 
-/* ── Our Journey: three stops on a gold line ───────────────────────────── */
-.au-fs-journey {
-  padding: clamp(80px, 9vw, 128px) 0;
-  background: var(--au-beige);
+/* ── Meet the Family: portrait rows that swap sides ────────────────────── */
+.au-fs-family {
+  padding: clamp(20px, 2vw, 32px) 0 clamp(44px, 4.2vw, 60px);
 }
-.au-fs-steps {
+.au-fs-person {
   display: grid;
-  gap: clamp(36px, 4vw, 56px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: 40px;
 }
-@media (min-width: 860px) {
-  .au-fs-steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 1px solid rgba(201, 164, 92, 0.6);
-  }
-  .au-fs-step {
-    padding-top: 34px;
-  }
-  /* gold marker sitting on the line */
-  .au-fs-step::before {
-    content: '';
-    position: absolute;
-    top: -6px;
-    left: 0;
-    width: 11px;
-    height: 11px;
-    border: 1px solid var(--au-gold);
-    background: var(--au-beige);
-    transform: rotate(45deg);
-  }
+.au-fs-person + .au-fs-person {
+  margin-top: clamp(72px, 8vw, 112px);
 }
-.au-fs-step {
+/* A framed portrait: white mat inside a fine double gold frame, the same
+   double frame the opening card wears. */
+.au-fs-portrait {
   position: relative;
+  box-sizing: border-box;
+  width: min(312px, 80vw, 100%);
+  padding: 15px;
+  border: 1px solid var(--au-gold);
+  background: #fff;
+  box-shadow: 0 34px 60px -42px rgba(7, 27, 67, 0.55);
 }
-.au-fs-steps > .au-fs-step:nth-child(2) { transition-delay: 0.1s; }
-.au-fs-steps > .au-fs-step:nth-child(3) { transition-delay: 0.2s; }
-.au-fs-when {
+.au-fs-portrait::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  pointer-events: none;
+}
+.au-fs-portrait img {
   display: block;
-  font: 400 clamp(44px, 4.4vw, 60px) / 1 var(--au-serif);
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.au-fs-person-copy {
+  width: 100%;
+  max-width: 560px;
+}
+.au-fs-role {
+  display: block;
+  font: 600 11px/1.3 var(--au-sans);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
   color: var(--au-gold-d);
 }
-.au-fs-step-eyebrow {
-  display: block;
-  margin-top: 14px;
-  font: 600 10.5px/1.3 var(--au-sans);
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--au-soft);
-}
-.au-fs-step h3 {
+.au-fs-person h2 {
   margin: 12px 0 0;
-  font: 400 clamp(23px, 2vw, 28px) / 1.2 var(--au-serif);
+  font: 500 clamp(34px, 3.4vw, 48px) / 1.1 var(--au-serif);
   color: var(--au-navy);
-  text-wrap: balance;
 }
-.au-fs-step p {
-  margin: 14px 0 0;
+.au-fs-profile {
+  margin: 22px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid rgba(201, 164, 92, 0.5);
+}
+.au-fs-profile h3 {
+  margin: 0;
+  font: 500 clamp(21px, 1.9vw, 25px) / 1.3 var(--au-serif);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--au-gold-d);
+}
+.au-fs-profile p {
+  margin: 16px 0 0;
   font: 400 16px/1.85 var(--au-sans);
   color: var(--au-ink);
+  text-wrap: pretty;
 }
-
-/* ── The Record: delivered projects as an editorial list ───────────────── */
-.au-fs-record {
-  padding: clamp(80px, 9vw, 128px) 0 clamp(64px, 7vw, 96px);
+@media (min-width: 700px) {
+  .au-fs-person {
+    grid-template-columns: clamp(236px, 33vw, 312px) minmax(0, 1fr);
+    /* the photo starts level with the role line beside it */
+    align-items: start;
+    justify-items: start;
+    gap: clamp(48px, 6.4vw, 96px);
+    max-width: 960px;
+    margin-inline: auto;
+  }
+  .au-fs-person:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) clamp(236px, 33vw, 312px);
+  }
+  .au-fs-person:nth-child(even) .au-fs-portrait {
+    order: 1;
+  }
 }
-.au-fs-records {
-  display: grid;
-  column-gap: clamp(40px, 5vw, 72px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-/* Two columns read top to bottom, oldest first: 2006–2013, then 2017 on. */
+/* Both edges straight where the column is wide enough; on narrower screens
+   this would open wide gaps between words, so the text stays left-aligned. */
 @media (min-width: 900px) {
-  .au-fs-records {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(4, auto);
-    grid-auto-flow: column;
-  }
-  .au-fs-records li:nth-child(4n + 1) {
-    border-top: 1px solid rgba(7, 27, 67, 0.14);
+  .au-fs-profile p {
+    text-align: justify;
+    /* plain wrapping: "pretty" stretched some lines to avoid short last ones */
+    text-wrap: wrap;
   }
 }
-@media (max-width: 899px) {
-  .au-fs-records li:first-child {
-    border-top: 1px solid rgba(7, 27, 67, 0.14);
-  }
+
+/* ── Closing line ──────────────────────────────────────────────────────── */
+.au-fs-closing {
+  padding: clamp(24px, 2.6vw, 40px) 0 clamp(80px, 8.4vw, 124px);
+  text-align: center;
 }
-.au-fs-records li {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 6px 20px;
-  padding: 22px 12px;
-  border-bottom: 1px solid rgba(7, 27, 67, 0.14);
-  transition: background-color 0.5s var(--au-ease);
+.au-fs-closing h2 span {
+  /* break between the two halves, never inside the second */
+  display: inline-block;
 }
-.au-fs-records li:hover {
-  background: rgba(201, 164, 92, 0.07);
-}
-.au-fs-year {
-  font: 600 12px/1 var(--au-sans);
-  letter-spacing: 0.24em;
-  color: var(--au-gold-d);
-}
-.au-fs-records h3 {
-  margin: 0;
-  font: 400 clamp(23px, 2vw, 28px) / 1.15 var(--au-serif);
-  color: var(--au-navy);
-}
-.au-fs-records p {
-  margin: 6px 0 0;
-  font: 400 13.5px/1.6 var(--au-sans);
-  color: var(--au-soft);
-}
-.au-fs-place {
-  font: 600 10.5px/1 var(--au-sans);
-  letter-spacing: 0.24em;
+.au-fs-closing p {
+  margin: clamp(18px, 1.8vw, 26px) 0 0;
+  font: 600 clamp(12px, 1vw, 14px) / 1.4 var(--au-sans);
+  letter-spacing: 0.3em;
+  /* balances the trailing letter-space so the line sits truly centred */
+  text-indent: 0.3em;
   text-transform: uppercase;
-  color: var(--au-ink);
-}
-.au-fs-more {
-  margin-top: 32px;
-}
-@media (max-width: 599px) {
-  .au-fs-records li {
-    grid-template-columns: 52px minmax(0, 1fr);
-    padding-inline: 0;
-  }
-  .au-fs-place {
-    grid-column: 2;
-  }
-}
-
-/* Site-visit panel at the foot of the page (the page's own padding sits below it) */
-.au-fs > .au-cta {
-  margin-block: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .au-fs-records li {
-    transition: none;
-  }
+  color: var(--au-gold-d);
 }

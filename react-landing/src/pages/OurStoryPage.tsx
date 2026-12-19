@@ -1,176 +1,106 @@
-import { Link, useOutletContext } from 'react-router-dom';
-import { deliveredRecords } from '../data/deliveredRecords';
-import { yearsInOperation } from '../data/company';
-import type { SiteOutletContext } from '../components/SiteLayout';
-import { ArrowRight, AuReveal } from '../components/home/AuReveal';
-import { VisitCtaSection } from '../components/VisitCtaSection';
+import { AuReveal } from '../components/home/AuReveal';
+import { FounderHero } from '../components/FounderHero';
 import '../styles/listing.css';
 import '../styles/founder.css';
 
-/** "Meet the Family": the client's own words for each, in the order they sent them. */
-const family = [
+interface FamilyMember {
+  name: string;
+  role: string;
+  image: string;
+  headline: string;
+  /** The profile, one entry per paragraph. */
+  profile: string[];
+}
+
+/** "Meet the Family": the client's own profile of each, in the order they sent them. */
+const family: FamilyMember[] = [
   {
     name: 'Jawahar Lal Luthra',
-    role: 'Chairman',
-    image: '/founder/jawahar-lal-luthra.jpg',
-    quote: 'Our journey is guided by a simple principle: to build not just structures, but legacies.',
+    role: 'Founder & Chairman',
+    image: '/founder/jawahar-lal-luthra-chairman.jpg',
+    headline: 'A vision that laid the foundation of a legacy',
+    profile: [
+      'Every great journey begins with a vision and the determination to turn it into reality. In 2005, Mr. Jawahar Lal Luthra, Founder & Chairman of Divine Vision Infratech, laid the foundation of an organisation driven by trust, integrity and a progressive approach towards development.',
+      'With a belief in the potential of emerging regions, he envisioned creating thoughtfully planned communities that offer more than just spaces — places where families can build their future and aspirations can take shape.',
+      'His leadership continues to inspire the organisation’s commitment to quality, transparency and meaningful development. Today, Divine Vision Infratech carries forward this vision with a purpose to shape growing communities, create lasting value and build a legacy for generations to come.',
+    ],
   },
   {
     name: 'Himashu Luthra',
     role: 'Managing Director',
-    image: '/founder/himashu-luthra-md.jpg',
-    quote:
-      'As the founder of Divine Vision Infratech, I believe in creating real estate solutions that blend luxury with accessibility. Our mission is to provide exceptional value to our customers without compromising on quality.',
-  },
-];
-
-/** The family's history, in the order it happened (facts from the group's brochure). */
-const journey = [
-  {
-    when: '1985',
-    eyebrow: 'How it started',
-    title: "A father's belief that ordinary land deserved better",
-    text: 'In 1985, Jawahar Lal Luthra left Indri for Delhi to trade electronic parts in Lajpat Rai Market. Two decades later, in 2004, that same discipline turned toward real estate with Divine City on NH-1 — one plotted township that has since grown into 5 million+ sq. ft. delivered.',
+    image: '/founder/himashu-luthra-portrait.jpg',
+    headline: 'Leading with vision, growing with purpose',
+    profile: [
+      'Building on the foundation of Divine Vision Infratech, Mr. Himashu Luthra, Managing Director, brings a progressive outlook and a forward-thinking approach to the organisation. With an academic background in Marketing and International Business from Deakin University, Melbourne, and experience in global business and international trade, he brings a broader perspective to business development and strategic growth.',
+      'His approach combines modern thinking with a strong understanding of evolving customer aspirations and market opportunities. Under his leadership, Divine Vision Infratech continues to strengthen its presence, explore new possibilities and create thoughtfully planned communities. His vision is to take the organisation forward while staying connected to the values on which it was founded — trust, quality and long-term commitment.',
+    ],
   },
   {
-    when: '2005',
-    eyebrow: 'How we are growing',
-    title: 'A second generation, trained on trust rather than scale',
-    text: 'Himashu Luthra joined Divine Vision Infratech in 2005 after years in global electronics trade across five countries, choosing to build value the slower way: through approvals, plot planning and a name families in Ganaur, Karnal and Kurukshetra were willing to bet on.',
-  },
-  {
-    when: 'Today',
-    eyebrow: 'Where we are headed',
-    title: 'A corridor legacy, handed to the next family in line',
-    text: 'Suraksha Enclave and OPS Divine Greens carry that same standard forward — RERA-approved, club-amenitied, and planned for people who intend to actually live there, not just hold the paperwork.',
+    name: 'Neelima Luthra',
+    role: 'Marketing Head',
+    image: '/founder/neelima-luthra-portrait.jpg',
+    headline: 'Shaping brand identity, building meaningful connections',
+    profile: [
+      'At the heart of every strong brand lies a clear vision and the ability to connect with people. Mrs. Neelima Luthra, Marketing Head at Divine Vision Infratech, plays an important role in shaping the organisation’s brand identity and communication approach. With a focus on understanding customer aspirations, market perspectives and evolving trends, she believes in creating meaningful brand experiences built on trust and authenticity.',
+      'Her approach centres on presenting the company’s vision with clarity, strengthening its market presence and ensuring that every communication reflects the values and purpose of Divine Vision Infratech.',
+    ],
   },
 ];
 
 /**
- * /our-story ("Founder's Page" in the menu): a cinematic opening (the MD's
- * office film beside the headline), Meet the Family (Chairman and MD cards,
- * each with their own words), the family's journey, the delivered record,
- * then the site-visit prompt.
+ * /our-story ("Founder's Page" in the menu): the "Founder's Vision" opening,
+ * the client's statement, the family as alternating portrait rows
+ * with their profiles, then a closing line.
  */
-const HERO_FILM = '/our-story/our-story-hero.mp4';
-const HERO_POSTER = '/our-story/our-story-hero-poster.jpg';
-
 export function OurStoryPage() {
-  const { onBookVisit } = useOutletContext<SiteOutletContext>();
-  // Visitors who ask for less motion get the still frame instead of the film.
-  const reduceMotion =
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   return (
     <main className="au-page au-fs">
-      {/* Cinematic opening: the MD's office film plays silently on the right
-          and melts into navy on the left, where the headline sits. */}
-      <section className="au-fs-hero" aria-labelledby="fs-title">
-        <video
-          className="au-fs-hero-film"
-          src={HERO_FILM}
-          poster={HERO_POSTER}
-          autoPlay={!reduceMotion}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-        />
-        <div className="au-wrap au-fs-hero-copy">
-          <span className="au-eyebrow">Founder&rsquo;s Page</span>
-          <h1 className="au-fs-h1" id="fs-title">
-            Honouring Our Legacy.
-            <em>Securing Your Family&rsquo;s Tomorrow.</em>
-          </h1>
-          <p className="au-fs-intro">
-            For {yearsInOperation}+ years, two generations of the Luthra family have turned NH-1 corridor land into
-            RERA-approved townships that families actually live in, from Ganaur to Karnal to Kurukshetra.
+      <FounderHero />
+
+      <section className="au-fs-statement" aria-labelledby="statement-title">
+        <AuReveal className="au-wrap">
+          <h2 id="statement-title">
+            Shaping spaces today, <span>creating possibilities for tomorrow.</span>
+          </h2>
+          <p>
+            Every great development begins with a vision and the determination to turn it into reality. At Divine
+            Vision Infratech, we believe in creating more than just spaces — we believe in shaping planned communities
+            that bring aspirations to life. Guided by trust, integrity and a long-term approach, our journey is driven
+            by the purpose of making meaningful developments and creating lasting value for generations.
           </p>
-          <div className="au-fs-hero-actions">
-            <a className="au-fs-btn is-gold" href="#family">
-              Meet the Family
-            </a>
-            <button type="button" className="au-fs-btn" onClick={onBookVisit}>
-              Book a Site Visit
-            </button>
-          </div>
-        </div>
+        </AuReveal>
       </section>
 
-      <section className="au-fs-family" id="family" aria-labelledby="family-title">
+      <section className="au-fs-family" id="family" aria-label="Meet the Family">
         <div className="au-wrap">
-          <AuReveal className="au-fs-head is-centred">
-            <span className="au-eyebrow">Meet the Family</span>
-            <h2 className="au-h2" id="family-title">
-              The family behind <em>Divine Vision.</em>
-            </h2>
-          </AuReveal>
-        </div>
-        <div className="au-wrap au-fs-cards">
-          {family.map(({ name, role, image, quote }) => (
-            <AuReveal as="article" key={name} className="au-fs-card">
-              <span className="au-fs-photo">
+          {family.map(({ name, role, image, headline, profile }) => (
+            <AuReveal as="article" key={name} className="au-fs-person">
+              <div className="au-fs-portrait">
                 <img src={image} alt={`${name}, ${role}`} width={480} height={600} decoding="async" />
-              </span>
-              <span className="au-fs-role">{role}</span>
-              <h2>{name}</h2>
-              <blockquote>
-                <p>{quote}</p>
-              </blockquote>
+              </div>
+              <div className="au-fs-person-copy">
+                <span className="au-fs-role">{role}</span>
+                <h2>{name}</h2>
+                <div className="au-fs-profile">
+                  <h3>{headline}</h3>
+                  {profile.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </div>
             </AuReveal>
           ))}
         </div>
       </section>
 
-      <section className="au-fs-journey" aria-labelledby="journey-title">
-        <div className="au-wrap">
-          <AuReveal className="au-fs-head">
-            <span className="au-eyebrow">Our Journey</span>
-            <h2 className="au-h2" id="journey-title">
-              From one township <em>to a legacy.</em>
-            </h2>
-          </AuReveal>
-          <ol className="au-fs-steps">
-            {journey.map((stop) => (
-              <AuReveal as="li" key={stop.eyebrow} className="au-fs-step">
-                <span className="au-fs-when">{stop.when}</span>
-                <span className="au-fs-step-eyebrow">{stop.eyebrow}</span>
-                <h3>{stop.title}</h3>
-                <p>{stop.text}</p>
-              </AuReveal>
-            ))}
-          </ol>
-        </div>
+      <section className="au-fs-closing" aria-labelledby="closing-title">
+        <AuReveal className="au-wrap">
+          <h2 id="closing-title">
+            Beyond developments, <span>towards a legacy.</span>
+          </h2>
+          <p>Divine Vision Infratech</p>
+        </AuReveal>
       </section>
-
-      <section className="au-fs-record" aria-labelledby="record-title">
-        <div className="au-wrap">
-          <AuReveal className="au-fs-head">
-            <span className="au-eyebrow">The Record</span>
-            <h2 className="au-h2" id="record-title">
-              {deliveredRecords.length} projects, <em>delivered.</em>
-            </h2>
-          </AuReveal>
-          <ol className="au-fs-records">
-            {deliveredRecords.map((record) => (
-              <li key={`${record.name}-${record.location}`}>
-                <span className="au-fs-year">{record.year}</span>
-                <div>
-                  <h3>{record.name}</h3>
-                  {record.detail && <p>{record.detail}</p>}
-                </div>
-                <span className="au-fs-place">{record.location}</span>
-              </li>
-            ))}
-          </ol>
-          <Link className="au-text-link au-fs-more" to="/residences">
-            Explore our projects <ArrowRight />
-          </Link>
-        </div>
-      </section>
-
-      <VisitCtaSection onBookVisit={onBookVisit} />
     </main>
   );
 }
