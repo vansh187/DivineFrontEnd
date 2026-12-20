@@ -1394,7 +1394,7 @@ export function CustomerApplicationPage() {
             ← Previous
           </button>
           <div className="text-center">
-            <span className="eyebrow-label block text-terracotta">
+            <span className="eyebrow-label block text-gold-deep">
               Page {currentPage + 1} of {pageLabels.length}
             </span>
             <span className="text-sm font-semibold text-ink">{pageLabels[currentPage]}</span>

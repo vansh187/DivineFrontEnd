@@ -3,7 +3,7 @@ import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-import { registerLenis } from '../utils/scrollToSection';
+import { HEADER_OFFSET, registerLenis } from '../utils/scrollToSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,9 +27,10 @@ export function useLenis() {
 
     // Mounting fresh on every route change (e.g. after chatbot logout) can pick up
     // a stale native scroll position left over from the previous page. Snap Lenis
-    // to the top and re-measure every ScrollTrigger (hero fade, journey pin, etc.)
+    // to the top (or to the section a link like "/#projects" asked for) and re-measure every ScrollTrigger (hero fade, journey pin, etc.)
     // against that known-good position before anything scrubs off of it.
-    lenis.scrollTo(0, { immediate: true, force: true });
+    const section = document.getElementById(window.location.hash.slice(1));
+    lenis.scrollTo(section ?? 0, { offset: section ? HEADER_OFFSET : 0, immediate: true, force: true });
     ScrollTrigger.refresh();
 
     const onScroll = () => ScrollTrigger.update();

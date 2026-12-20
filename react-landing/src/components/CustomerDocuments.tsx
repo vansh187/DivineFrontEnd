@@ -294,7 +294,7 @@ export function CustomerDocuments({ pendingUnit = null }: CustomerDocumentsProps
 
   return (
     <section>
-      <p className="eyebrow-label text-terracotta">Document upload</p>
+      <p className="eyebrow-label text-gold-deep">Document upload</p>
       <h2 className="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">Aadhar, PAN &amp; document generation</h2>
       <p className="mt-2 text-sm leading-[1.6] text-ink-muted">
         Verify Aadhaar for each plot booking, then upload that booking&apos;s Aadhaar photos, PAN, applicant &amp; co-applicant photos, and signed documents.

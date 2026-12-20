@@ -26,11 +26,11 @@ export function DashboardLayout({ eyebrow, heading, subheading, children, before
       <Navbar onBookVisit={() => setSiteVisitOpen(true)} />
       <main className="min-h-svh bg-bg px-6 pb-24 pt-28 sm:px-10 sm:pt-32">
         <div className="mx-auto max-w-5xl">
-          {eyebrow ? <p className="eyebrow-label text-terracotta">{eyebrow}</p> : null}
-          <h1 className="mt-3 break-words font-display text-[clamp(28px,4vw,44px)] font-bold leading-[1.15] text-ink">
+          {eyebrow ? <p className="eyebrow-label text-gold-deep">{eyebrow}</p> : null}
+          <h1 className="au-title mt-3 break-words">
             {heading}
           </h1>
-          {subheading ? <p className="mt-3 max-w-[60ch] text-[15px] leading-[1.65] text-ink-muted">{subheading}</p> : null}
+          {subheading ? <p className="mt-3 max-w-[60ch] text-base leading-[1.85] text-navy-soft">{subheading}</p> : null}
 
           {before}
 
@@ -81,7 +81,7 @@ export function PlaceholderCard({ icon, title, description, accent = 'chrome', a
           {actionLabel ?? 'Open'}
         </button>
       ) : (
-        <p className="eyebrow-label mt-4 text-terracotta">Coming soon</p>
+        <p className="eyebrow-label mt-4 text-gold-deep">Coming soon</p>
       )}
     </div>
   );

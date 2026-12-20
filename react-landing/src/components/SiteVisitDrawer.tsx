@@ -145,7 +145,7 @@ export function SiteVisitDrawer({ open, onClose }: SiteVisitDrawerProps) {
       >
         <div className="flex items-center justify-between border-b border-hairline px-5 py-4">
           <div>
-            <p className="eyebrow-label text-[11px] text-terracotta">Site visit concierge</p>
+            <p className="eyebrow-label text-gold-deep">Site visit concierge</p>
             <h2 id="site-visit-title" className="font-display text-xl font-bold text-ink">
               Plan your visit
             </h2>
@@ -175,7 +175,7 @@ export function SiteVisitDrawer({ open, onClose }: SiteVisitDrawerProps) {
           </div>
 
           <div className="mt-6">
-            <p className="eyebrow-label text-[11px] text-ink-muted">Which project?</p>
+            <p className="eyebrow-label text-ink-muted">Which project?</p>
             <select
               value={project}
               onChange={(event) => setProject(event.target.value as ApplicationProjectId)}
@@ -192,7 +192,7 @@ export function SiteVisitDrawer({ open, onClose }: SiteVisitDrawerProps) {
           </div>
 
           <div className="mt-6">
-            <p className="eyebrow-label text-[11px] text-ink-muted">Your details</p>
+            <p className="eyebrow-label text-ink-muted">Your details</p>
             <div className="mt-3 flex flex-col gap-3">
               <input
                 value={name}

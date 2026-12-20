@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 export function NotFoundPage() {
   return (
     <main className="flex min-h-[70vh] flex-col items-center justify-center gap-4 px-6 text-center">
-      <p className="eyebrow-label text-terracotta">404</p>
-      <h1 className="font-display text-3xl font-bold text-ink sm:text-4xl">This page doesn't exist</h1>
+      <p className="eyebrow-label text-gold-deep">404</p>
+      <h1 className="au-title">This page doesn't exist</h1>
       <p className="max-w-[42ch] text-sm text-ink-muted">
         The page you're looking for may have moved. Head back home, or use the concierge chat if you need a hand finding something.
       </p>

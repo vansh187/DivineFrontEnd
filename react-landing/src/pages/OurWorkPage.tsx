@@ -81,10 +81,10 @@ export function OurWorkPage() {
           <div className="relative z-10 mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,0.98fr)_minmax(360px,0.72fr)] lg:items-center">
             <div>
             <span className="eyebrow-label text-terracotta-light">Our work</span>
-            <h1 className="mt-5 max-w-[16ch] font-display text-balance text-5xl font-bold leading-[1.05] text-white sm:text-7xl">
+            <h1 className="au-title is-light mt-5 text-balance">
               Proof, not promises.
             </h1>
-            <p className="mt-6 max-w-[58ch] text-[15px] leading-[1.85] text-white/72 sm:text-[17px]">
+            <p className="mt-6 max-w-[58ch] text-base leading-[1.85] text-white/80">
               No renders on this page. Every photograph here is unretouched and on ground — gates
               you can drive through, buildings already occupied, streets already walked. This is
               what &ldquo;delivered&rdquo; actually looks like along the NH-1 corridor.
@@ -98,7 +98,7 @@ export function OurWorkPage() {
               ].map(([value, label]) => (
                 <div key={label} className="bg-white/6 px-3 py-5 text-center">
                   <p className="font-display text-3xl font-bold text-white">{value}</p>
-                  <p className="eyebrow-label mt-1 text-[9px] text-terracotta-light">{label}</p>
+                  <p className="eyebrow-label mt-1 text-[9px] tracking-[0.14em] text-terracotta-light">{label}</p>
                 </div>
               ))}
             </div>
@@ -132,7 +132,7 @@ export function OurWorkPage() {
                 <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-5">
                   <div>
                     <p className="eyebrow-label text-terracotta-light">OPS Divine Greens</p>
-                    <p className="mt-2 max-w-[20ch] font-display text-2xl font-bold leading-tight text-white">
+                    <p className="au-item is-light mt-2 max-w-[20ch]">
                       Living proof of craft.
                     </p>
                   </div>
@@ -149,22 +149,24 @@ export function OurWorkPage() {
         {featured && showFeatured && (
           <section className="mx-auto -mt-10 max-w-6xl px-4 sm:px-10">
             <div className="group relative overflow-hidden rounded-3xl border border-hairline-dark shadow-[0_60px_140px_-50px_rgba(6,31,45,0.65)]">
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-black sm:aspect-[21/9]">
+              {/* The text is in the flow (not absolute) and nothing clips here, so the
+                  frame grows past its ratio when the text needs more room. */}
+              <div className="relative flex aspect-[4/5] w-full flex-col justify-end bg-black sm:aspect-[21/9]">
                 <img
                   src={featured.src}
                   alt={featured.alt}
                   loading="eager"
                   decoding="async"
                   fetchPriority="high"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(6,31,45,0.88)_0%,rgba(6,31,45,0.25)_45%,transparent_75%)]" />
-                <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-6 sm:p-10">
+                <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(6,31,45,0.92)_0%,rgba(6,31,45,0.72)_55%,transparent_100%)] sm:bg-[linear-gradient(90deg,rgba(6,31,45,0.72)_0%,rgba(6,31,45,0.45)_40%,transparent_70%),linear-gradient(0deg,rgba(6,31,45,0.88)_0%,rgba(6,31,45,0.25)_45%,transparent_75%)]" />
+                <div className="relative flex flex-col gap-2 p-6 sm:p-10">
                   <span className="eyebrow-label w-fit text-terracotta-light">{featured.label}</span>
-                  <h2 className="max-w-[24ch] font-display text-2xl font-bold leading-tight text-white sm:text-4xl">
+                  <h2 className="au-title is-light max-w-[24ch]">
                     {featured.title}
                   </h2>
-                  <p className="mt-1 max-w-[60ch] text-sm leading-[1.7] text-white/78 sm:text-[15px]">{featured.note}</p>
+                  <p className="mt-1 max-w-[60ch] text-base leading-[1.85] text-white/80">{featured.note}</p>
                   <span className="mt-2 w-fit rounded-full border border-white/25 bg-black/35 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-white/85 backdrop-blur-sm">
                     {townshipLabel[featured.townshipId] ?? featured.townshipId}
                   </span>
@@ -214,7 +216,7 @@ export function OurWorkPage() {
                   </span>
                 </div>
                 <div className="p-4 sm:p-5">
-                  <h3 className="font-display text-xl font-bold leading-tight text-ink">{photo.title}</h3>
+                  <h3 className="au-item">{photo.title}</h3>
                   <p className="mt-2 text-sm leading-[1.65] text-ink-muted">{photo.note}</p>
                 </div>
               </article>
@@ -227,10 +229,10 @@ export function OurWorkPage() {
         <section className="relative mt-20 overflow-hidden bg-chrome px-4 py-16 text-center sm:px-10 sm:py-20">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_40%,rgba(201,164,92,0.12),transparent_65%)]" />
           <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center">
-            <h2 className="font-display text-balance text-2xl font-bold leading-[1.2] text-white sm:text-4xl">
+            <h2 className="au-title is-light text-balance">
               Seeing it on a screen only goes so far.
             </h2>
-            <p className="mt-3 max-w-[52ch] text-sm leading-[1.75] text-white/70">
+            <p className="mt-3 max-w-[52ch] text-base leading-[1.85] text-white/80">
               Walk the same streets, inspect the same buildings, and decide with your own eyes.
             </p>
             <button

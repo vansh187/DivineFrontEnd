@@ -144,7 +144,7 @@ function SiteVisitsCard({ visits, loading, onAddVisit }: SiteVisitsCardProps) {
         {loading ? (
           <p className="text-xs text-ink-muted">Loading your visits...</p>
         ) : visits.length === 0 ? (
-          <p className="eyebrow-label text-terracotta">No site visits yet</p>
+          <p className="eyebrow-label text-gold-deep">No site visits yet</p>
         ) : (
           <>
             <div className="flex flex-col gap-2">

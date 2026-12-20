@@ -39,9 +39,7 @@ export function CountUp({ stat, run }: { stat: Stat; run: boolean }) {
 export function HomeStatement() {
   return (
     <section className="au-statement au-wrap">
-      <h2 className="au-statement-title">
-        Shaping Spaces. <span className="au-w is-g">Enriching Lives.</span>
-      </h2>
+      <h2 className="au-statement-title">Shaping Spaces. Enriching Lives.</h2>
       <div className="au-statement-body">
         <p>
           At Divine Vision Infratech, we believe that meaningful development goes beyond creating spaces — it is about

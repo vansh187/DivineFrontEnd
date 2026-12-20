@@ -74,8 +74,8 @@ export function ProjectDetailPage() {
               {saved ? 'Saved' : 'Save township'}
             </button>
           </div>
-          <h1 className="mt-4 font-display text-balance text-4xl font-bold leading-tight text-white sm:text-6xl">
-            {township.heading} <em className="not-italic">{township.headingEmphasis}</em>
+          <h1 className="mt-4 au-title is-light text-balance">
+            {township.heading} {township.headingEmphasis}
           </h1>
           {township.reraId && (
             <p className="mt-3 text-xs font-semibold tracking-[0.04em] text-white/80">RERA: {township.reraId}</p>
@@ -86,9 +86,9 @@ export function ProjectDetailPage() {
       <main className="bg-bg px-4 py-14 sm:px-10 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
-            <p className="text-[15px] leading-[1.8] text-ink-muted">{township.description}</p>
+            <p className="text-base leading-[1.85] text-navy-soft">{township.description}</p>
 
-            <h2 className="mt-10 font-display text-2xl font-bold text-ink">Project details</h2>
+            <h2 className="au-sub mt-10">Project details</h2>
             <div className="mt-4 grid grid-cols-1 gap-0 border-t border-hairline sm:grid-cols-2">
               {detail.specs.map((spec) => (
                 <div key={spec.label} className="border-b border-hairline py-3.5 sm:odd:border-r sm:odd:pr-4 sm:even:pl-4">
@@ -100,7 +100,7 @@ export function ProjectDetailPage() {
               ))}
             </div>
 
-            <h2 className="mt-10 font-display text-2xl font-bold text-ink">Amenities</h2>
+            <h2 className="au-sub mt-10">Amenities</h2>
             <div className="mt-4 flex flex-wrap gap-2">
               {detail.amenities.map((amenity) => (
                 <span
@@ -114,7 +114,7 @@ export function ProjectDetailPage() {
 
             {location && (
               <>
-                <h2 className="mt-10 font-display text-2xl font-bold text-ink">Location & connectivity</h2>
+                <h2 className="au-sub mt-10">Location & connectivity</h2>
                 <p className="mt-1 text-sm text-ink-muted">{location.subtitle}</p>
                 <ConnectivityList items={location.connectivity} className="mt-4" />
                 <p className="mt-3 text-xs leading-relaxed text-ink-muted/80">
@@ -201,17 +201,17 @@ export function ProjectDetailPage() {
               <div>
                 <div className="flex items-center gap-3">
                   <span className="h-px w-12 bg-terracotta" />
-                  <p className="eyebrow-label text-terracotta">Our work</p>
+                  <p className="eyebrow-label text-gold-deep">Our work</p>
                 </div>
-                <h2 className="mt-4 max-w-[11ch] font-display text-5xl font-bold leading-[0.95] text-ink sm:text-6xl">
+                <h2 className="au-title mt-4">
                   Real ground, real township.
                 </h2>
               </div>
               <div className="max-w-3xl border-l border-hairline pl-5">
-                <p className="font-display text-2xl font-bold leading-tight text-ink">
+                <p className="au-sub">
                   A curated look at the township and everything already standing around it.
                 </p>
-                <p className="mt-4 text-sm leading-[1.85] text-ink-muted sm:text-[15px]">
+                <p className="mt-4 text-base leading-[1.85] text-navy-soft">
                   From the entrance and internal roads to the commercial and residential blocks
                   already delivered nearby, these are unretouched photographs — turning the
                   neighbourhood into something a buyer can see before they visit.
@@ -233,7 +233,7 @@ export function ProjectDetailPage() {
                       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(0deg,rgba(6,31,45,0.86),transparent)]" />
                       <div className="absolute bottom-5 left-5 right-5">
                         <p className="eyebrow-label text-terracotta-light">{featuredProgressPhoto.label}</p>
-                        <h3 className="mt-2 font-display text-2xl font-bold leading-tight sm:text-3xl">{featuredProgressPhoto.title}</h3>
+                        <h3 className="au-item is-light mt-2">{featuredProgressPhoto.title}</h3>
                       </div>
                     </div>
                     <div className="bg-[linear-gradient(180deg,#263d51_0%,#203548_100%)] p-5 sm:p-6">
@@ -249,8 +249,8 @@ export function ProjectDetailPage() {
                   </article>
 
                   <div className="rounded-2xl border border-hairline bg-[linear-gradient(135deg,#ffffff_0%,#f7f2e8_58%,#eef4ef_100%)] p-5 shadow-[0_24px_72px_-52px_rgba(6,31,45,0.42)] sm:p-6">
-                    <p className="eyebrow-label text-terracotta">See it in person</p>
-                    <h3 className="mt-3 font-display text-2xl font-bold leading-tight text-ink">
+                    <p className="eyebrow-label text-gold-deep">See it in person</p>
+                    <h3 className="au-item mt-3">
                       Walk the street, inspect the build, then choose with confidence.
                     </h3>
                     <p className="mt-3 text-sm leading-[1.7] text-ink-muted">
@@ -285,7 +285,7 @@ export function ProjectDetailPage() {
                       </span>
                     </div>
                     <div className="p-4 sm:p-5">
-                      <h3 className="font-display text-xl font-bold leading-tight text-ink">{photo.title}</h3>
+                      <h3 className="au-item">{photo.title}</h3>
                       <p className="mt-2 text-sm leading-[1.65] text-ink-muted">{photo.note}</p>
                     </div>
                   </article>

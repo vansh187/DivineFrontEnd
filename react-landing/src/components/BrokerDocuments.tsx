@@ -319,7 +319,7 @@ export function BrokerDocuments() {
     <section className="mt-10">
       <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="eyebrow-label text-terracotta">Priority workflow</p>
+          <p className="eyebrow-label text-gold-deep">Priority workflow</p>
           <h2 className="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">Site visits &amp; broker documents</h2>
         </div>
       </div>

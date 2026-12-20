@@ -21,7 +21,7 @@ function FaqAccordionItem({ q, a }: { q: string; a: string }) {
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-display text-base font-semibold text-ink marker:hidden sm:text-lg">
         {q}<ChevronIcon />
       </summary>
-      <p className="pb-4 text-[15px] leading-[1.75] text-ink-muted">{a}</p>
+      <p className="pb-4 text-base leading-[1.85] text-navy-soft">{a}</p>
     </details>
   );
 }
@@ -42,11 +42,11 @@ export function FaqPage() {
         })}
       </script>
       <section className="mx-auto max-w-6xl">
-        <p className="eyebrow-label text-terracotta">Help</p>
-        <h1 className="mt-3 font-display text-balance text-4xl font-bold leading-tight text-ink sm:text-6xl">
+        <p className="eyebrow-label text-gold-deep">Help</p>
+        <h1 className="au-title mt-3 text-balance">
           Frequently asked questions.
         </h1>
-        <p className="mt-4 max-w-[62ch] text-[15px] leading-[1.8] text-ink-muted">
+        <p className="mt-4 max-w-[62ch] text-base leading-[1.85] text-navy-soft">
           Straight answers about booking, payments, KYC and RERA — covering exactly how the process works on this
           site. Can&rsquo;t find what you need? Divine Assist or our sales team can help directly.
         </p>
@@ -56,7 +56,7 @@ export function FaqPage() {
         <div className="mt-6 space-y-8">
           {faqCategories.map((category) => (
             <section key={category.id} aria-labelledby={`faq-${category.id}`}>
-              <h2 id={`faq-${category.id}`} className="mb-3 font-display text-xl font-bold text-ink">{category.label}</h2>
+              <h2 id={`faq-${category.id}`} className="au-sub mb-3">{category.label}</h2>
               <div className="rounded-2xl border border-hairline bg-surface px-5 sm:px-7">
                 {category.items.map((item) => <FaqAccordionItem key={item.q} q={item.q} a={item.a} />)}
               </div>
@@ -67,7 +67,7 @@ export function FaqPage() {
 
       <section className="mx-auto mt-14 max-w-6xl rounded-2xl bg-chrome px-6 py-10 text-center text-white sm:px-10">
         <p className="eyebrow-label text-terracotta-light">Still have questions?</p>
-        <h2 className="mt-3 font-display text-2xl font-bold sm:text-3xl">Talk to a real person, or book a visit.</h2>
+        <h2 className="au-title is-light mt-3">Talk to a real person, or book a visit.</h2>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"

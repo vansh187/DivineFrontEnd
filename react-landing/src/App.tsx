@@ -11,6 +11,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppCrashFallback } from './components/AppCrashFallback';
 import { RoleRoute } from './components/RoleRoute';
 import { AuthProvider, useAuth } from './hooks/useAuth';
+import { normalizePath } from './utils/normalizePath';
 import { idlePrefetchForRole } from './utils/routePreload';
 import type { Role } from './services/authApi';
 import seoPages from './data/seo-pages.json';
@@ -85,7 +86,7 @@ function unlistedPageTitle(path: string) {
 function RouteMetadata() {
   const { pathname } = useLocation();
   useEffect(() => {
-    const normalizedPath = pathname.replace(/\/$/, '') || '/';
+    const normalizedPath = normalizePath(pathname);
     const metadata = pageMetadataByPath[normalizedPath];
     const noindex = !metadata;
     const unlistedTitle = unlistedPageTitle(normalizedPath);
@@ -139,10 +140,12 @@ function RoutePreloader() {
 
 /** A returning visitor with an active session (e.g. reopening the tab) should land on
  * their own dashboard, not the marketing landing page. Signed-out visitors see the
- * landing page as normal. */
+ * landing page as normal, and so does anyone following a link to one of its sections
+ * (the menu's "Industrial Projects" is /#projects), which the dashboard doesn't have. */
 function HomeRoute() {
   const { session } = useAuth();
-  if (session) return <Navigate to={roleHome[session.role]} replace />;
+  const { hash } = useLocation();
+  if (session && !hash) return <Navigate to={roleHome[session.role]} replace />;
   return <LandingPage />;
 }
 

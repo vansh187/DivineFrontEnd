@@ -109,7 +109,7 @@ export function BlogPostPage() {
           <section className="au-article-more" aria-labelledby="more-articles">
             <div className="au-article-more-head">
               <h2 id="more-articles">
-                More from the <em>blog.</em>
+                More from the blog.
               </h2>
               <Link className="au-text-link" to="/blogs">
                 All articles <ArrowRight />

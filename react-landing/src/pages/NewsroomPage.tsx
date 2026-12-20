@@ -171,7 +171,7 @@ export function NewsroomPage() {
             <span className="au-eyebrow">Newsroom</span>
           </div>
           <h1 className="au-ph-h1">
-            Divine Vision <em>in the News.</em>
+            Divine Vision in the News.
           </h1>
         </header>
 

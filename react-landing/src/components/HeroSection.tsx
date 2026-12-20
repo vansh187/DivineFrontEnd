@@ -45,9 +45,7 @@ export function HeroSection({ onBookVisit }: HeroSectionProps) {
             <span>Shaping spaces.</span>
           </span>
           <span className="au-ln">
-            <span>
-              <em>Enriching lives.</em>
-            </span>
+            <span>Enriching lives.</span>
           </span>
         </h1>
         <div className="au-ctas">

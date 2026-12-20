@@ -35,7 +35,7 @@ export function TileShell({ icon, title, description, statusLabel, statusTone = 
       <IconBadge icon={icon} accent={accent} interactive />
       <h3 className="mt-4 font-display text-lg font-bold text-ink">{title}</h3>
       <p className="mt-1.5 text-sm leading-[1.6] text-ink-muted">{description}</p>
-      {statusLabel && <p className={`eyebrow-label mt-3 ${toneClass[statusTone]}`}>{statusLabel}</p>}
+      {statusLabel && <p className={`eyebrow-label mt-3 tracking-[0.14em] ${toneClass[statusTone]}`}>{statusLabel}</p>}
       <div className="mt-4">{children}</div>
     </div>
   );

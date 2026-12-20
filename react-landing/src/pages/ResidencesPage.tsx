@@ -14,12 +14,12 @@ export function ResidencesPage() {
     <>
       <main className="bg-bg px-4 pb-20 pt-28 sm:px-10 sm:pt-32">
         <section className="mx-auto max-w-6xl">
-          <p className="eyebrow-label text-terracotta">Residences</p>
+          <p className="eyebrow-label text-gold-deep">Residences</p>
           <div className="mt-3 grid gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(280px,0.45fr)] lg:items-end">
-            <h1 className="font-display text-balance text-4xl font-bold leading-tight text-ink sm:text-6xl">
+            <h1 className="au-title text-balance">
               Township plots on the NH-1 corridor.
             </h1>
-            <p className="text-[15px] leading-[1.75] text-ink-muted">
+            <p className="text-base leading-[1.85] text-navy-soft">
               Explore Divine Vision's current plotted townships in Ganaur and Karnal, with
               plot sizes, approvals and location highlights ready for a site visit.
             </p>
@@ -43,14 +43,14 @@ export function ResidencesPage() {
                 >
                   <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/9]">
                     <img src={township.image.src} alt={township.image.alt} className="h-full w-full object-cover" />
-                    <span className="eyebrow-label absolute left-4 top-4 rounded bg-bg/95 px-2.5 py-1.5 text-[10px] text-ink/80 shadow-sm">
+                    <span className="eyebrow-label absolute left-4 top-4 rounded bg-bg/95 px-2.5 py-1.5 text-[10px] tracking-[0.14em] text-ink/80 shadow-sm">
                       {township.reraId ? `RERA: ${township.reraId}` : township.image.tag}
                     </span>
                   </div>
                   <div className="p-5 pb-0 sm:p-7 sm:pb-0">
-                    <p className="eyebrow-label text-chrome">{township.eyebrow}</p>
-                    <h2 className="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">
-                      {township.heading} <em className="text-green not-italic">{township.headingEmphasis}</em>
+                    <p className="eyebrow-label text-gold-deep">{township.eyebrow}</p>
+                    <h2 className="au-title mt-2">
+                      {township.heading} {township.headingEmphasis}
                     </h2>
                     <p className="mt-3 text-sm leading-[1.7] text-ink-muted">{township.description}</p>
                     <div className="mt-5 flex flex-wrap gap-2">

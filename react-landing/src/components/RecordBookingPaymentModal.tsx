@@ -181,7 +181,7 @@ export function RecordBookingPaymentModal({ unit, onClose, onBooked }: RecordBoo
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 px-4" role="dialog" aria-modal="true">
       <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-hairline bg-surface p-6 shadow-[0_26px_60px_-24px_rgba(6,31,45,0.4)]">
-        <p className="eyebrow-label text-terracotta">Record booking payment</p>
+        <p className="eyebrow-label text-gold-deep">Record booking payment</p>
         <h3 className="mt-2 font-display text-lg font-bold text-ink">
           {unit.project_name}
           {unit.unit_number ? ` · Plot ${unit.unit_number}` : ''}

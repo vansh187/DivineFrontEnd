@@ -199,7 +199,7 @@ export function LoginMenu({ light = false }: { light?: boolean }) {
                 )}
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold text-ink">{getDisplayName(session)}</p>
-                  <p className="eyebrow-label mt-0.5 text-terracotta">{session.role}</p>
+                  <p className="eyebrow-label mt-0.5 text-gold-deep">{session.role}</p>
                 </div>
               </div>
 
@@ -242,7 +242,7 @@ export function LoginMenu({ light = false }: { light?: boolean }) {
           ) : (
             <>
               <div className="border-b border-hairline px-4 pb-3.5 pt-4">
-                <p className="eyebrow-label text-terracotta">Divine Vision account</p>
+                <p className="eyebrow-label text-gold-deep">Divine Vision account</p>
                 <p className="mt-1 text-sm text-ink-muted">Sign in to save your shortlist and book visits.</p>
               </div>
 

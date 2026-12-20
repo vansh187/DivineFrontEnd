@@ -253,7 +253,7 @@ export function BrokerCommission({ token, brokerId, onBack }: BrokerCommissionPr
     <section>
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="eyebrow-label text-terracotta">Broker commission</p>
+          <p className="eyebrow-label text-gold-deep">Broker commission</p>
           <h2 className="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">Commission summary</h2>
         </div>
         <button

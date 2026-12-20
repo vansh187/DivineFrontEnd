@@ -61,7 +61,7 @@ export function Testimonials() {
           <div>
             <span className="au-eyebrow">Testimonials</span>
             <h2 className="au-h2" id={headingId}>
-              What Our Homeowners <em>Say.</em>
+              What Our Homeowners Say.
             </h2>
           </div>
           <div className="au-trust-nav">

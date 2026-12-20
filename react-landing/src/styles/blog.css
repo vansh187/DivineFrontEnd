@@ -71,7 +71,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
-  font: 500 1.18rem/1.3 var(--au-serif);
+  font: var(--au-item);
   color: var(--au-navy);
 }
 .au-bl-excerpt {
@@ -138,7 +138,7 @@
   color: var(--au-navy);
 }
 .au-crumbs a:last-child {
-  color: var(--au-gold-d);
+  color: var(--au-navy);
 }
 .au-article-cat {
   font: 700 11px var(--au-sans);
@@ -148,7 +148,8 @@
 }
 .au-article-h1 {
   margin: 12px 0 16px;
-  font: 400 clamp(32px, 4vw, 48px) / 1.12 var(--au-serif);
+  font: var(--au-title);
+  letter-spacing: -0.01em;
   color: var(--au-navy);
   text-wrap: balance;
 }
@@ -182,7 +183,7 @@
   border-radius: 6px;
 }
 .au-clip-standfirst {
-  font: italic 400 1.3rem/1.5 var(--au-serif);
+  font: 500 1.2rem/1.5 var(--au-serif);
   color: var(--au-navy);
 }
 .au-prose .au-clip-standfirst,
@@ -194,7 +195,7 @@
   font: 600 12px var(--au-sans);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--au-gold-d);
+  color: var(--au-soft);
 }
 .au-clip-note {
   padding: 10px 14px;
@@ -235,8 +236,8 @@
 }
 .au-prose h2 {
   margin-top: 40px;
-  font: 500 clamp(1.45rem, 2.2vw, 1.8rem) / 1.25 var(--au-serif);
-  color: var(--au-navy);
+  font: var(--au-sub);
+  color: var(--au-gold-d);
 }
 .au-prose h2 + * {
   margin-top: 12px;
@@ -280,12 +281,9 @@
   margin-bottom: 24px;
 }
 .au-article-more-head h2 {
-  font: 400 clamp(28px, 2.8vw, 38px) / 1.08 var(--au-serif);
+  font: var(--au-title);
+  letter-spacing: -0.01em;
   color: var(--au-navy);
-}
-.au-article-more-head h2 em {
-  font-style: italic;
-  color: var(--au-gold-d);
 }
 .au-article-more-head .au-text-link {
   margin-top: 0;
@@ -327,7 +325,7 @@
     padding: 0;
   }
   .au-bl-title {
-    font-size: 1.05rem;
+    -webkit-line-clamp: 4;
   }
   .au-bl-excerpt,
   .au-bl-foot {
@@ -337,6 +335,10 @@
     aspect-ratio: 16 / 9;
     margin: 22px 0 24px;
     border-radius: 12px;
+  }
+  /* A clipping is shown whole, never cropped. */
+  .au-clip-media {
+    aspect-ratio: auto;
   }
   /* Short phone lines: hyphenate long words so justified text has no wide gaps. */
   .au-prose p,

@@ -124,7 +124,7 @@ export function PressSection() {
               <div>
                 <span className="au-eyebrow">Newsroom</span>
                 <h2 className="au-h2" id={pressHeadingId}>
-                  Divine Vision <em>in the News.</em>
+                  Divine Vision in the News.
                 </h2>
               </div>
               <Link className="au-text-link au-press-all" to="/newsroom">

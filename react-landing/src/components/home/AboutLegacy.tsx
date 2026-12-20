@@ -25,7 +25,7 @@ export function AboutLegacy() {
         <AuReveal className="au-about-copy">
           <span className="au-eyebrow">A Legacy of Excellence</span>
           <h2 className="au-h2" id="about-title">
-            Build your dream home <em>with Divine&nbsp;Vision.</em>
+            Build your dream home with Divine&nbsp;Vision.
           </h2>
           <p>
             Divine Vision Infratech, established in {company.foundedYear}, has become a distinguished name in the real

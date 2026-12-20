@@ -57,7 +57,7 @@ export function ForcePasswordChange() {
          aria-labelledby="force-password-title">
       <form onSubmit={onSubmit}
             className="w-full max-w-md rounded-2xl border border-hairline bg-surface p-6 shadow-[0_26px_60px_-24px_rgba(6,31,45,0.4)]">
-        <p className="eyebrow-label text-terracotta">Welcome</p>
+        <p className="eyebrow-label text-gold-deep">Welcome</p>
         <h3 id="force-password-title" className="mt-2 font-display text-lg font-bold text-ink">Set your new password</h3>
         <p className="mt-1.5 text-sm leading-[1.6] text-ink-muted">
           You signed in with the temporary password we emailed you. Please choose your own password to continue.

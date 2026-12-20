@@ -16,7 +16,8 @@
   min-height: clamp(540px, calc(100vh - 76px), 800px);
   margin-top: 76px;
   padding: calc(var(--fh-gap) + 8px);
-  background: radial-gradient(ellipse 62% 78% at 46% 46%, #12306a 0%, #0c2453 45%, #071a40 78%, #051434 100%);
+  /* the lighter blue of the Our Vision band on the company page */
+  background: radial-gradient(ellipse 70% 86% at 46% 46%, #34568f 0%, #2a4a80 46%, #213f70 80%, #1d3864 100%);
   color: #fff;
 }
 /* the double frame */
@@ -86,12 +87,12 @@
 }
 .au-fh-label {
   margin: 0;
-  font: 500 clamp(12px, 1vw, 14px) / 1.4 var(--au-sans);
-  letter-spacing: 0.22em;
+  font: var(--au-label);
+  letter-spacing: 0.34em;
   /* balances the trailing letter-space so the line sits truly centred */
-  text-indent: 0.22em;
+  text-indent: 0.34em;
   text-transform: uppercase;
-  color: #dcbd7f;
+  color: var(--au-gold-l);
 }
 .au-fh-brand .au-fh-label {
   margin-top: clamp(26px, 3vw, 44px);
@@ -107,16 +108,11 @@
 .au-fh-quote blockquote p {
   max-width: 21em;
   margin: 0;
-  font: 500 clamp(25px, 2.6vw, 37px) / 1.32 var(--au-serif);
+  font: var(--au-title);
+  font-size: clamp(25px, 2.6vw, 37px);
+  line-height: 1.32;
   color: #fff;
   text-wrap: balance;
-}
-.au-fh-quote em {
-  font-style: normal;
-  color: #e3bf78;
-}
-.au-fh-quote em:last-child {
-  white-space: nowrap;
 }
 .au-fh-rule {
   width: min(308px, 78%);
@@ -158,16 +154,15 @@
 .au-fs-statement h2,
 .au-fs-closing h2 {
   margin: 0;
-  font: 500 clamp(27px, 3.1vw, 44px) / 1.2 var(--au-serif);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  font: var(--au-title);
+  letter-spacing: -0.01em;
   text-wrap: balance;
   color: var(--au-navy);
 }
 .au-fs-statement p {
   max-width: 68ch;
   margin: clamp(20px, 2vw, 28px) auto 0;
-  font: 400 16px/1.9 var(--au-sans);
+  font: var(--au-body);
   color: var(--au-ink);
   text-wrap: pretty;
 }
@@ -219,14 +214,15 @@
 }
 .au-fs-role {
   display: block;
-  font: 600 11px/1.3 var(--au-sans);
-  letter-spacing: 0.28em;
+  font: var(--au-label);
+  letter-spacing: 0.34em;
   text-transform: uppercase;
   color: var(--au-gold-d);
 }
 .au-fs-person h2 {
   margin: 12px 0 0;
-  font: 500 clamp(34px, 3.4vw, 48px) / 1.1 var(--au-serif);
+  font: var(--au-title);
+  letter-spacing: -0.01em;
   color: var(--au-navy);
 }
 .au-fs-profile {
@@ -236,15 +232,13 @@
 }
 .au-fs-profile h3 {
   margin: 0;
-  font: 500 clamp(21px, 1.9vw, 25px) / 1.3 var(--au-serif);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font: var(--au-sub);
   text-wrap: balance;
   color: var(--au-gold-d);
 }
 .au-fs-profile p {
   margin: 16px 0 0;
-  font: 400 16px/1.85 var(--au-sans);
+  font: var(--au-body);
   color: var(--au-ink);
   text-wrap: pretty;
 }
@@ -286,10 +280,10 @@
 }
 .au-fs-closing p {
   margin: clamp(18px, 1.8vw, 26px) 0 0;
-  font: 600 clamp(12px, 1vw, 14px) / 1.4 var(--au-sans);
-  letter-spacing: 0.3em;
+  font: var(--au-label);
+  letter-spacing: 0.34em;
   /* balances the trailing letter-space so the line sits truly centred */
-  text-indent: 0.3em;
+  text-indent: 0.34em;
   text-transform: uppercase;
   color: var(--au-gold-d);
 }

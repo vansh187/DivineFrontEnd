@@ -297,7 +297,7 @@ export function BrokerProfilePage() {
 
           <div className="min-w-0 text-center sm:text-left">
             <p className="font-display text-2xl font-bold text-ink">{profile.name}</p>
-            <p className="eyebrow-label mt-1 text-terracotta">broker</p>
+            <p className="eyebrow-label mt-1 text-gold-deep">broker</p>
             <p className="mt-1 text-sm text-ink-muted">{profile.email}</p>
           </div>
         </div>
@@ -315,7 +315,7 @@ export function BrokerProfilePage() {
       <section className="mt-12">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="eyebrow-label text-terracotta">Site visits</p>
+            <p className="eyebrow-label text-gold-deep">Site visits</p>
           </div>
           <div className="flex flex-wrap gap-2 text-xs font-semibold text-ink-muted">
             <span className="rounded-full border border-hairline bg-surface px-3 py-1.5">{futureVisits.length} upcoming</span>

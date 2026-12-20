@@ -4,7 +4,7 @@ import { fullMenu, type MenuLink } from '../data/navigation';
 import { contact, socialLinks } from '../data/contact';
 import { useAuth } from '../hooks/useAuth';
 import { prefetchRouteAssets } from '../utils/routePreload';
-import { scrollToSection } from '../utils/scrollToSection';
+import { isModifiedClick, scrollToSection } from '../utils/scrollToSection';
 import { DivineVisionLogo } from './DivineVisionLogo';
 import { socialIconById } from './SocialIcons';
 
@@ -24,7 +24,8 @@ const MENU_PHOTO = '/about/office-reception.jpg';
 /**
  * Split-screen site menu: the reception photo on the left, the section list
  * and its sub-links on the right. Below 980px the photo is dropped and
- * sub-links expand under their section.
+ * sub-links expand under their section. Each section's sub-links sit right
+ * after it in the document, so keyboard focus moves from one to the other.
  */
 export function FullScreenMenu({ open, onClose, onBookVisit, returnFocusRef }: FullScreenMenuProps) {
   const [active, setActive] = useState(0);
@@ -114,6 +115,8 @@ export function FullScreenMenu({ open, onClose, onBookVisit, returnFocusRef }: F
           className={extra?.className}
           style={extra?.style}
           onClick={(event) => {
+            // Leave "open in a new tab" clicks to the browser; the menu stays open.
+            if (isModifiedClick(event)) return;
             event.preventDefault();
             perform(link);
           }}
@@ -131,7 +134,7 @@ export function FullScreenMenu({ open, onClose, onBookVisit, returnFocusRef }: F
       <button
         type="button"
         className={extra?.className}
-          style={extra?.style}
+        style={extra?.style}
         onClick={() => perform(link)}
         onMouseEnter={extra?.onActivate}
         onFocus={extra?.onActivate}
@@ -142,7 +145,8 @@ export function FullScreenMenu({ open, onClose, onBookVisit, returnFocusRef }: F
   };
 
   return (
-    <div id="au-fm" className={`au-fm${open ? ' is-open' : ''}`} aria-hidden={!open} inert={!open}>
+    // data-lenis-prevent: the page's smooth scrolling ignores the wheel anywhere over the menu.
+    <div id="au-fm" className={`au-fm${open ? ' is-open' : ''}`} aria-hidden={!open} inert={!open} data-lenis-prevent>
       <div className="au-fm-img" aria-hidden="true">
         {hasOpened && <img className="au-fm-photo" src={MENU_PHOTO} alt="" decoding="async" />}
       </div>
@@ -153,7 +157,6 @@ export function FullScreenMenu({ open, onClose, onBookVisit, returnFocusRef }: F
         role="dialog"
         aria-modal="true"
         aria-label="Site menu"
-        data-lenis-prevent
       >
         <button ref={closeRef} type="button" className="au-fm-x" aria-label="Close menu" onClick={onClose} />
 
@@ -184,10 +187,9 @@ export function FullScreenMenu({ open, onClose, onBookVisit, returnFocusRef }: F
                   ) : item.link ? (
                     renderLink(item.link, { className: isOn ? 'is-on' : '', style, onActivate: activate })
                   ) : null}
-                  {/* Phones: the sub-options open right under their item
-                      (the side column is hidden there). */}
+                  {/* Beside the sections on desktop, right under their item on phones. */}
                   {item.subs?.length ? (
-                    <ul className={`au-fm-inline${isOn ? ' is-on' : ''}`}>
+                    <ul className={`au-fm-sub${isOn ? ' is-on' : ''}`}>
                       {item.subs.map((sub) => (
                         <li key={sub.label}>{renderLink(sub)}</li>
                       ))}
@@ -197,14 +199,6 @@ export function FullScreenMenu({ open, onClose, onBookVisit, returnFocusRef }: F
               );
             })}
           </ul>
-
-          <div className="au-fm-sub">
-            {fullMenu.map((item, index) => (
-              <ul key={item.label} className={index === active ? 'is-on' : ''}>
-                {item.subs?.map((sub) => <li key={sub.label}>{renderLink(sub)}</li>)}
-              </ul>
-            ))}
-          </div>
         </div>
 
         <div className="au-fm-foot">

@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { SiteVisitDrawer } from './SiteVisitDrawer';
+import { normalizePath } from '../utils/normalizePath';
 
 export interface SiteOutletContext {
   onBookVisit: () => void;
@@ -36,7 +37,7 @@ export function SiteLayout() {
 
   return (
     <>
-      <Navbar onBookVisit={onBookVisit} transparentOnTop={TRANSPARENT_HEADER_ROUTES.has(pathname)} />
+      <Navbar onBookVisit={onBookVisit} transparentOnTop={TRANSPARENT_HEADER_ROUTES.has(normalizePath(pathname))} />
       <Suspense fallback={<RouteProgressBar />}>
         <Outlet context={{ onBookVisit } satisfies SiteOutletContext} />
       </Suspense>

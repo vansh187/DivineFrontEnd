@@ -41,8 +41,8 @@
     --au-about-head: 64px;
   }
 }
-/* Introduction under the banner: three paragraphs in one serif style,
-   centred, between two short gold rules. */
+/* Introduction under the banner: three paragraphs in the site's body
+   text, centred, between two short gold rules. */
 .au-about-intro {
   text-align: center;
 }
@@ -63,8 +63,8 @@
 }
 .au-about-intro p {
   margin: 0 0 18px;
-  font: 400 clamp(20px, 1.75vw, 24px) / 1.6 var(--au-serif);
-  color: var(--au-navy);
+  font: var(--au-body);
+  color: var(--au-ink);
   text-wrap: pretty;
   hyphens: none;
 }
@@ -118,7 +118,7 @@
   background: linear-gradient(90deg, rgba(201, 164, 92, 0.2), var(--au-gold), rgba(201, 164, 92, 0.2));
 }
 .au-vision .au-eyebrow {
-  color: #e2c98f;
+  color: var(--au-gold-l);
 }
 .au-vision .au-eyebrow::after {
   content: '';
@@ -144,18 +144,15 @@
 }
 .au-vision-h2 {
   margin: 18px 0 0;
-  font: 400 clamp(32px, 3.2vw, 46px) / 1.1 var(--au-serif);
+  font: var(--au-title);
+  letter-spacing: -0.01em;
   color: #fff;
   text-wrap: balance;
-}
-.au-vision-h2 em {
-  font-style: italic;
-  color: #e2c98f;
 }
 .au-vision-copy p {
   max-width: 560px;
   margin: clamp(20px, 2.2vw, 28px) auto 0;
-  font: 400 16px/1.85 var(--au-sans);
+  font: var(--au-body);
   color: rgba(255, 255, 255, 0.86);
   text-wrap: pretty;
   hyphens: none;
@@ -164,7 +161,7 @@
 /* Our Core Values: ivory band, heading across the top. Below it, left: a
    sticky navy showcase that shows the hovered value (icon and name) over a
    faint gold Divine Vision emblem. Right: the values as a large serif list on hairlines; the active row
-   turns gold, slides in, fills its icon and draws a gold line beneath. */
+   slides in, fills its icon and draws a gold line beneath. */
 .au-values {
   /* Light at the foot: Our Future Direction follows on the same ivory. */
   padding: clamp(56px, 6.5vw, 88px) 0 clamp(56px, 6vw, 80px);
@@ -260,8 +257,8 @@
 }
 .au-values-show-title {
   margin-top: 26px;
-  font: 400 clamp(26px, 2.3vw, 32px) / 1.15 var(--au-serif);
-  color: #fff;
+  font: var(--au-sub);
+  color: var(--au-gold-l);
   text-wrap: balance;
 }
 @keyframes au-value-in {
@@ -313,18 +310,17 @@
 .au-values-row-num {
   font: 600 12px/1 var(--au-sans);
   letter-spacing: 0.26em;
-  color: var(--au-gold-d);
+  color: var(--au-soft);
 }
 .au-values-row h3 {
   margin: 0;
-  font: 400 clamp(26px, 2.6vw, 38px) / 1.1 var(--au-serif);
-  color: var(--au-navy);
-  transition: color 0.5s var(--au-ease);
+  font: var(--au-sub);
+  color: var(--au-gold-d);
 }
 .au-values-row-text p {
   max-width: 580px;
   margin: 10px 0 0;
-  font: 400 15.5px/1.75 var(--au-sans);
+  font: var(--au-body);
   color: var(--au-ink);
 }
 .au-values-row-icon {
@@ -347,9 +343,6 @@
 .au-values-row.is-active::after {
   width: 100%;
 }
-.au-values-row.is-active h3 {
-  color: var(--au-gold-d);
-}
 .au-values-row.is-active .au-values-row-text {
   transform: translateX(12px);
 }
@@ -363,9 +356,6 @@
 @media (max-width: 959px) {
   .au-values-row::after {
     display: none;
-  }
-  .au-values-row.is-active h3 {
-    color: var(--au-navy);
   }
   .au-values-row.is-active .au-values-row-text {
     transform: none;
@@ -413,7 +403,7 @@
 .au-future p {
   max-width: 680px;
   margin: 20px auto 0;
-  font: 400 16px/1.85 var(--au-sans);
+  font: var(--au-body);
   color: var(--au-ink);
   text-wrap: pretty;
 }
@@ -431,13 +421,13 @@
   background: var(--au-gold);
 }
 .au-future-name {
-  font: 600 12px/1.4 var(--au-sans);
-  letter-spacing: 0.24em;
+  font: var(--au-label);
+  letter-spacing: 0.34em;
   text-transform: uppercase;
   color: var(--au-navy);
 }
 .au-future-tag {
-  font: italic 400 clamp(22px, 2vw, 28px) / 1.3 var(--au-serif);
+  font: var(--au-sub);
   color: var(--au-gold-d);
 }
 
@@ -446,7 +436,6 @@
     animation: none;
   }
   .au-values-row::after,
-  .au-values-row h3,
   .au-values-row-text,
   .au-values-row-icon {
     transition: none;

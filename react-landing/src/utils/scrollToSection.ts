@@ -10,7 +10,7 @@ export function registerLenis(instance: Lenis | null) {
 }
 
 /** Clears the fixed header (92px when solid) with a little breathing room. */
-const HEADER_OFFSET = -100;
+export const HEADER_OFFSET = -100;
 
 export function scrollToSection(id: string): boolean {
   const target = document.getElementById(id);
@@ -26,9 +26,15 @@ export function scrollToSection(id: string): boolean {
   return true;
 }
 
+/** True for a Ctrl/Cmd/Shift/Alt click, which the browser handles itself (new
+ *  tab, new window, download), so a link's own click handler must leave it alone. */
+export function isModifiedClick(event: MouseEvent) {
+  return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+}
+
 /** onClick for `<a href="#id">`: smooth-scrolls when the section is on this page. */
 export function onSectionClick(id: string) {
   return (event: MouseEvent<HTMLAnchorElement>) => {
-    if (scrollToSection(id)) event.preventDefault();
+    if (!isModifiedClick(event) && scrollToSection(id)) event.preventDefault();
   };
 }

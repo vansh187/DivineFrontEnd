@@ -4,8 +4,6 @@
 @import '@fontsource/cormorant-garamond/latin-500.css';
 @import '@fontsource/cormorant-garamond/latin-600.css';
 @import '@fontsource/cormorant-garamond/latin-700.css';
-@import '@fontsource/cormorant-garamond/latin-400-italic.css';
-@import '@fontsource/cormorant-garamond/latin-500-italic.css';
 @import '@fontsource/manrope/latin-300.css';
 @import '@fontsource/manrope/latin-400.css';
 @import '@fontsource/manrope/latin-500.css';
@@ -88,8 +86,11 @@ svg {
   color: #fff;
 }
 
+/* One heading weight everywhere: the 500 the landing page's smaller headings
+   use. Unlayered, so it wins over Tailwind's font-bold / font-semibold. */
 .font-display {
   font-family: var(--font-display);
+  font-weight: 500;
 }
 
 /* Themed scrollbar for scrollable panels (e.g. the auth modal) that should
@@ -176,18 +177,18 @@ svg {
 
 .legal-prose h3 {
   margin-top: 1.1em;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.95em;
+  font: var(--au-item);
   color: var(--color-ink);
 }
 
-/* Eyebrow labels: Manrope, wide uppercase tracking. */
-.eyebrow-label {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+/* Eyebrow labels: the landing page's label style (--au-label). In the base
+   layer so a size utility can still shrink one on a photo tag. */
+@layer base {
+  .eyebrow-label {
+    font: var(--au-label);
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+  }
 }
 
 /* Cost estimator sliders — the filled/unfilled track split is painted via an

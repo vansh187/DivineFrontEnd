@@ -437,7 +437,7 @@ export function AuthModal() {
                 key={role.value}
                 type="button"
                 onClick={() => switchRole(role.value)}
-                className={`eyebrow-label inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-[11px] transition-colors ${
+                className={`eyebrow-label inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-[11px] tracking-[0.14em] transition-colors ${
                   modalRole === role.value ? 'bg-chrome text-white shadow-sm' : 'text-ink-muted hover:text-ink'
                 }`}
               >

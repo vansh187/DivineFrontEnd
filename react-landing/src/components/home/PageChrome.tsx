@@ -44,7 +44,7 @@ export function BrandIntro() {
   if (phase === 'hidden') return null;
 
   return (
-    <div className={`au-intro${phase === 'out' ? ' is-out' : ''}`} aria-hidden="true">
+    <div className={`au-intro${phase === 'out' ? ' is-out' : ''}`} aria-hidden="true" data-lenis-prevent>
       <div className="au-intro-in">
         <span className="au-intro-e">
           <DvEmblem />

@@ -42,7 +42,7 @@ export function IndustryPresence() {
       <div className="au-wrap">
         <AuReveal className="au-presence-heading">
           <h2 className="au-h2" id={headingId}>
-            Our Growing <em>Industry Presence.</em>
+            Our Growing Industry Presence.
           </h2>
           <p>Explore our latest features, leadership perspectives and recognition across the real estate landscape.</p>
         </AuReveal>

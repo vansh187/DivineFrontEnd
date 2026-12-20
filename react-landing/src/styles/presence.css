@@ -12,8 +12,6 @@
 }
 .au-presence-heading .au-h2 {
   margin-top: 0;
-  font-size: clamp(32px, 3.4vw, 46px);
-  line-height: 1.08;
 }
 .au-presence-heading > p {
   margin-top: 14px;
@@ -67,12 +65,12 @@
 }
 .au-presence-num {
   font: 400 2rem/1 var(--au-serif);
-  color: rgba(201, 164, 92, 0.55);
+  color: rgba(7, 27, 67, 0.28);
 }
 .au-presence-card h3 {
   margin-top: 22px;
-  font: 500 1.625rem/1.15 var(--au-serif);
-  color: var(--au-navy);
+  font: var(--au-sub);
+  color: var(--au-gold-d);
 }
 .au-presence-summary {
   margin-top: 8px;
@@ -98,10 +96,10 @@
   font: 600 0.6875rem/1.4 var(--au-sans);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--au-gold-d);
+  color: var(--au-soft);
 }
 .au-presence-card strong {
-  font: 500 1.125rem/1.3 var(--au-serif);
+  font: var(--au-item);
   color: var(--au-navy);
 }
 .au-presence-card strong a {

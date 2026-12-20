@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useScrolled } from '../hooks/useScrolled';
 import { projectMenuLinks, type HeaderMenuLink } from '../data/navigation';
 import { prefetchRouteAssets } from '../utils/routePreload';
-import { scrollToSection } from '../utils/scrollToSection';
+import { isModifiedClick, scrollToSection } from '../utils/scrollToSection';
 import { LoginMenu } from './LoginMenu';
 import { DivineVisionLogo } from './DivineVisionLogo';
 import { FullScreenMenu } from './FullScreenMenu';
@@ -48,6 +48,7 @@ function HeaderDropdown({ label, links, pathname }: { label: string; links: Head
               onMouseEnter={() => prefetchRouteAssets(route)}
               onFocus={() => prefetchRouteAssets(route)}
               onClick={(event) => {
+                if (isModifiedClick(event)) return;
                 // Drop focus so :focus-within doesn't hold the panel open after navigating.
                 event.currentTarget.blur();
                 // Already on the page: scroll smoothly instead of jumping.

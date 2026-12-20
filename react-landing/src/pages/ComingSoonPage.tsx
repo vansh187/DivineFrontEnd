@@ -12,7 +12,7 @@ export function ComingSoonPage({ eyebrow, title }: { eyebrow: string; title: str
       <div className="au-wrap" style={{ minHeight: '50vh', display: 'grid', placeContent: 'center', textAlign: 'center' }}>
         <span className="au-eyebrow">{eyebrow}</span>
         <h1 className="au-ph-h1">
-          {title} <em>coming soon.</em>
+          {title} coming soon.
         </h1>
         <p style={{ maxWidth: '44ch', margin: '18px auto 28px', color: 'var(--au-soft)' }}>
           We are putting this page together. In the meantime, explore our projects or get in touch with our team.

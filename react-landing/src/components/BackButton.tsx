@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { useGoBack } from '../hooks/useGoBack';
+import { normalizePath } from '../utils/normalizePath';
 
 /**
  * Routes where this floating control is not shown: the site root is already
@@ -33,8 +35,8 @@ function ChevronLeftIcon() {
  * when there is somewhere to go; otherwise returns to the home page.
  */
 export function BackButton() {
-  const navigate = useNavigate();
-  const location = useLocation();
+  const goBack = useGoBack();
+  const pathname = normalizePath(useLocation().pathname);
   // Being `fixed` under the navbar means it stays glued to the same spot as
   // the page scrolls underneath it — fine over plain backgrounds, but it
   // ends up stamped awkwardly on top of any full-bleed hero photo/video that
@@ -48,26 +50,15 @@ export function BackButton() {
     const onScroll = () => setPastHero(window.scrollY > 120);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [location.pathname]);
+  }, [pathname]);
 
   if (
-    HIDDEN_ON.has(location.pathname) ||
-    location.pathname.startsWith('/blogs/') ||
-    location.pathname.startsWith('/newsroom/')
+    HIDDEN_ON.has(pathname) ||
+    pathname.startsWith('/blogs/') ||
+    pathname.startsWith('/newsroom/')
   ) {
     return null;
   }
-
-  // `key` is 'default' only on the page the visitor arrived on, so going back
-  // stays on this site: a visitor who came from a search result goes home
-  // rather than back to the search page.
-  const handleBack = () => {
-    if (location.key !== 'default') {
-      navigate(-1);
-    } else {
-      navigate('/');
-    }
-  };
 
   return (
     <div
@@ -78,7 +69,7 @@ export function BackButton() {
       <div className="mx-auto max-w-7xl">
         <button
           type="button"
-          onClick={handleBack}
+          onClick={goBack}
           aria-label="Go back"
           tabIndex={pastHero ? -1 : 0}
           className={`inline-flex items-center gap-1.5 rounded-full border border-hairline bg-bg/90 px-3.5 py-2 text-xs font-semibold text-ink shadow-[0_10px_30px_-16px_rgba(6,31,45,0.45)] backdrop-blur-md transition-colors hover:border-terracotta hover:text-terracotta ${

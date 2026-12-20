@@ -23,7 +23,7 @@ export function BlogPage() {
             <span className="au-eyebrow">Blog</span>
           </div>
           <h1 className="au-ph-h1">
-            Insights <em>for Buyers.</em>
+            Insights for Buyers.
           </h1>
         </header>
 

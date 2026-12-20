@@ -10,11 +10,6 @@
   gap: 32px;
   margin-bottom: 28px;
 }
-.au-trust-heading .au-h2 {
-  margin-top: 12px;
-  font-size: clamp(32px, 3.4vw, 46px);
-  line-height: 1.08;
-}
 
 /* Arrow controls */
 .au-trust-nav {
@@ -134,7 +129,7 @@
   font: 500 0.75rem/1.4 var(--au-sans);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--au-gold-d);
+  color: var(--au-soft);
 }
 
 @media (max-width: 980px) {

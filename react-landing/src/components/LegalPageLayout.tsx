@@ -57,11 +57,11 @@ export function LegalPageLayout({ eyebrow, title, intro, lastUpdated, sections }
   return (
     <main className="bg-bg px-4 pb-20 pt-28 sm:px-10 sm:pt-32">
       <section className="mx-auto max-w-6xl">
-        <p className="eyebrow-label text-terracotta">{eyebrow}</p>
-        <h1 className="mt-3 font-display text-balance text-4xl font-bold leading-tight text-ink sm:text-6xl">
+        <p className="eyebrow-label text-gold-deep">{eyebrow}</p>
+        <h1 className="au-title mt-3 text-balance">
           {title}
         </h1>
-        <p className="mt-4 max-w-[70ch] text-[15px] leading-[1.8] text-ink-muted">{intro}</p>
+        <p className="mt-4 max-w-[70ch] text-base leading-[1.85] text-navy-soft">{intro}</p>
         <p className="mt-3 text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted/70">
           Last updated: {lastUpdated}
         </p>
@@ -104,11 +104,11 @@ export function LegalPageLayout({ eyebrow, title, intro, lastUpdated, sections }
         <div className="flex flex-col gap-12">
           {sections.map((section, index) => (
             <section key={section.id} id={section.id} className="scroll-mt-28">
-              <h2 className="font-display text-xl font-bold text-ink sm:text-2xl">
-                <span className="mr-2 text-terracotta">{index + 1}.</span>
+              <h2 className="au-sub">
+                <span className="mr-2">{index + 1}.</span>
                 {section.heading}
               </h2>
-              <div className="legal-prose mt-3 text-[15px] leading-[1.8] text-ink-muted">{section.body}</div>
+              <div className="legal-prose mt-3 text-base leading-[1.85] text-navy-soft">{section.body}</div>
             </section>
           ))}
         </div>

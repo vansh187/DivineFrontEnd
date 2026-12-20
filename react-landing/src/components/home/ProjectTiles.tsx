@@ -61,7 +61,7 @@ export function ProjectTiles() {
       <div className="au-wrap">
         <span className="au-eyebrow">Our Portfolio</span>
         <h2 className="au-h2" id="projects-title">
-          Projects That Reflect <em>Our Vision</em>
+          Projects That Reflect Our Vision
         </h2>
       </div>
 

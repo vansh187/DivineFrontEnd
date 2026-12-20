@@ -913,7 +913,7 @@ export function CustomerProfilePage() {
           </div>
           <div className="min-w-0 text-center sm:text-left">
             <p className="font-display text-2xl font-bold text-ink">{profile.name}</p>
-            <p className="eyebrow-label mt-1 text-terracotta">{session.role}</p>
+            <p className="eyebrow-label mt-1 text-gold-deep">{session.role}</p>
             <p className="mt-1 text-sm text-ink-muted">{profile.email}</p>
             {remoteLoading ? (
               <p className="mt-1 text-xs text-ink-muted">Loading your details…</p>
@@ -941,7 +941,7 @@ export function CustomerProfilePage() {
 
       {schedule.hasBooking && (
         <section ref={paymentsRef} id="payments" className="mt-12 scroll-mt-24">
-          <p className="eyebrow-label text-terracotta">Payment schedule</p>
+          <p className="eyebrow-label text-gold-deep">Payment schedule</p>
           <h2 className="mt-2 font-display text-2xl font-bold text-ink">What you pay, and when</h2>
           <p className="mt-2 max-w-[60ch] text-sm leading-[1.65] text-ink-muted">
             Your plot cost is split across these milestones. You can pay the next instalment any time before its due
@@ -1120,7 +1120,7 @@ export function CustomerProfilePage() {
 
       {(kycBookingsLoading || kycBookings.length > 0) && (
         <section className="mt-12">
-          <p className="eyebrow-label text-terracotta">Booking status</p>
+          <p className="eyebrow-label text-gold-deep">Booking status</p>
           {kycBookingsLoading && kycBookings.length === 0 ? (
             <p className="mt-4 text-xs text-ink-muted">Loading your booking status…</p>
           ) : (
@@ -1191,7 +1191,7 @@ export function CustomerProfilePage() {
         </section>
       )}
 
-      <p className="eyebrow-label mt-12 text-terracotta">Documents</p>
+      <p className="eyebrow-label mt-12 text-gold-deep">Documents</p>
       {profile.bookingOptions.length > 1 && <div className="mt-4">{renderBookingSelector('profile-booking-documents')}</div>}
 
       <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-4">

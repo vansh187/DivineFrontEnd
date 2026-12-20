@@ -83,12 +83,12 @@ export function BookPlotPage() {
     <>
       <main className="bg-bg px-4 pb-20 pt-28 sm:px-10 sm:pt-32">
         <section className="mx-auto max-w-6xl">
-          <p className="eyebrow-label text-terracotta">Available plots</p>
+          <p className="eyebrow-label text-gold-deep">Available plots</p>
           <div className="mt-3 grid gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(280px,0.45fr)] lg:items-end">
-            <h1 className="font-display text-balance text-4xl font-bold leading-tight text-ink sm:text-6xl">
+            <h1 className="au-title text-balance">
               Browse &amp; book plots across our townships.
             </h1>
-            <p className="text-[15px] leading-[1.75] text-ink-muted">
+            <p className="text-base leading-[1.85] text-navy-soft">
               Every plot currently available across Suraksha Enclave, OPS Divine Greens and our
               other NH-1 corridor townships. Filter by size or block, then start a booking —
               you&rsquo;ll sign in as a customer or channel partner before it&rsquo;s confirmed.

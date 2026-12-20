@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useGoBack } from '../hooks/useGoBack';
 
 function ArrowLeftIcon() {
   return (
@@ -15,16 +15,14 @@ function ArrowLeftIcon() {
  * result or another site), so it never takes them off the site.
  */
 export function PageBackArrow({ fallback = '/' }: { fallback?: string }) {
-  const navigate = useNavigate();
-  // 'default' marks the entry page: there is no earlier page of ours to go back to.
-  const { key } = useLocation();
+  const goBack = useGoBack(fallback);
   return (
     <button
       type="button"
       className="au-page-back"
       aria-label="Go back"
       title="Back"
-      onClick={() => (key !== 'default' ? navigate(-1) : navigate(fallback))}
+      onClick={goBack}
     >
       <ArrowLeftIcon />
     </button>

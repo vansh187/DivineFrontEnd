@@ -78,7 +78,7 @@ function CoreValues() {
         <AuReveal className="au-values-head">
           <span className="au-eyebrow">What guides us</span>
           <h2 className="au-h2" id="values-title">
-            Our Core <em>Values.</em>
+            Our Core Values.
           </h2>
         </AuReveal>
       </div>
@@ -186,7 +186,7 @@ export function AboutUsPage() {
             <AuReveal className="au-vision-copy">
               <span className="au-eyebrow">Our Vision</span>
               <h2 className="au-vision-h2">
-                Building a Legacy <em>Beyond Developments</em>
+                Building a Legacy Beyond Developments
               </h2>
               <p>
                 To become one of Haryana’s most trusted and progressive real estate brands by creating thoughtfully
@@ -196,7 +196,7 @@ export function AboutUsPage() {
             <AuReveal className="au-vision-copy">
               <span className="au-eyebrow">Our Mission</span>
               <h2 className="au-vision-h2">
-                Turning Aspirations into <em>Meaningful Spaces</em>
+                Turning Aspirations into Meaningful Spaces
               </h2>
               <p>
                 To develop well-planned, quality-driven and strategically located projects that bring together
@@ -214,7 +214,7 @@ export function AboutUsPage() {
           <AuReveal className="au-wrap au-future-in">
             <span className="au-eyebrow">Our Future Direction</span>
             <h2 className="au-h2" id="future-title">
-              Growing with <em>Tomorrow’s Aspirations</em>
+              Growing with Tomorrow’s Aspirations
             </h2>
             <p>
               As Haryana’s real estate landscape evolves, Divine Vision aims to expand its regional presence, explore

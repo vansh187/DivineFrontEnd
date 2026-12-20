@@ -76,7 +76,7 @@ export function ScheduleVisitModal({ unit, onClose, onReserved }: ScheduleVisitM
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 px-4" role="dialog" aria-modal="true">
       <div className="w-full max-w-md rounded-2xl border border-hairline bg-surface p-6 shadow-[0_26px_60px_-24px_rgba(6,31,45,0.4)]">
-        <p className="eyebrow-label text-terracotta">Schedule visit &amp; lock plot</p>
+        <p className="eyebrow-label text-gold-deep">Schedule visit &amp; lock plot</p>
         <h3 className="mt-2 font-display text-lg font-bold text-ink">
           {unit.project_name}
           {unit.unit_number ? ` · Plot ${unit.unit_number}` : ''}

@@ -87,9 +87,8 @@ export function FounderHero() {
           </svg>
           <blockquote>
             <p>
-              Our journey is guided by a vision to create more than developments. It is about{' '}
-              <em>shaping communities, building trust</em> and creating meaningful opportunities for{' '}
-              <em>generations to come.</em>
+              Our journey is guided by a vision to create more than developments. It is about
+              shaping communities, building trust and creating meaningful opportunities for generations to come.
             </p>
           </blockquote>
           <svg className="au-fh-rule" viewBox="0 0 308 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
