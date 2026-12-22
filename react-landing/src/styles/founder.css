@@ -153,18 +153,12 @@
 .au-fs-statement h2,
 .au-fs-closing h2 {
   margin: 0;
-  font: var(--au-title);
+  /* "Shaping spaces today, creating possibilities for tomorrow." and
+     "Beyond developments, towards a legacy." stand out (client request). */
+  font: var(--au-statement);
   letter-spacing: -0.01em;
   text-wrap: balance;
   color: var(--au-navy);
-}
-/* The page's two statement lines stand out (client request): a little larger
-   than the other headings and semi-bold. "Shaping spaces today, creating
-   possibilities for tomorrow." and "Beyond developments, towards a legacy." */
-.au-fs-statement h2,
-.au-fs-closing h2 {
-  font-size: clamp(34px, 3.9vw, 54px);
-  font-weight: 600;
 }
 .au-fs-statement p {
   max-width: 68ch;

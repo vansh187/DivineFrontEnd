@@ -396,8 +396,10 @@
   height: 1px;
   background: var(--au-gold);
 }
+/* "Growing with Tomorrow's Aspirations": stands out like the Founder's Page statements. */
 .au-future .au-h2 {
   margin: 16px 0 0;
+  font: var(--au-statement);
   text-wrap: balance;
 }
 .au-future p {
