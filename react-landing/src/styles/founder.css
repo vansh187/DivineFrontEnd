@@ -16,8 +16,7 @@
   min-height: clamp(540px, calc(100vh - 76px), 800px);
   margin-top: 76px;
   padding: calc(var(--fh-gap) + 8px);
-  /* the lighter blue of the Our Vision band on the company page */
-  background: radial-gradient(ellipse 70% 86% at 46% 46%, #34568f 0%, #2a4a80 46%, #213f70 80%, #1d3864 100%);
+  background: var(--au-band);
   color: #fff;
 }
 /* the double frame */
@@ -158,6 +157,14 @@
   letter-spacing: -0.01em;
   text-wrap: balance;
   color: var(--au-navy);
+}
+/* The page's two statement lines stand out (client request): a little larger
+   than the other headings and semi-bold. "Shaping spaces today, creating
+   possibilities for tomorrow." and "Beyond developments, towards a legacy." */
+.au-fs-statement h2,
+.au-fs-closing h2 {
+  font-size: clamp(34px, 3.9vw, 54px);
+  font-weight: 600;
 }
 .au-fs-statement p {
   max-width: 68ch;

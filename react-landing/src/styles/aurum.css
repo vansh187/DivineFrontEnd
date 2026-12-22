@@ -33,6 +33,8 @@
   --au-label: 600 10.5px / 1.4 var(--au-sans);
   --au-body: 400 16px / 1.85 var(--au-sans);
   --au-gold-l: #e2c98f; /* sub-headings and labels on navy */
+  /* The lighter blue for full-width bands: the Founder's Page banner and the footer. */
+  --au-band: radial-gradient(ellipse 70% 86% at 46% 46%, #34568f 0%, #2a4a80 46%, #213f70 80%, #1d3864 100%);
 }
 
 /* Fine film grain over the whole site — purely decorative, never clickable. */
@@ -1607,9 +1609,7 @@ html:has(> body.au-lock) {
 .au-footer {
   position: relative;
   padding: 90px 0 60px;
-  background:
-    radial-gradient(110% 80% at 85% 0%, rgba(31, 63, 122, 0.6), transparent 62%),
-    var(--au-navy);
+  background: var(--au-band);
   color: #fff;
 }
 .au-footer::before {
@@ -1697,8 +1697,8 @@ html:has(> body.au-lock) {
   height: 38px;
   margin: 0;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: var(--au-blue);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(7, 27, 67, 0.32);
   color: #fff;
   transition:
     border-color 0.3s,
@@ -1720,7 +1720,7 @@ html:has(> body.au-lock) {
   padding-top: 24px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.58);
+  color: rgba(255, 255, 255, 0.72);
   letter-spacing: 0.06em;
 }
 .au-legal nav {
