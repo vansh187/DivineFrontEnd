@@ -1,22 +1,17 @@
-/* /careers: an intro column beside the application form. Headings use the
-   shared scale (navy title, gold sub-headings) from aurum.css. */
-.au-cr-grid {
+/* /careers: an intro, the job openings as cards, and the application form
+   in a dialog that "Apply now" opens. Headings use the shared scale (navy
+   title, gold sub-headings) from aurum.css. */
+.au-cr-intro {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
-  gap: clamp(32px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px);
   align-items: start;
   margin-top: 14px;
-}
-
-.au-cr-intro {
-  position: sticky;
-  top: 112px;
 }
 .au-cr-lead {
   font: var(--au-body);
   color: var(--au-ink);
-  max-width: 46ch;
-  margin-bottom: 34px;
+  max-width: 52ch;
 }
 .au-cr-steps {
   margin-top: 16px;
@@ -24,7 +19,7 @@
   list-style: none;
   counter-reset: au-cr-step;
   display: grid;
-  gap: 14px;
+  gap: 12px;
 }
 .au-cr-steps li {
   counter-increment: au-cr-step;
@@ -41,16 +36,159 @@
   color: var(--au-gold-d);
 }
 
-.au-cr-card {
-  scroll-margin: 110px 0 24px;
-  padding: clamp(24px, 3.4vw, 44px);
+/* ---------- job openings ---------- */
+.au-cr-openings {
+  margin-top: 28px;
+}
+.au-cr-jobs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+  padding: 0;
+  list-style: none;
+}
+.au-cr-job {
+  scroll-margin-top: 110px;
+}
+.au-cr-job article {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 18px 20px;
   border: 1px solid var(--au-line);
+  border-radius: 10px;
+  background: #fff;
+  transition: border-color 0.25s;
+}
+.au-cr-job article:hover {
+  border-color: rgba(7, 27, 67, 0.28);
+}
+.au-cr-job-dept {
+  font: 600 11px/1.4 var(--au-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--au-gold-d);
+}
+.au-cr-job .au-item {
+  margin-top: 4px;
+}
+.au-cr-job-meta {
+  margin-top: 4px;
+  font: 500 13px/1.5 var(--au-sans);
+  color: var(--au-soft);
+}
+.au-cr-job-summary {
+  margin: 10px 0 14px;
+  font: 400 14px/1.6 var(--au-sans);
+  color: var(--au-ink);
+}
+.au-cr-apply {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 8px 16px;
+  border: 1px solid var(--au-navy);
+  border-radius: 999px;
+  background: var(--au-navy);
+  font: 600 12px/1 var(--au-sans);
+  letter-spacing: 0.04em;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    border-color 0.25s;
+}
+.au-cr-apply:hover {
+  border-color: var(--au-blue);
+  background: var(--au-blue);
+}
+
+/* ---------- application dialog ---------- */
+.au-cr-dialog {
+  width: min(680px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.au-cr-dialog::backdrop {
+  background: rgba(7, 27, 67, 0.55);
+  backdrop-filter: blur(3px);
+}
+.au-cr-dialog[open] {
+  animation: au-cr-in 0.35s var(--au-ease);
+}
+@keyframes au-cr-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.au-cr-card {
+  padding: clamp(22px, 3.4vw, 40px);
   border-radius: 24px;
   background: #fff;
-  box-shadow: 0 28px 60px -40px rgba(7, 27, 67, 0.35);
+}
+.au-cr-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 4px;
+}
+.au-cr-dialog-title {
+  margin-top: 10px;
+  font: var(--au-sub);
+  color: var(--au-navy);
+}
+.au-cr-dialog-meta {
+  margin-top: 6px;
+  font: 500 13px/1.5 var(--au-sans);
+  color: var(--au-soft);
+}
+.au-cr-dialog-duties {
+  margin: 14px 0 0;
+  padding: 12px 0 0 18px;
+  border-top: 1px solid var(--au-line);
+  font: 400 13.5px/1.6 var(--au-sans);
+  color: var(--au-ink);
+}
+.au-cr-dialog-duties li + li {
+  margin-top: 2px;
+}
+.au-cr-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(7, 27, 67, 0.16);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--au-navy);
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.au-cr-close:hover:not(:disabled) {
+  background: var(--au-navy);
+  color: #fff;
+}
+.au-cr-close:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.au-cr-dialog :focus-visible {
+  outline: 2px solid var(--au-blue);
+  outline-offset: 3px;
 }
 .au-cr-note {
-  margin: 6px 0 26px;
+  margin: 18px 0 22px;
   font: 500 13px/1.5 var(--au-sans);
   color: var(--au-soft);
 }
@@ -297,19 +435,35 @@
   margin-top: 6px;
 }
 
+@media (max-width: 1080px) {
+  .au-cr-jobs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 900px) {
-  .au-cr-grid {
+  .au-cr-intro {
     grid-template-columns: 1fr;
   }
-  .au-cr-intro {
-    position: static;
+}
+@media (max-width: 640px) {
+  .au-cr-jobs {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .au-cr-dialog[open] {
+    animation: none;
+  }
+  .au-cr-job article {
+    transition: none;
   }
 }
 @media (max-width: 560px) {
   .au-cr-row {
     grid-template-columns: 1fr;
   }
-  .au-cr-card {
+  .au-cr-card,
+  .au-cr-dialog {
     border-radius: 18px;
   }
 }

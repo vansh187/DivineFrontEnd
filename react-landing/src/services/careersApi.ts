@@ -50,6 +50,8 @@ export function formatFileSize(bytes: number): string {
 }
 
 export interface JobApplicationInput {
+  /** The job's title, as listed on the Careers page. */
+  position: string;
   name: string;
   email: string;
   /** With the country code, e.g. +919876543210. */
@@ -64,6 +66,8 @@ export interface JobApplicationResponse {
 }
 
 const errorMessages: Record<string, string> = {
+  position_required: 'Choose a job to apply for.',
+  invalid_position: 'Choose a job to apply for.',
   name_required: 'Enter your full name.',
   invalid_name: 'Enter your full name (2 to 100 characters).',
   email_required: 'Enter your email address.',
@@ -95,6 +99,7 @@ const REQUEST_TIMEOUT_MS = 3 * 60 * 1000;
  *  Resolves only once the server reports the email was sent. */
 export async function submitJobApplication(input: JobApplicationInput): Promise<JobApplicationResponse> {
   const body = new FormData();
+  body.append('position', input.position);
   body.append('name', input.name);
   body.append('email', input.email);
   body.append('phone', input.phone);

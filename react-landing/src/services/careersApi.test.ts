@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import seoPages from '../data/seo-pages.json';
 import { fullMenu } from '../data/navigation';
+import { jobOpenings } from '../data/careers';
 import { ApiError } from './authApi';
 import { MAX_CV_BYTES, MIN_DESCRIPTION_CHARS, charCount, cvFileError, formatFileSize, submitJobApplication } from './careersApi';
 
@@ -54,6 +55,7 @@ describe('formatFileSize', () => {
 
 describe('submitJobApplication', () => {
   const input = {
+    position: 'Site Engineer (Civil)',
     name: 'Ananya Sharma',
     email: 'ananya@example.com',
     phone: '+919876543210',
@@ -72,6 +74,7 @@ describe('submitJobApplication', () => {
       expect(url).toMatch(/\/careers\/apply$/);
       expect(init.method).toBe('POST');
       const body = init.body as FormData;
+      expect(body.get('position')).toBe('Site Engineer (Civil)');
       expect(body.get('name')).toBe('Ananya Sharma');
       expect(body.get('email')).toBe('ananya@example.com');
       expect(body.get('phone')).toBe('+919876543210');
@@ -111,6 +114,23 @@ describe('submitJobApplication', () => {
       expect((error as ApiError).message).toMatch(/Could not reach the server/);
     } finally {
       vi.unstubAllGlobals();
+    }
+  });
+});
+
+describe('job openings', () => {
+  it('lists five jobs with unique ids and everything a card shows', () => {
+    expect(jobOpenings).toHaveLength(5);
+    expect(new Set(jobOpenings.map((job) => job.id)).size).toBe(jobOpenings.length);
+    for (const job of jobOpenings) {
+      expect(job.id).toMatch(/^[a-z0-9-]+$/);
+      // The API accepts a position of 2 to 100 characters.
+      expect(job.title.length).toBeGreaterThanOrEqual(2);
+      expect(job.title.length).toBeLessThanOrEqual(100);
+      for (const text of [job.department, job.location, job.type, job.experience, job.summary]) {
+        expect(text.trim()).not.toBe('');
+      }
+      expect(job.responsibilities.length).toBeGreaterThan(0);
     }
   });
 });
