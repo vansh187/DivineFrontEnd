@@ -15,6 +15,7 @@ const publicRouteImporters: Record<string, Importer> = {
   '/faq': () => import('../pages/FaqPage'),
   '/newsroom': () => import('../pages/NewsroomPage'),
   '/blogs': () => import('../pages/BlogPage'),
+  '/careers': () => import('../pages/CareersPage'),
   '/life-at-divine-vision': () => import('../pages/ComingSoonPage'),
   '/awards': () => import('../pages/ComingSoonPage'),
 };

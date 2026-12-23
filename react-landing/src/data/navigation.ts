@@ -80,6 +80,10 @@ export const fullMenu: MenuItem[] = [
     link: { label: 'Awards', href: '/awards' },
   },
   {
+    label: 'Careers',
+    link: { label: 'Careers', href: '/careers' },
+  },
+  {
     label: 'Customer Portal',
     subs: [
       { label: 'Owner Login', action: 'sign-in' },

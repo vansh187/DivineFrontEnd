@@ -17,6 +17,7 @@ const exploreLinks = [
   { label: 'All Residences', href: '/residences' },
   { label: 'Our Work', href: '/our-work' },
   { label: 'Our Story', href: '/our-story' },
+  { label: 'Careers', href: '/careers' },
 ];
 
 const legalLinks = [

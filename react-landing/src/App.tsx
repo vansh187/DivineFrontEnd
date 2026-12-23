@@ -50,6 +50,7 @@ const PressClippingPage = lazy(() =>
 const NewsroomPage = lazy(() => import('./pages/NewsroomPage').then((m) => ({ default: m.NewsroomPage })));
 const BlogPage = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogPage })));
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage').then((m) => ({ default: m.BlogPostPage })));
+const CareersPage = lazy(() => import('./pages/CareersPage').then((m) => ({ default: m.CareersPage })));
 
 const roleHome: Record<Role, string> = {
   customer: '/customer',
@@ -229,6 +230,7 @@ function AppRoutes() {
             <Route path="/newsroom" element={<NewsroomPage />} />
             <Route path="/newsroom/:id" element={<PressClippingPage />} />
             <Route path="/blogs" element={<BlogPage />} />
+            <Route path="/careers" element={<CareersPage />} />
             <Route
               path="/life-at-divine-vision"
               element={<ComingSoonPage eyebrow="Life at Divine Vision" title="Life at Divine Vision," />}

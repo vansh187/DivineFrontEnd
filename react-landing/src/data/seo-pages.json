@@ -45,6 +45,11 @@
     "description": "Answers about plot booking, payments, KYC, RERA registration and Divine Vision Infratech townships."
   },
   {
+    "path": "/careers",
+    "title": "Careers | Divine Vision Infratech",
+    "description": "Build your career with Divine Vision Infratech. Apply online with your CV for roles in sales, site engineering, finance, marketing and customer care."
+  },
+  {
     "path": "/newsroom",
     "title": "Newsroom | Divine Vision Infratech",
     "description": "Press releases, media coverage and milestones from Divine Vision Infratech townships in Ganaur and Karnal, latest first."
