@@ -1542,9 +1542,6 @@ html:has(> body.au-lock) {
   justify-content: center;
   flex-wrap: wrap;
 }
-.au-cta-pop-wrap {
-  position: relative;
-}
 /* All three actions share one style: a light pill that fills navy on hover. */
 .au-cta-actions .au-btn-line {
   border-color: rgba(7, 27, 67, 0.22);
@@ -1555,8 +1552,7 @@ html:has(> body.au-lock) {
     border-color 0.35s,
     color 0.35s;
 }
-.au-cta-actions .au-btn-line:hover,
-.au-cta-actions .au-btn-line[aria-expanded='true'] {
+.au-cta-actions .au-btn-line:hover {
   border-color: var(--au-navy);
   background: var(--au-navy);
   color: #fff;
@@ -1565,43 +1561,6 @@ html:has(> body.au-lock) {
   display: flex;
   flex-wrap: wrap;
   column-gap: 28px;
-}
-.au-menu-pop {
-  position: absolute;
-  left: 50%;
-  top: calc(100% + 12px);
-  z-index: 20;
-  width: min(90vw, 23rem);
-  transform: translateX(-50%);
-  padding: 8px;
-  border-radius: 20px;
-  text-align: left;
-  background: rgba(251, 249, 244, 0.98);
-  border: 1px solid var(--au-line);
-  box-shadow: 0 30px 60px -30px rgba(7, 27, 67, 0.45);
-}
-.au-menu-pop a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  color: var(--au-navy);
-  transition: background 0.3s;
-}
-.au-menu-pop a:hover {
-  background: rgba(7, 27, 67, 0.05);
-}
-.au-menu-pop b {
-  display: block;
-  font: 500 20px/1.15 var(--au-serif);
-}
-.au-menu-pop small {
-  display: block;
-  margin-top: 3px;
-  font-size: 12px;
-  color: var(--au-soft);
 }
 
 /* ---------- footer ---------- */
@@ -2010,8 +1969,7 @@ html:has(> body.au-lock) {
     width: calc(100% - 20px);
     border-radius: 18px;
   }
-  .au-cta-actions > .au-btn,
-  .au-cta-pop-wrap {
+  .au-cta-actions > .au-btn {
     width: 100%;
     max-width: 340px;
   }

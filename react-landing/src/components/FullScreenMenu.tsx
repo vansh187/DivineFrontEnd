@@ -12,6 +12,8 @@ interface FullScreenMenuProps {
   open: boolean;
   onClose: () => void;
   onBookVisit?: () => void;
+  /** Opens the brochure library ("Download Brochure"). */
+  onBrochures?: () => void;
   /** Element to hand focus back to once the menu closes (the burger). */
   returnFocusRef?: RefObject<HTMLElement | null>;
 }
@@ -27,7 +29,7 @@ const MENU_PHOTO = '/about/office-reception.jpg';
  * sub-links expand under their section. Each section's sub-links sit right
  * after it in the document, so keyboard focus moves from one to the other.
  */
-export function FullScreenMenu({ open, onClose, onBookVisit, returnFocusRef }: FullScreenMenuProps) {
+export function FullScreenMenu({ open, onClose, onBookVisit, onBrochures, returnFocusRef }: FullScreenMenuProps) {
   const [active, setActive] = useState(0);
   // Don't download the menu photo until someone actually opens the menu.
   const [hasOpened, setHasOpened] = useState(false);
@@ -84,6 +86,8 @@ export function FullScreenMenu({ open, onClose, onBookVisit, returnFocusRef }: F
       onClose();
       if (link.action === 'book-visit') {
         onBookVisit?.();
+      } else if (link.action === 'brochures') {
+        onBrochures?.();
       } else if (session) {
         navigate(roleHome[session.role]);
       } else {
@@ -93,21 +97,6 @@ export function FullScreenMenu({ open, onClose, onBookVisit, returnFocusRef }: F
   };
 
   const renderLink = (link: MenuLink, extra?: { className?: string; style?: CSSProperties; onActivate?: () => void }) => {
-    if ('download' in link) {
-      return (
-        <a
-          href={link.download}
-          download={link.fileName}
-          className={extra?.className}
-          style={extra?.style}
-          onClick={onClose}
-          onMouseEnter={extra?.onActivate}
-          onFocus={extra?.onActivate}
-        >
-          {link.label}
-        </a>
-      );
-    }
     if ('href' in link) {
       return (
         <a

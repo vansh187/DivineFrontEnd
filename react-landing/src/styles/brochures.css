@@ -1,0 +1,323 @@
+/* Brochure library: the dialog behind every "Download brochure". */
+
+.au-br-dialog {
+  width: min(820px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.au-br-dialog::backdrop {
+  background: rgba(7, 27, 67, 0.55);
+  backdrop-filter: blur(3px);
+}
+.au-br-dialog[open] {
+  animation: au-br-in 0.35s var(--au-ease);
+}
+@keyframes au-br-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.au-br-card {
+  padding: clamp(22px, 3.4vw, 36px);
+  border-radius: 24px;
+  background: #fff;
+}
+
+/* ---------- header ---------- */
+.au-br-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.au-br-title {
+  margin-top: 10px;
+  font: var(--au-sub);
+  color: var(--au-navy);
+}
+.au-br-lead {
+  margin-top: 6px;
+  text-wrap: pretty;
+  font: 400 14px/1.55 var(--au-sans);
+  color: var(--au-soft);
+}
+.au-br-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(7, 27, 67, 0.16);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--au-navy);
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.au-br-close:hover {
+  background: var(--au-navy);
+  color: #fff;
+}
+.au-br-close:focus-visible {
+  outline: 2px solid var(--au-gold);
+  outline-offset: 2px;
+}
+
+/* ---------- shared bits ---------- */
+.au-br-nowrap {
+  white-space: nowrap;
+}
+.au-br-file {
+  margin-top: 4px;
+  font: 500 12px/1.5 var(--au-sans);
+  color: var(--au-soft);
+}
+.au-br-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+.au-br-dl {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border: 1px solid var(--au-navy);
+  border-radius: 999px;
+  background: var(--au-navy);
+  font: 600 12px/1 var(--au-sans);
+  letter-spacing: 0.04em;
+  color: #fff;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    color 0.25s;
+}
+.au-br-dl:hover {
+  border-color: var(--au-blue);
+  background: var(--au-blue);
+}
+.au-br-dl.is-started {
+  border-color: rgba(7, 27, 67, 0.2);
+  background: transparent;
+  color: var(--au-navy);
+}
+.au-br-view {
+  font: 600 12px/1 var(--au-sans);
+  letter-spacing: 0.04em;
+  color: var(--au-blue);
+  text-decoration: underline;
+  text-decoration-color: rgba(31, 63, 122, 0.3);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.25s;
+}
+.au-br-view:hover {
+  text-decoration-color: currentColor;
+}
+.au-br-dl:focus-visible,
+.au-br-view:focus-visible {
+  outline: 2px solid var(--au-gold);
+  outline-offset: 3px;
+}
+
+/* ---------- group portfolio: a band in the site's lighter brand blue ----------
+   The same --au-band as the footer and the Founder's Page banner, so every
+   large blue surface matches; buttons stay navy like the rest of the site. */
+.au-br-feature {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 22px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: var(--au-band);
+  color: #fff;
+}
+.au-br-tag {
+  font: var(--au-label);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--au-gold-l);
+}
+.au-br-feature-name {
+  margin-top: 6px;
+  font: var(--au-item);
+  color: #fff;
+}
+.au-br-feature .au-br-file {
+  color: rgba(255, 255, 255, 0.7);
+}
+.au-br-feature .au-br-actions {
+  flex: none;
+  margin-top: 0;
+}
+.au-br-feature .au-br-dl {
+  border-color: #fff;
+  background: #fff;
+  color: var(--au-navy);
+}
+.au-br-feature .au-br-dl:hover {
+  border-color: var(--au-gold-l);
+  background: var(--au-gold-l);
+}
+.au-br-feature .au-br-dl.is-started {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: transparent;
+  color: #fff;
+}
+.au-br-feature .au-br-view {
+  color: #fff;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+}
+
+/* ---------- one card per project ---------- */
+.au-br-projects {
+  margin-top: 24px;
+}
+.au-br-projects-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.au-br-label {
+  font: var(--au-label);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--au-gold-d);
+}
+.au-br-search {
+  width: min(260px, 100%);
+  padding: 9px 14px;
+  border: 1px solid rgba(7, 27, 67, 0.18);
+  border-radius: 999px;
+  background: var(--au-ivory);
+  font: 400 13px/1.4 var(--au-sans);
+  color: var(--au-navy);
+}
+.au-br-search:focus {
+  outline: none;
+  border-color: var(--au-navy);
+  background: #fff;
+}
+.au-br-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.au-br-item {
+  display: flex;
+  gap: 14px;
+  padding: 10px;
+  border: 1px solid var(--au-line);
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color 0.25s;
+}
+.au-br-item:hover {
+  border-color: rgba(7, 27, 67, 0.28);
+}
+.au-br-thumb {
+  flex: none;
+  width: 112px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--au-sand);
+}
+.au-br-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 112px;
+  object-fit: cover;
+}
+.au-br-item-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 4px 4px 4px 0;
+}
+.au-br-name {
+  font: var(--au-item);
+  color: var(--au-navy);
+}
+.au-br-place {
+  margin-top: 2px;
+  font: 400 13px/1.45 var(--au-sans);
+  color: var(--au-ink);
+}
+.au-br-item .au-br-actions {
+  margin-top: auto;
+  padding-top: 10px;
+}
+.au-br-empty {
+  padding: 22px 0 6px;
+  font: 400 14px/1.5 var(--au-sans);
+  color: var(--au-soft);
+}
+
+/* ---------- phones: a bottom sheet with compact rows ---------- */
+@media (max-width: 640px) {
+  .au-br-dialog {
+    width: 100%;
+    max-width: 100%;
+    max-height: 88dvh;
+    margin: auto 0 0;
+    border-radius: 20px 20px 0 0;
+  }
+  .au-br-dialog[open] {
+    animation-name: au-br-up;
+  }
+  @keyframes au-br-up {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  .au-br-card {
+    padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+    border-radius: 20px 20px 0 0;
+  }
+  .au-br-feature {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 18px;
+  }
+  .au-br-projects-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .au-br-search {
+    width: 100%;
+  }
+  .au-br-list {
+    grid-template-columns: 1fr;
+  }
+  .au-br-thumb {
+    width: 88px;
+  }
+  .au-br-thumb img {
+    min-height: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .au-br-dialog[open] {
+    animation: none;
+  }
+}

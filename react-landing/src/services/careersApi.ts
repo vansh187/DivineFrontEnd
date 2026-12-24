@@ -43,11 +43,8 @@ export function cvFileError(file: File | null | undefined): string | null {
   return null;
 }
 
-/** "2.4 MB" / "860 KB", for showing the chosen file. */
-export function formatFileSize(bytes: number): string {
-  if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-  return `${Math.max(1, Math.round(bytes / 1024))} KB`;
-}
+/** For showing the chosen file's size. */
+export { formatFileSize } from '../utils/fileSize';
 
 export interface JobApplicationInput {
   /** The job's title, as listed on the Careers page. */

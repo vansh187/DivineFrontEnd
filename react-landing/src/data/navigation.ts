@@ -1,5 +1,4 @@
 import type { NavLink } from './types';
-import { brochures } from './brochures';
 import { company } from './company';
 
 export const navLinks: NavLink[] = [
@@ -36,13 +35,10 @@ export const projectMenuLinks: HeaderMenuLink[] = [
 
 /**
  * A link in the full-screen menu. `href` is a route (optionally with a
- * #section on the home page), `download` is a static file, and `action`
- * names something the menu itself performs (open the visit drawer, sign in).
+ * #section on the home page), and `action` names something the menu itself
+ * performs (open the visit drawer, sign in, open the brochure library).
  */
-export type MenuLink =
-  | { label: string; href: string }
-  | { label: string; download: string; fileName: string }
-  | { label: string; action: 'book-visit' | 'sign-in' };
+export type MenuLink = { label: string; href: string } | { label: string; action: 'book-visit' | 'sign-in' | 'brochures' };
 
 export interface MenuItem {
   label: string;
@@ -88,7 +84,7 @@ export const fullMenu: MenuItem[] = [
     subs: [
       { label: 'Owner Login', action: 'sign-in' },
       { label: 'Book a Plot Online', href: '/book-plot' },
-      { label: 'Download Brochure', download: brochures.divineVision.href, fileName: brochures.divineVision.fileName },
+      { label: 'Download Brochure', action: 'brochures' },
       { label: 'FAQs', href: '/faq' },
     ],
   },

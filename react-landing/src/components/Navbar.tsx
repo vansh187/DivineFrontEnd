@@ -8,6 +8,7 @@ import { normalizePath } from '../utils/normalizePath';
 import { LoginMenu } from './LoginMenu';
 import { DivineVisionLogo } from './DivineVisionLogo';
 import { FullScreenMenu } from './FullScreenMenu';
+import { BrochureLibrary } from './BrochureLibrary';
 
 type NavbarProps = {
   onBookVisit?: () => void;
@@ -73,10 +74,13 @@ export function Navbar({ onBookVisit, transparentOnTop = false }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const [brochuresOpen, setBrochuresOpen] = useState(false);
 
-  // A route change (from any link, including the menu's own) always closes it.
+  // A route change (from any link, including the menu's own) always closes it,
+  // and the brochure library with it.
   useEffect(() => {
     setMenuOpen(false);
+    setBrochuresOpen(false);
   }, [pathname]);
 
   return (
@@ -125,7 +129,14 @@ export function Navbar({ onBookVisit, transparentOnTop = false }: NavbarProps) {
         </div>
       </header>
 
-      <FullScreenMenu open={menuOpen} onClose={closeMenu} onBookVisit={onBookVisit} returnFocusRef={burgerRef} />
+      <FullScreenMenu
+        open={menuOpen}
+        onClose={closeMenu}
+        onBookVisit={onBookVisit}
+        onBrochures={() => setBrochuresOpen(true)}
+        returnFocusRef={burgerRef}
+      />
+      <BrochureLibrary open={brochuresOpen} onClose={() => setBrochuresOpen(false)} />
     </>
   );
 }
