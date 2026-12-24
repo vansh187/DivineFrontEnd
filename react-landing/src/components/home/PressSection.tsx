@@ -49,7 +49,7 @@ function CardTitle({
   return <Tag className={className}>{content}</Tag>;
 }
 
-/** Media enquiries strip, shared by the home page and /newsroom. */
+/** Media enquiries strip, used by /newsroom and the press clipping pages. */
 export function MediaEnquiries() {
   return (
     <AuReveal className="au-press-contact">
@@ -108,42 +108,40 @@ function StoryRow({ item }: { item: PressItem }) {
 
 /**
  * "Newsroom": the latest press story large, the next ones by date beside it
- * (each opens the article itself), then the media desk.
+ * (each opens the article itself).
  */
 export function PressSection() {
   const pressHeadingId = useId();
   const [featured, ...rest] = pressByDate;
   const side = rest.slice(0, SIDE_STORIES);
 
+  // With no stories there is nothing to show, and the heading the section is
+  // labelled by would be missing.
+  if (!featured) return null;
+
   return (
     <section className="au-press" id="press" aria-labelledby={pressHeadingId}>
       <div className="au-wrap">
-        {featured && (
-          <>
-            <AuReveal className="au-press-heading">
-              <div>
-                <span className="au-eyebrow">Newsroom</span>
-                <h2 className="au-h2" id={pressHeadingId}>
-                  Divine Vision in the News.
-                </h2>
-              </div>
-              <Link className="au-text-link au-press-all" to="/newsroom">
-                View all news <ArrowRight />
-              </Link>
-            </AuReveal>
+        <AuReveal className="au-press-heading">
+          <div>
+            <span className="au-eyebrow">Newsroom</span>
+            <h2 className="au-h2" id={pressHeadingId}>
+              Divine Vision in the News.
+            </h2>
+          </div>
+          <Link className="au-text-link au-press-all" to="/newsroom">
+            View all news <ArrowRight />
+          </Link>
+        </AuReveal>
 
-            <div className="au-press-grid">
-              <FeaturedStory item={featured} />
-              <AuReveal className="au-press-list">
-                {side.map((item) => (
-                  <StoryRow key={item.id} item={item} />
-                ))}
-              </AuReveal>
-            </div>
-          </>
-        )}
-
-        <MediaEnquiries />
+        <div className="au-press-grid">
+          <FeaturedStory item={featured} />
+          <AuReveal className="au-press-list">
+            {side.map((item) => (
+              <StoryRow key={item.id} item={item} />
+            ))}
+          </AuReveal>
+        </div>
       </div>
     </section>
   );
