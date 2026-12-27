@@ -76,3 +76,12 @@ export const portfolioProjects: PortfolioProject[] = [
     href: '/our-work',
   },
 ];
+
+/**
+ * The delivered projects from the strip, for the Projects page's "Completed
+ * projects" marquee: every photo except the townships still booking (those
+ * link to their own /residences/ page).
+ */
+export const completedPortfolioProjects = portfolioProjects.filter(
+  (project) => !project.href.startsWith('/residences/'),
+);

@@ -4,7 +4,6 @@ import { useScrolled } from '../hooks/useScrolled';
 import { projectMenuLinks, type HeaderMenuLink } from '../data/navigation';
 import { prefetchRouteAssets } from '../utils/routePreload';
 import { isModifiedClick, scrollToSection } from '../utils/scrollToSection';
-import { normalizePath } from '../utils/normalizePath';
 import { LoginMenu } from './LoginMenu';
 import { DivineVisionLogo } from './DivineVisionLogo';
 import { FullScreenMenu } from './FullScreenMenu';
@@ -94,16 +93,7 @@ export function Navbar({ onBookVisit, transparentOnTop = false }: NavbarProps) {
           <nav className="au-gh-links" aria-label="Primary">
             <HeaderDropdown label="Our Projects" links={projectMenuLinks} pathname={pathname} />
 
-            <Link
-              to="/careers"
-              className="au-gh-link"
-              aria-current={normalizePath(pathname) === '/careers' ? 'page' : undefined}
-              onMouseEnter={() => prefetchRouteAssets('/careers')}
-              onFocus={() => prefetchRouteAssets('/careers')}
-            >
-              Careers
-            </Link>
-
+            {/* Careers lives in the full-screen menu and the footer, not the bar. */}
             <button type="button" className="au-gh-link" onClick={onBookVisit}>
               <PhoneIcon />
               <span>Get In Touch</span>

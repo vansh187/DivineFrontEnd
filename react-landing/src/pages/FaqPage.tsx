@@ -65,7 +65,7 @@ export function FaqPage() {
         </div>
       </section>
 
-      <section className="mx-auto mt-14 max-w-6xl rounded-2xl bg-chrome px-6 py-10 text-center text-white sm:px-10">
+      <section className="au-band-bg mx-auto mt-14 max-w-6xl rounded-2xl px-6 py-10 text-center text-white sm:px-10">
         <p className="eyebrow-label text-terracotta-light">Still have questions?</p>
         <h2 className="au-title is-light mt-3">Talk to a real person, or book a visit.</h2>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

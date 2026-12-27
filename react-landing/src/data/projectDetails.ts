@@ -46,7 +46,7 @@ export const projectDetails: ProjectDetail[] = [
       { label: 'RERA no.', value: 'HRERA-PKL-KRL-621-2024' },
       { label: 'Total plots', value: '368 plots' },
       { label: 'Plot sizes', value: '125–180 sq yd' },
-      { label: 'Total area', value: '22 acres' },
+      { label: 'Total area', value: '24 acres' },
     ],
   },
   {
@@ -68,7 +68,7 @@ export const projectDetails: ProjectDetail[] = [
     ],
     specs: [
       { label: 'RERA no.', value: 'HRERA-PKL-SNP-972-2026' },
-      { label: 'Total plots', value: '700 plots' },
+      { label: 'Total plots', value: '750 plots' },
       { label: 'Plot sizes', value: '120–180 sq yd' },
       { label: 'Total area', value: '29 acres' },
     ],

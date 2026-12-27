@@ -39,7 +39,7 @@ export const liveTownships: LiveTownship[] = projectDetails.flatMap((detail) => 
   ];
 });
 
-/** Spec value by label, e.g. specValue(t, 'Total area') → "22 acres". */
+/** Spec value by label, e.g. specValue(t, 'Total area') → "24 acres". */
 export function specValue(township: LiveTownship, label: string) {
   return township.specs.find((spec) => spec.label === label)?.value ?? '—';
 }

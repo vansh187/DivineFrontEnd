@@ -1,5 +1,5 @@
 import { AuReveal } from '../components/home/AuReveal';
-import { FounderHero } from '../components/FounderHero';
+import { PhotoHero } from '../components/PhotoHero';
 import '../styles/listing.css';
 import '../styles/founder.css';
 
@@ -48,14 +48,24 @@ const family: FamilyMember[] = [
 ];
 
 /**
- * /our-story ("Founder's Page" in the menu): the "Founder's Vision" opening,
+ * /our-story ("Founder's Page" in the menu): the "Our Leadership" picture,
  * the client's statement, the family as alternating portrait rows
  * with their profiles, then a closing line.
  */
 export function OurStoryPage() {
   return (
     <main className="au-page au-fs">
-      <FounderHero />
+      <PhotoHero
+        image="/founder/leadership-boardroom"
+        widths={[900, 1774]}
+        width={1774}
+        height={887}
+        title="Our Leadership"
+        subtitle="Guided by vision. Driven by trust."
+        titleId="fs-title"
+        // Trim the ceiling before the floor: the built-in title sits 48–82% down.
+        focus="50% 65%"
+      />
 
       <section className="au-fs-statement" aria-labelledby="statement-title">
         <AuReveal className="au-wrap">
@@ -63,10 +73,10 @@ export function OurStoryPage() {
             Shaping spaces today, <span>creating possibilities for tomorrow.</span>
           </h2>
           <p>
-            Every great development begins with a vision and the determination to turn it into reality. At Divine
-            Vision Infratech, we believe in creating more than just spaces — we believe in shaping planned communities
-            that bring aspirations to life. Guided by trust, integrity and a long-term approach, our journey is driven
-            by the purpose of making meaningful developments and creating lasting value for generations.
+            Every great development begins with a vision and the determination to turn it into reality. At Divine Vision
+            Infratech, we believe in creating more than just spaces — we believe in shaping planned communities that
+            bring aspirations to life. Guided by trust, integrity and a long-term approach, our journey is driven by the
+            purpose of making meaningful developments and creating lasting value for generations.
           </p>
         </AuReveal>
       </section>

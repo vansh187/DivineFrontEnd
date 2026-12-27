@@ -69,7 +69,7 @@ export function ConnectivityList({ items, className = '' }: ConnectivityListProp
           return (
             <div key={item.label} className="flex items-center justify-between py-3.5">
               <span className="text-sm text-ink-muted">{item.label}</span>
-              <span className="font-display text-base font-semibold text-ink">{item.value}</span>
+              <span className="text-sm font-semibold text-ink">{item.value}</span>
             </div>
           );
         }
@@ -148,7 +148,7 @@ export function ConnectivityList({ items, className = '' }: ConnectivityListProp
               )}
             </div>
 
-            <span className="font-display text-base font-semibold text-ink">{item.value}</span>
+            <span className="text-sm font-semibold text-ink">{item.value}</span>
           </div>
         );
       })}

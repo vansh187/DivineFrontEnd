@@ -33,7 +33,7 @@ describe('liveTownships', () => {
   it('shows the header "Our Projects" dropdown as headings only, with no project names under them', () => {
     expect(projectMenuLinks).toEqual([
       { label: 'Residential Projects', href: '/residences' },
-      { label: 'Industrial Projects', href: '/#projects' },
+      { label: 'Industrial Projects', href: '/industrial-projects' },
     ]);
   });
 });

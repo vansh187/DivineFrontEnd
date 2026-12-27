@@ -14,6 +14,7 @@
     { "source": "/newsroom/(.*)", "destination": "/index.html" },
     { "source": "/blogs/(.*)", "destination": "/index.html" },
     { "source": "/awards", "destination": "/index.html" },
+    { "source": "/industrial-projects", "destination": "/index.html" },
     { "source": "/life-at-divine-vision", "destination": "/index.html" },
     { "source": "/customer", "destination": "/index.html" },
     { "source": "/customer/(.*)", "destination": "/index.html" },

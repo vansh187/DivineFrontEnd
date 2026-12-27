@@ -1,0 +1,265 @@
+/* /residences (Our Projects): the statement under the picture hero, set like
+   the Founder's Page statement: a navy heading, a gold sub-heading, then the
+   introduction. */
+.au-pj-statement {
+  padding: clamp(56px, 6.4vw, 96px) 0 clamp(40px, 4.6vw, 64px);
+  text-align: center;
+}
+.au-pj-statement h2 {
+  margin: 0;
+  font: var(--au-statement);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--au-navy);
+}
+.au-pj-statement .au-sub {
+  margin-top: clamp(10px, 1.2vw, 16px);
+}
+.au-pj-statement-body {
+  max-width: 68ch;
+  margin: clamp(18px, 2vw, 26px) auto 0;
+  font: var(--au-body);
+  color: var(--au-ink);
+  text-wrap: pretty;
+}
+
+/* ── Ongoing and completed projects ───────────────────────────────────── */
+.au-pj-section {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.au-pj-section + .au-pj-section {
+  margin-top: clamp(56px, 6vw, 88px);
+}
+.au-pj-section-sub {
+  margin-top: 8px;
+}
+
+/* Facts with a thin divider between them: "24 Acres | RERA Registered".
+   Every item has a divider before it; the list is shifted left by one gap and
+   clipped back at its edge, so the divider in front of the first item of
+   each line (also after a wrap) falls outside and never shows. */
+.au-pj-facts {
+  --gap: 25px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 4px;
+  margin: 0 0 0 calc(-1 * var(--gap));
+  padding: 0;
+  list-style: none;
+  clip-path: inset(0 0 0 var(--gap));
+  font: 600 13px/1.5 var(--au-sans);
+  color: var(--au-navy);
+}
+.au-pj-facts li {
+  position: relative;
+  margin-left: var(--gap);
+}
+.au-pj-facts li::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(var(--gap) / -2);
+  width: 1px;
+  height: 0.95em;
+  transform: translateY(-50%);
+  background: rgba(7, 27, 67, 0.28);
+}
+
+/* Ongoing: one card per township. */
+.au-pj-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 32px);
+  margin-top: clamp(22px, 2.4vw, 32px);
+}
+.au-pj-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--au-line);
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color 0.3s;
+}
+.au-pj-card:hover {
+  border-color: rgba(7, 27, 67, 0.28);
+}
+.au-pj-card-media {
+  position: relative;
+  /* A wide, short frame keeps the cards compact. */
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background: var(--au-sand);
+}
+.au-pj-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--au-ease);
+}
+.au-pj-card:hover .au-pj-card-media img {
+  transform: scale(1.03);
+}
+/* "Ongoing" on the photo's right. */
+.au-pj-status {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  font: var(--au-label);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--au-navy);
+  box-shadow: 0 6px 18px -8px rgba(7, 27, 67, 0.45);
+}
+.au-pj-status::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border-radius: 50%;
+  vertical-align: 0.1em;
+  background: #2f9e5b;
+}
+.au-pj-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(16px, 1.6vw, 22px);
+}
+/* The name's link covers the whole card, so the card opens the project. */
+.au-pj-link {
+  color: inherit;
+}
+.au-pj-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.au-pj-link:focus-visible {
+  outline: none;
+}
+.au-pj-link:focus-visible::after {
+  border-radius: 12px;
+  outline: 2px solid var(--au-gold);
+  outline-offset: -2px;
+}
+.au-pj-card-summary {
+  margin: 6px 0 14px;
+  /* the same size as the other card text on the site (Careers tiles) */
+  font: 400 14px/1.75 var(--au-sans);
+  color: var(--au-ink);
+}
+.au-pj-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  /* pinned to the card's foot, so both cards' facts line up */
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--au-line);
+}
+.au-pj-more {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  font: 600 12px/1 var(--au-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--au-blue);
+}
+.au-pj-more svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.3s var(--au-ease);
+}
+.au-pj-card:hover .au-pj-more svg {
+  transform: translateX(3px);
+}
+
+/* Completed: residential beside commercial, a hairline between. */
+.au-pj-done {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: clamp(22px, 2.4vw, 32px);
+  border-top: 1px solid var(--au-line);
+  border-bottom: 1px solid var(--au-line);
+}
+.au-pj-done-group {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin: 0;
+  padding: clamp(22px, 2.6vw, 34px) clamp(0px, 3vw, 40px) clamp(22px, 2.6vw, 34px) 0;
+  list-style: none;
+}
+.au-pj-done-group + .au-pj-done-group {
+  padding-left: clamp(20px, 3vw, 40px);
+  border-left: 1px solid var(--au-line);
+}
+.au-pj-done-name {
+  font: var(--au-item);
+  color: var(--au-navy);
+}
+.au-pj-done .au-pj-facts {
+  margin-top: 4px;
+  font-weight: 500;
+  color: var(--au-ink);
+}
+
+@media (max-width: 900px) {
+  .au-pj-cards,
+  .au-pj-done {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .au-pj-done-group {
+    padding-right: 0;
+  }
+  .au-pj-done-group + .au-pj-done-group {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--au-line);
+  }
+}
+@media (max-width: 520px) {
+  .au-pj-card-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .au-pj-card-media img,
+  .au-pj-more svg {
+    transition: none;
+  }
+}
+
+/* The shared site-visit panel, lined up with the sections above it. */
+.au-cta.au-pj-cta {
+  width: min(72rem, 100%);
+  margin-top: clamp(56px, 6vw, 88px);
+}
+
+/* The completed-projects marquee runs the full width of the screen, past the
+   section's margins, like the home page strip. */
+.au-pj-marquee {
+  margin: 28px calc(50% - 50vw) 0;
+}
+/* Much shorter tiles than the home page's 3:4: a landscape photo frame and a
+   slimmer caption band. */
+.au-pj-marquee .au-pt {
+  --pt-photo-h: calc(var(--pt-w) * 0.72);
+}
+.au-pj-marquee .au-pt-cap {
+  padding-block: 12px;
+}

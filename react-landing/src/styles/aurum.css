@@ -185,6 +185,12 @@ html:has(> body.au-lock) {
 .au-item.is-light {
   color: #fff;
 }
+/* Every large blue panel (footer, call-to-action bands, dark cards) uses the
+   one lighter brand blue, not the dark navy, which is kept for buttons and
+   small details. */
+.au-band-bg {
+  background: var(--au-band);
+}
 .au-glass {
   position: relative;
   isolation: isolate;
@@ -1366,7 +1372,8 @@ html:has(> body.au-lock) {
   width: var(--pt-w);
   overflow: hidden;
   border-radius: 14px;
-  background: var(--au-navy);
+  /* The caption band uses the site's lighter blue, like every other blue panel. */
+  background: var(--au-band);
   box-shadow: 0 20px 40px -26px rgba(7, 27, 67, 0.6);
   transition:
     transform 0.5s var(--au-ease),
@@ -1401,7 +1408,7 @@ html:has(> body.au-lock) {
   outline: 2px solid var(--au-gold);
   outline-offset: 3px;
 }
-/* Caption band: name in white, location in gold. */
+/* Caption band: name in white, location in gold, on the lighter blue. */
 .au-pt-cap {
   display: flex;
   flex: 1;
@@ -1409,6 +1416,7 @@ html:has(> body.au-lock) {
   justify-content: space-between;
   gap: 10px;
   padding: 16px 18px;
+  background: var(--au-band);
 }
 .au-pt-cap b {
   display: block;

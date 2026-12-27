@@ -25,12 +25,12 @@ export const aboutMenuLinks: HeaderMenuLink[] = [
 
 /**
  * "Our Projects" dropdown in the desktop header: residential townships (their
- * listing page) and the commercial projects (the home page portfolio strip).
+ * listing page) and industrial projects (a coming-soon page for now).
  * Headings only: the client asked for no project names under them.
  */
 export const projectMenuLinks: HeaderMenuLink[] = [
   { label: 'Residential Projects', href: '/residences' },
-  { label: 'Industrial Projects', href: '/#projects' },
+  { label: 'Industrial Projects', href: '/industrial-projects' },
 ];
 
 /**

@@ -35,7 +35,7 @@ export const deliveredRecords: DeliveredRecord[] = [
     year: '2023',
     name: 'OPS Divine Greens',
     location: 'Karnal',
-    detail: 'Premium Plotted Township | 26 Acres | 368 Plots',
+    detail: 'Premium Plotted Township | 24 Acres | 368 Plots',
   },
   {
     year: '2024',

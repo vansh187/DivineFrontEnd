@@ -142,7 +142,7 @@ function RoutePreloader() {
 /** A returning visitor with an active session (e.g. reopening the tab) should land on
  * their own dashboard, not the marketing landing page. Signed-out visitors see the
  * landing page as normal, and so does anyone following a link to one of its sections
- * (the menu's "Industrial Projects" is /#projects), which the dashboard doesn't have. */
+ * (e.g. /#projects), which the dashboard doesn't have. */
 function HomeRoute() {
   const { session } = useAuth();
   const { hash } = useLocation();
@@ -236,6 +236,10 @@ function AppRoutes() {
               element={<ComingSoonPage eyebrow="Life at Divine Vision" title="Life at Divine Vision," />}
             />
             <Route path="/awards" element={<ComingSoonPage eyebrow="Awards" title="Our awards," />} />
+            <Route
+              path="/industrial-projects"
+              element={<ComingSoonPage eyebrow="Industrial Projects" title="Our industrial projects," />}
+            />
             <Route path="/blogs/:slug" element={<BlogPostPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>

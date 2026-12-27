@@ -6,11 +6,13 @@ import { normalizePath } from '../utils/normalizePath';
 /**
  * Routes where this floating control is not shown: the site root is already
  * home, the newsroom, blog and careers pages (and each blog post and print
- * clipping) have their own back arrow beside their heading, the Founder's Page opens on
- * a centred navy band it would sit on, and Our Company has its own back arrow
- * under its full-bleed banner.
+ * clipping) have their own back arrow beside their heading, the Founder's Page
+ * and Our Projects open on a full-width picture with its title built in that
+ * it would sit on, and Our Company has its own back arrow under its
+ * full-bleed banner. Each project page (/residences/<id>) has its own
+ * "← All projects" link in its banner.
  */
-const HIDDEN_ON = new Set(['/', '/newsroom', '/blogs', '/careers', '/our-story', '/about-us']);
+const HIDDEN_ON = new Set(['/', '/newsroom', '/blogs', '/careers', '/our-story', '/residences', '/about-us']);
 
 function ChevronLeftIcon() {
   return (
@@ -55,6 +57,7 @@ export function BackButton() {
   if (
     HIDDEN_ON.has(pathname) ||
     pathname.startsWith('/blogs/') ||
+    pathname.startsWith('/residences/') ||
     pathname.startsWith('/newsroom/')
   ) {
     return null;

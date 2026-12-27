@@ -1,0 +1,30 @@
+/* PhotoHero: a page opening that is one designed picture (Founder's Page,
+   Projects). On computers it fills the space under the header edge to edge:
+   its height is the screen less the header, kept between 2 : 1 and 2.4 : 1
+   of the page width, the range of laptop and desktop screens. A picture made
+   at about 2.2 : 1 then loses at most a thin sliver of its margin, from the
+   side --ph-focus gives up. On phones the picture shows whole at its own
+   shape. The fixed header is 76px tall, 64px on tablets and phones. */
+.au-photo-hero {
+  --ph-top: 76px;
+  container-type: inline-size;
+  margin-top: var(--ph-top);
+  background: var(--au-navy);
+}
+.au-photo-hero img {
+  display: block;
+  width: 100%;
+  height: clamp(calc(100cqw / 2.4), calc(100svh - var(--ph-top)), calc(100cqw / 2));
+  object-fit: cover;
+  object-position: var(--ph-focus);
+}
+@media (max-width: 980px) {
+  .au-photo-hero {
+    --ph-top: 64px;
+  }
+}
+@media (max-width: 640px) {
+  .au-photo-hero img {
+    height: auto;
+  }
+}

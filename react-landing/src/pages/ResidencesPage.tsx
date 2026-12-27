@@ -1,101 +1,135 @@
 import { Link, useOutletContext } from 'react-router-dom';
-import { townshipPricing } from '../data/townshipPricing';
-import { journeyStops } from '../data/journeyStops';
-import { contact } from '../data/contact';
+import { completedProjectGroups, ongoingProjects, type OngoingProject } from '../data/residentialProjects';
 import { prefetchProjectDetail } from '../utils/routePreload';
+import { PhotoHero } from '../components/PhotoHero';
+import { VisitCtaSection } from '../components/VisitCtaSection';
+import { ProjectMarquee } from '../components/home/ProjectTiles';
+import { completedPortfolioProjects } from '../data/portfolioProjects';
 import type { SiteOutletContext } from '../components/SiteLayout';
+import { ArrowRight, AuReveal } from '../components/home/AuReveal';
+import '../styles/residences.css';
 
-const activeTownships = journeyStops.filter((stop) => stop.chips?.some((chip) => chip.includes('sq yd')));
+/** Facts with a thin divider between them ("24 Acres | RERA Registered"). */
+function FactList({ facts, className }: { facts: string[]; className: string }) {
+  return (
+    <ul className={className}>
+      {facts.map((fact) => (
+        <li key={fact}>{fact}</li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * One ongoing township: the photo with an "Ongoing" tag on its right, the
+ * name and town (a link to the project page, stretched over the whole card),
+ * the summary, then its facts and "Read more".
+ */
+function OngoingCard({ project }: { project: OngoingProject }) {
+  const to = `/residences/${project.id}`;
+  const prefetch = {
+    onMouseEnter: prefetchProjectDetail,
+    onFocus: prefetchProjectDetail,
+    onTouchStart: prefetchProjectDetail,
+  };
+  return (
+    <AuReveal as="article" className="au-pj-card">
+      <div className="au-pj-card-media">
+        <img src={project.image} alt={project.alt} loading="lazy" decoding="async" />
+        <span className="au-pj-status">Ongoing</span>
+      </div>
+      <div className="au-pj-card-body">
+        <h3 className="au-item">
+          <Link className="au-pj-link" to={to} {...prefetch}>
+            {project.name}, {project.town}
+          </Link>
+        </h3>
+        <p className="au-pj-card-summary">{project.summary}</p>
+        <div className="au-pj-card-foot">
+          <FactList facts={project.highlights} className="au-pj-facts" />
+          <span className="au-pj-more" aria-hidden="true">
+            Read more <ArrowRight />
+          </span>
+        </div>
+      </div>
+    </AuReveal>
+  );
+}
 
 export function ResidencesPage() {
   const { onBookVisit } = useOutletContext<SiteOutletContext>();
-
   return (
     <>
-      <main className="bg-bg px-4 pb-20 pt-28 sm:px-10 sm:pt-32">
-        <section className="mx-auto max-w-6xl">
-          <p className="eyebrow-label text-gold-deep">Residences</p>
-          <div className="mt-3 grid gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(280px,0.45fr)] lg:items-end">
-            <h1 className="au-title text-balance">
-              Township plots on the NH-1 corridor.
-            </h1>
-            <p className="text-base leading-[1.85] text-navy-soft">
-              Explore Divine Vision's current plotted townships in Ganaur and Karnal, with
-              plot sizes, approvals and location highlights ready for a site visit.
+      <main className="bg-bg">
+        <PhotoHero
+          image="/projects/projects-hero"
+          widths={[1200, 1853]}
+          width={1853}
+          height={849}
+          title="Our Projects"
+          subtitle="Building dream communities across Haryana."
+          titleId="pj-title"
+          // The title has the widest margin (left) and the top is open sky;
+          // the photos (right) and icons (foot) sit closer to their edges.
+          focus="70% 100%"
+        />
+
+        <section className="au-pj-statement" aria-labelledby="pj-statement-title">
+          <AuReveal className="au-wrap">
+            <h2 id="pj-statement-title">Explore spaces shaped by vision.</h2>
+            <p className="au-sub">Discover our developments</p>
+            <p className="au-pj-statement-body">
+              At Divine Vision Infratech, we believe that every development is an opportunity to shape better living
+              experiences. Explore our thoughtfully planned projects, where modern infrastructure, purposeful planning
+              and a vision for tomorrow come together. From emerging locations to evolving communities, each project
+              reflects our commitment to creating meaningful spaces that offer comfort, convenience and lasting value.
+              Discover places designed not just for today, but for generations to come.
             </p>
-          </div>
+          </AuReveal>
         </section>
 
-        <section className="mx-auto mt-10 grid max-w-6xl gap-5 lg:grid-cols-2">
-          {activeTownships.map((township) => {
-            const pricing = townshipPricing.find((item) => item.id === township.id);
-            return (
-              <article
-                key={township.id}
-                className="overflow-hidden rounded-lg border border-hairline bg-surface shadow-[0_20px_54px_-34px_rgba(6,31,45,0.3)]"
-              >
-                <Link
-                  to={`/residences/${township.id}`}
-                  className="block"
-                  onMouseEnter={prefetchProjectDetail}
-                  onFocus={prefetchProjectDetail}
-                  onTouchStart={prefetchProjectDetail}
+        <div className="px-4 pb-20 sm:px-10">
+          <section className="au-pj-section" aria-labelledby="pj-ongoing-title">
+            <h2 className="au-title" id="pj-ongoing-title">
+              Ongoing projects
+            </h2>
+            <div className="au-pj-cards">
+              {ongoingProjects.map((project) => (
+                <OngoingCard key={project.id} project={project} />
+              ))}
+            </div>
+          </section>
+
+          <section className="au-pj-section" aria-labelledby="pj-completed-title">
+            <h2 className="au-title" id="pj-completed-title">
+              Completed projects
+            </h2>
+            <p className="au-sub au-pj-section-sub">Milestones that define our journey.</p>
+            {/* The home page's portfolio marquee, delivered projects only, edge to edge. */}
+            <ProjectMarquee projects={completedPortfolioProjects} className="au-pj-marquee" />
+            <AuReveal className="au-pj-done">
+              {completedProjectGroups.map((group) => (
+                <ul
+                  key={group.label}
+                  className="au-pj-done-group"
+                  aria-label={`Completed ${group.label.toLowerCase()} projects`}
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/9]">
-                    <img src={township.image.src} alt={township.image.alt} className="h-full w-full object-cover" />
-                    <span className="eyebrow-label absolute left-4 top-4 rounded bg-bg/95 px-2.5 py-1.5 text-[10px] tracking-[0.14em] text-ink/80 shadow-sm">
-                      {township.reraId ? `RERA: ${township.reraId}` : township.image.tag}
-                    </span>
-                  </div>
-                  <div className="p-5 pb-0 sm:p-7 sm:pb-0">
-                    <p className="eyebrow-label text-gold-deep">{township.eyebrow}</p>
-                    <h2 className="au-title mt-2">
-                      {township.heading} {township.headingEmphasis}
-                    </h2>
-                    <p className="mt-3 text-sm leading-[1.7] text-ink-muted">{township.description}</p>
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {township.chips?.map((chip) => (
-                        <span key={chip} className="rounded-full border border-hairline bg-bg px-3 py-2 text-xs font-semibold text-ink/80">
-                          {chip}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </Link>
-                <div className="p-5 pt-0 sm:p-7 sm:pt-0">
-                  <div className="mt-6 flex flex-col gap-3 border-t border-hairline pt-5 sm:flex-row sm:items-center sm:justify-between">
-                    <span className="text-sm font-semibold text-ink">
-                      {pricing ? `From ${pricing.minSqYd}-${pricing.maxSqYd} sq yd` : 'Site visit available'}
-                    </span>
-                    <div className="flex items-center gap-3">
-                      <Link
-                        to={`/residences/${township.id}`}
-                        className="text-sm font-semibold text-ink underline underline-offset-4 hover:text-terracotta"
-                      >
-                        View details
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={onBookVisit}
-                        className="rounded-full bg-green px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-soft"
-                      >
-                        Book a site visit
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </section>
+                  {group.projects.map((project) => (
+                    <li key={project.name}>
+                      <h3 className="au-pj-done-name">
+                        {project.name}, {project.town}
+                      </h3>
+                      <FactList facts={project.facts} className="au-pj-facts" />
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </AuReveal>
+          </section>
 
-        <section className="mx-auto mt-8 max-w-6xl rounded-lg bg-chrome px-5 py-6 text-white sm:px-7">
-          <p className="font-display text-2xl font-bold">Prefer to speak first?</p>
-          <p className="mt-2 text-sm text-white/72">Call the sales team and choose a convenient site visit slot.</p>
-          <a href={contact.phoneHref} className="mt-5 inline-flex rounded-none border border-white bg-white px-5 py-3 text-sm font-semibold tracking-[0.04em] text-chrome uppercase transition-colors hover:bg-terracotta hover:border-terracotta hover:text-white">
-            {contact.phone}
-          </a>
-        </section>
+          {/* The home page's site-visit panel, fitted to this page's width. */}
+          <VisitCtaSection onBookVisit={onBookVisit} className="au-pj-cta" />
+        </div>
       </main>
     </>
   );

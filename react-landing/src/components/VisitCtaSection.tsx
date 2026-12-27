@@ -2,13 +2,16 @@ import { useState } from 'react';
 import { contact } from '../data/contact';
 import { BrochureLibrary } from './BrochureLibrary';
 
-/** Closing prompt on the home page: plan a visit, call, or grab a brochure. */
-export function VisitCtaSection({ onBookVisit }: { onBookVisit?: () => void }) {
+/**
+ * Closing prompt on the home and Projects pages: plan a visit, call, or grab a
+ * brochure. `className` lets a page fit the panel to its own content width.
+ */
+export function VisitCtaSection({ onBookVisit, className }: { onBookVisit?: () => void; className?: string }) {
   const [brochuresOpen, setBrochuresOpen] = useState(false);
 
   return (
     <>
-      <section className="au-cta" id="visit">
+      <section className={className ? `au-cta ${className}` : 'au-cta'} id="visit">
         <div className="au-cta-bg" aria-hidden="true">
           <img src="/stories/drone-park-poster.jpg" alt="" loading="lazy" decoding="async" />
         </div>

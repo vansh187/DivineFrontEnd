@@ -1,29 +1,40 @@
-import { useEffect, useState } from 'react';
 import { Link, Navigate, useOutletContext, useParams } from 'react-router-dom';
 import { journeyStops } from '../data/journeyStops';
 import { townshipLocations } from '../data/locationConnectivity';
 import { ConnectivityList } from '../components/ConnectivityList';
 import { getProjectDetail } from '../data/projectDetails';
-import { townshipVideoFor } from '../data/townshipVideos';
 import { siteProgressGalleryFor } from '../data/siteProgressGallery';
 import { contact } from '../data/contact';
 import { brochureByTownshipId } from '../data/brochures';
-import { useAuth } from '../hooks/useAuth';
-import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
-import { loadSavedTownships, toggleSavedTownship } from '../services/savedTownships';
+import { formatFileSize } from '../utils/fileSize';
+import { ArrowRight, AuReveal } from '../components/home/AuReveal';
 import type { SiteOutletContext } from '../components/SiteLayout';
+import '../styles/projectDetail.css';
 
+function DownloadIcon() {
+  return (
+    <svg
+      width="15"
+      height="15"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      aria-hidden="true"
+    >
+      <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/**
+ * One township's page (/residences/:id): a full-screen opening with its name
+ * and actions, then the overview (every figure), amenities, location, photos from the site, and
+ * a closing band to book a visit, call or take the brochure.
+ */
 export function ProjectDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { onBookVisit } = useOutletContext<SiteOutletContext>();
-  const { session, openModal } = useAuth();
-  const reducedMotion = usePrefersReducedMotion();
-  const email = session?.email ?? null;
-
-  const [savedIds, setSavedIds] = useState<string[]>(() => (email ? loadSavedTownships(email) : []));
-  useEffect(() => {
-    setSavedIds(email ? loadSavedTownships(email) : []);
-  }, [email]);
 
   const township = journeyStops.find((stop) => stop.id === id);
   const location = townshipLocations.find((item) => item.id === id);
@@ -33,268 +44,200 @@ export function ProjectDetailPage() {
     return <Navigate to="/residences" replace />;
   }
 
-  const saved = savedIds.includes(detail.id);
-  const handleToggleSave = () => {
-    if (!email) {
-      openModal('signin', 'customer');
-      return;
-    }
-    setSavedIds(toggleSavedTownship(email, detail.id));
-  };
+  const name = `${township.heading} ${township.headingEmphasis}`;
 
   const mapSrc = location
     ? `https://www.google.com/maps?q=${encodeURIComponent(location.mapQuery)}&output=embed`
     : undefined;
-
-  // Same township walkthrough reel used on the landing "Now selling" card.
-  const detailVideo = reducedMotion ? undefined : townshipVideoFor(id);
-  const [featuredProgressPhoto, ...progressPhotos] = siteProgressGalleryFor(detail.id);
+  const [featuredPhoto, ...photos] = siteProgressGalleryFor(detail.id);
   const brochure = brochureByTownshipId[detail.id];
 
   return (
-    <>
-      <header className="relative flex min-h-[52svh] items-end overflow-hidden pt-24">
-        <img src={township.image.src} alt={township.image.alt} className="absolute inset-0 h-full w-full object-cover" />
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(7,27,67,0.35)_0%,rgba(7,27,67,0.2)_40%,rgba(7,27,67,0.86)_100%)]" />
-        <div className="relative z-10 px-4 pb-10 sm:px-10 sm:pb-14">
-          <div className="flex items-center justify-between gap-4">
-            <Link to="/residences" className="text-xs font-semibold text-white/75 hover:text-white">
+    <main className="au-pd">
+      {/* ── Opening ─────────────────────────────────────────────────────── */}
+      <header className="au-pd-hero">
+        <img className="au-pd-hero-img" src={township.image.src} alt={township.image.alt} fetchPriority="high" />
+        <div className="au-pd-hero-shade" aria-hidden="true" />
+        <div className="au-pd-hero-in au-wrap">
+          <div className="au-pd-hero-top">
+            <Link to="/residences" className="au-pd-back">
               ← All projects
             </Link>
-            <button
-              type="button"
-              onClick={handleToggleSave}
-              aria-pressed={saved}
-              className={`rounded-full border px-4 py-2 text-xs font-semibold backdrop-blur-sm transition-colors ${
-                saved
-                  ? 'border-terracotta bg-terracotta text-white'
-                  : 'border-white/40 bg-white/10 text-white hover:border-white hover:bg-white/20'
-              }`}
-            >
-              {saved ? 'Saved' : 'Save township'}
-            </button>
           </div>
-          <h1 className="mt-4 au-title is-light text-balance">
-            {township.heading} {township.headingEmphasis}
-          </h1>
-          {township.reraId && (
-            <p className="mt-3 text-xs font-semibold tracking-[0.04em] text-white/80">RERA: {township.reraId}</p>
-          )}
+
+          <div className="au-pd-hero-copy">
+            <p className="au-pd-hero-eyebrow">
+              <span className="au-pd-status">Ongoing</span>
+              <span>{detail.locality}</span>
+            </p>
+            <h1 className="au-pd-hero-title">{name}</h1>
+            {township.reraId && <p className="au-pd-rera">RERA {township.reraId}</p>}
+            <div className="au-pd-hero-actions">
+              <button type="button" className="au-btn au-pd-btn-light" onClick={onBookVisit}>
+                Book a site visit <ArrowRight />
+              </button>
+              {brochure && (
+                <a className="au-btn au-pd-btn-ghost" href={brochure.href} download={brochure.fileName}>
+                  Brochure <DownloadIcon />
+                </a>
+              )}
+            </div>
+          </div>
         </div>
       </header>
 
-      <main className="bg-bg px-4 py-14 sm:px-10 sm:py-20">
-        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+      {/* ── Overview ────────────────────────────────────────────────────── */}
+      <section className="au-pd-section" aria-labelledby="pd-overview-title">
+        <AuReveal className="au-wrap au-pd-overview">
           <div>
-            <p className="text-base leading-[1.85] text-navy-soft">{township.description}</p>
-
-            <h2 className="au-sub mt-10">Project details</h2>
-            <div className="mt-4 grid grid-cols-1 gap-0 border-t border-hairline sm:grid-cols-2">
-              {detail.specs.map((spec) => (
-                <div key={spec.label} className="border-b border-hairline py-3.5 sm:odd:border-r sm:odd:pr-4 sm:even:pl-4">
-                  <span className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-muted">
-                    {spec.label}
-                  </span>
-                  <span className="font-display text-lg font-semibold text-ink">{spec.value}</span>
-                </div>
-              ))}
-            </div>
-
-            <h2 className="au-sub mt-10">Amenities</h2>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {detail.amenities.map((amenity) => (
-                <span
-                  key={amenity}
-                  className="rounded-full border border-hairline bg-surface px-3.5 py-2 text-sm font-medium text-ink/85"
-                >
-                  {amenity}
-                </span>
-              ))}
-            </div>
-
-            {location && (
-              <>
-                <h2 className="au-sub mt-10">Location & connectivity</h2>
-                <p className="mt-1 text-sm text-ink-muted">{location.subtitle}</p>
-                <ConnectivityList items={location.connectivity} className="mt-4" />
-                <p className="mt-3 text-xs leading-relaxed text-ink-muted/80">
-                  Drive times are estimates for reference only — confirm exact routes with the sales desk.
-                </p>
-              </>
-            )}
+            <span className="au-eyebrow">Overview</span>
+            <h2 className="au-h2" id="pd-overview-title">
+              {name}
+            </h2>
+            <p className="au-pd-lead">{township.description}</p>
           </div>
-
-          <div className="flex flex-col gap-6">
-            {township.heroSrc && (
-              <div className="overflow-hidden rounded-2xl border border-hairline shadow-[0_30px_80px_-40px_rgba(7,27,67,0.2)]">
-                {detailVideo ? (
-                  <video
-                    key={detailVideo}
-                    className="h-56 w-full object-cover"
-                    src={detailVideo}
-                    poster={township.heroSrc}
-                    muted
-                    loop
-                    playsInline
-                    controls
-                    preload="none"
-                    aria-label={township.image.alt}
-                  />
-                ) : (
-                  <img src={township.heroSrc} alt={township.image.alt} className="h-56 w-full object-cover" />
-                )}
+          <dl className="au-pd-specs">
+            <div>
+              <dt>Location</dt>
+              <dd>{location?.subtitle ?? detail.locality}</dd>
+            </div>
+            {detail.specs.map((spec) => (
+              <div key={spec.label}>
+                <dt>{spec.label}</dt>
+                <dd>{spec.value}</dd>
               </div>
-            )}
+            ))}
+            <div>
+              <dt>Status</dt>
+              <dd>Ongoing</dd>
+            </div>
+          </dl>
+        </AuReveal>
+      </section>
 
+      {/* ── Amenities ───────────────────────────────────────────────────── */}
+      {detail.amenities.length > 0 && (
+        <section className="au-pd-section au-pd-tint" aria-labelledby="pd-amenities-title">
+          <div className="au-wrap">
+            <AuReveal className="au-pd-head">
+              <span className="au-eyebrow">Inside the township</span>
+              <h2 className="au-h2" id="pd-amenities-title">
+                Amenities
+              </h2>
+            </AuReveal>
+            <AuReveal className="au-pd-amenities">
+              <ol>
+                {detail.amenities.map((amenity, index) => (
+                  <li key={amenity}>
+                    <span className="au-pd-index">{String(index + 1).padStart(2, '0')}</span>
+                    <span className="au-item">{amenity}</span>
+                  </li>
+                ))}
+              </ol>
+            </AuReveal>
+          </div>
+        </section>
+      )}
+
+      {/* ── Location ────────────────────────────────────────────────────── */}
+      {location && (
+        <section className="au-pd-section" aria-labelledby="pd-location-title">
+          <div className="au-wrap au-pd-location">
+            <AuReveal>
+              <span className="au-eyebrow">Location</span>
+              <h2 className="au-h2" id="pd-location-title">
+                Location &amp; connectivity
+              </h2>
+              <p className="au-sub au-pd-sub">{location.subtitle}</p>
+              <ConnectivityList items={location.connectivity} className="mt-6" />
+              <p className="au-pd-note">
+                Drive times are estimates for reference only — confirm exact routes with the sales desk.
+              </p>
+            </AuReveal>
             {mapSrc && (
-              <div className="min-h-[280px] overflow-hidden rounded-2xl border border-hairline shadow-[0_30px_80px_-40px_rgba(7,27,67,0.2)]">
+              <AuReveal className="au-pd-map">
                 <iframe
-                  title={`${township.heading} ${township.headingEmphasis} location`}
+                  title={`${name} location`}
                   src={mapSrc}
-                  className="h-full min-h-[280px] w-full"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
-              </div>
-            )}
-
-            <div className="rounded-2xl bg-chrome p-6 text-white sm:p-7">
-              <p className="font-display text-xl font-bold">Book a site visit</p>
-              <p className="mt-2 text-sm text-white/72">
-                Walk the layout in person and see the plots still open at {township.heading} {township.headingEmphasis}.
-              </p>
-              <button
-                type="button"
-                onClick={onBookVisit}
-                className="mt-5 w-full rounded-none border border-white bg-white px-5 py-3 text-sm font-semibold tracking-[0.04em] text-chrome uppercase transition-colors hover:border-terracotta-light hover:bg-terracotta-light hover:text-chrome"
-              >
-                Book a site visit
-              </button>
-              <a
-                href={contact.phoneHref}
-                className="mt-3 block w-full rounded-none border border-white/40 px-5 py-3 text-center text-sm font-semibold tracking-[0.04em] text-white uppercase transition-colors hover:border-white"
-              >
-                {contact.phone}
-              </a>
-            </div>
-
-            {brochure && (
-              <div className="rounded-2xl border border-hairline bg-surface p-6 shadow-[0_30px_80px_-40px_rgba(7,27,67,0.2)] sm:p-7">
-                <p className="font-display text-xl font-bold text-ink">{brochure.label}</p>
-                <p className="mt-2 text-sm text-ink-muted">{brochure.meta}</p>
-                <a
-                  href={brochure.href}
-                  download={brochure.fileName}
-                  className="mt-5 flex w-full items-center justify-center gap-2 rounded-none border border-chrome bg-chrome px-5 py-3 text-sm font-semibold tracking-[0.04em] text-white uppercase transition-colors hover:border-terracotta hover:bg-terracotta"
-                >
-                  Download brochure
-                  <span aria-hidden>↓</span>
-                </a>
-              </div>
+              </AuReveal>
             )}
           </div>
-        </div>
+        </section>
+      )}
 
-        {(featuredProgressPhoto || progressPhotos.length > 0) && (
-          <section className="mx-auto mt-16 max-w-6xl border-t border-hairline pt-12 sm:mt-20 sm:pt-16">
-            <div className="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-end">
-              <div>
-                <div className="flex items-center gap-3">
-                  <span className="h-px w-12 bg-terracotta" />
-                  <p className="eyebrow-label text-gold-deep">Our work</p>
-                </div>
-                <h2 className="au-title mt-4">
-                  Real ground, real township.
-                </h2>
-              </div>
-              <div className="max-w-3xl border-l border-hairline pl-5">
-                <p className="au-sub">
-                  A curated look at the township and everything already standing around it.
-                </p>
-                <p className="mt-4 text-base leading-[1.85] text-navy-soft">
-                  From the entrance and internal roads to the commercial and residential blocks
-                  already delivered nearby, these are unretouched photographs — turning the
-                  neighbourhood into something a buyer can see before they visit.
-                </p>
-              </div>
-            </div>
+      {/* ── On site today ───────────────────────────────────────────────── */}
+      {featuredPhoto && (
+        <section className="au-pd-section au-pd-tint" aria-labelledby="pd-work-title">
+          <div className="au-wrap">
+            <AuReveal className="au-pd-head">
+              <span className="au-eyebrow">Our work</span>
+              <h2 className="au-h2" id="pd-work-title">
+                Real ground, real township.
+              </h2>
+            </AuReveal>
 
-            <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(300px,0.82fr)_minmax(0,1.18fr)]">
-              {featuredProgressPhoto && (
-                <div className="grid self-start gap-5">
-                  <article className="group overflow-hidden rounded-2xl border border-hairline bg-chrome text-white shadow-[0_34px_100px_-54px_rgba(6,31,45,0.62)]">
-                    <div className="relative aspect-[4/3] overflow-hidden bg-black">
-                      <img
-                        src={featuredProgressPhoto.src}
-                        alt={featuredProgressPhoto.alt}
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                        loading="lazy"
-                      />
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(0deg,rgba(6,31,45,0.86),transparent)]" />
-                      <div className="absolute bottom-5 left-5 right-5">
-                        <p className="eyebrow-label text-terracotta-light">{featuredProgressPhoto.label}</p>
-                        <h3 className="au-item is-light mt-2">{featuredProgressPhoto.title}</h3>
-                      </div>
-                    </div>
-                    <div className="bg-[linear-gradient(180deg,#263d51_0%,#203548_100%)] p-5 sm:p-6">
-                      <p className="text-sm leading-[1.75] text-white/74">{featuredProgressPhoto.note}</p>
-                      <div className="mt-5 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-white/12 bg-white/12 text-center">
-                        {['Actual photos', 'On ground', 'Visit ready'].map((item) => (
-                          <span key={item} className="bg-white/6 px-2 py-3 text-[10px] font-semibold uppercase tracking-[0.1em] text-white/82">
-                            {item}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </article>
-
-                  <div className="rounded-2xl border border-hairline bg-[linear-gradient(135deg,#ffffff_0%,#f7f2e8_58%,#eef4ef_100%)] p-5 shadow-[0_24px_72px_-52px_rgba(6,31,45,0.42)] sm:p-6">
-                    <p className="eyebrow-label text-gold-deep">See it in person</p>
-                    <h3 className="au-item mt-3">
-                      Walk the street, inspect the build, then choose with confidence.
-                    </h3>
-                    <p className="mt-3 text-sm leading-[1.7] text-ink-muted">
-                      A site visit lets you compare plot frontage, construction quality, road width and neighbourhood progress on ground.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={onBookVisit}
-                      className="mt-5 w-full rounded-none border border-chrome bg-chrome px-5 py-3 text-sm font-semibold uppercase tracking-[0.04em] text-white transition-colors hover:border-terracotta hover:bg-terracotta"
-                    >
-                      Book a site visit
-                    </button>
+            <div className="au-pd-gallery">
+              <AuReveal as="figure" className="au-pd-shot is-featured">
+                <img src={featuredPhoto.src} alt={featuredPhoto.alt} loading="lazy" decoding="async" />
+                <figcaption>
+                  <span className="au-pd-shot-label">{featuredPhoto.label}</span>
+                  <span className="au-pd-shot-title">{featuredPhoto.title}</span>
+                  <span className="au-pd-shot-note">{featuredPhoto.note}</span>
+                </figcaption>
+              </AuReveal>
+              {photos.map((photo) => (
+                <AuReveal as="figure" key={photo.src} className="au-pd-shot">
+                  <div className="au-pd-shot-media">
+                    <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+                    <span className="au-pd-shot-tag">{photo.label}</span>
                   </div>
-                </div>
-              )}
+                  <figcaption>
+                    <span className="au-item">{photo.title}</span>
+                    <span className="au-pd-shot-note">{photo.note}</span>
+                  </figcaption>
+                </AuReveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
-              <div className="grid gap-4 sm:grid-cols-2">
-                {progressPhotos.map((photo) => (
-                  <article
-                    key={photo.src}
-                    className="group overflow-hidden rounded-2xl border border-hairline bg-surface shadow-[0_24px_72px_-50px_rgba(6,31,45,0.38)]"
+      {/* ── Closing: the home page's site-visit panel, for this township ─── */}
+      <section className="au-pd-section" aria-labelledby="pd-visit-title">
+        <AuReveal>
+          <div className="au-cta">
+            <div className="au-cta-bg" aria-hidden="true">
+              <img src="/stories/drone-park-poster.jpg" alt="" loading="lazy" decoding="async" />
+            </div>
+            <div className="au-wrap">
+              <span className="au-eyebrow">Visit {name}</span>
+              <h2 id="pd-visit-title">Book a site visit</h2>
+              <p className="au-cta-sub">Walk the layout in person and see the plots still open.</p>
+              <div className="au-cta-actions">
+                <button type="button" className="au-btn au-btn-line" onClick={onBookVisit}>
+                  Plan my visit
+                </button>
+                <a className="au-btn au-btn-line" href={contact.phoneHref}>
+                  Call {contact.phone}
+                </a>
+                {brochure && (
+                  <a
+                    className="au-btn au-btn-line"
+                    href={brochure.href}
+                    download={brochure.fileName}
+                    title={`PDF · ${formatFileSize(brochure.sizeBytes)}`}
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden bg-black">
-                      <img
-                        src={photo.src}
-                        alt={photo.alt}
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                        loading="lazy"
-                      />
-                      <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-black/44 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm">
-                        {photo.label}
-                      </span>
-                    </div>
-                    <div className="p-4 sm:p-5">
-                      <h3 className="au-item">{photo.title}</h3>
-                      <p className="mt-2 text-sm leading-[1.65] text-ink-muted">{photo.note}</p>
-                    </div>
-                  </article>
-                ))}
+                    Download brochure
+                  </a>
+                )}
               </div>
             </div>
-          </section>
-        )}
-      </main>
-    </>
+          </div>
+        </AuReveal>
+      </section>
+    </main>
   );
 }
