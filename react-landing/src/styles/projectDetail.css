@@ -184,6 +184,8 @@
   max-width: 600px;
   font: 400 17px/1.9 var(--au-sans);
   color: var(--au-ink);
+  text-align: justify;
+  text-justify: inter-word;
 }
 .au-pd-specs {
   border-top: 1px solid var(--au-navy);

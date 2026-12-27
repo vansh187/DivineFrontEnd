@@ -20,6 +20,9 @@
   margin: clamp(18px, 2vw, 26px) auto 0;
   font: var(--au-body);
   color: var(--au-ink);
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: center;
   text-wrap: pretty;
 }
 
@@ -157,6 +160,8 @@
   /* the same size as the other card text on the site (Careers tiles) */
   font: 400 14px/1.75 var(--au-sans);
   color: var(--au-ink);
+  text-align: justify;
+  text-justify: inter-word;
 }
 .au-pj-card-foot {
   display: flex;

@@ -61,7 +61,7 @@ export function LegalPageLayout({ eyebrow, title, intro, lastUpdated, sections }
         <h1 className="au-title mt-3 text-balance">
           {title}
         </h1>
-        <p className="mt-4 max-w-[70ch] text-base leading-[1.85] text-navy-soft">{intro}</p>
+        <p className="au-justify mt-4 max-w-[70ch] text-base leading-[1.85] text-navy-soft">{intro}</p>
         <p className="mt-3 text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted/70">
           Last updated: {lastUpdated}
         </p>

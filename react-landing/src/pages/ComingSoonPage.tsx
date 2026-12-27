@@ -15,7 +15,7 @@ export function ComingSoonPage({ eyebrow, title }: { eyebrow: string; title: str
         <h1 className="au-ph-h1">
           {title} coming soon.
         </h1>
-        <p style={{ maxWidth: '44ch', margin: '18px auto 28px', color: 'var(--au-soft)' }}>
+        <p className="au-justify-c" style={{ maxWidth: '44ch', margin: '18px auto 28px', color: 'var(--au-soft)' }}>
           We are putting this page together. In the meantime, explore our projects or get in touch with our team.
         </p>
         <div>

@@ -28,7 +28,9 @@
   margin: clamp(20px, 2vw, 28px) auto 0;
   font: var(--au-body);
   color: var(--au-ink);
-  text-wrap: pretty;
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: center;
 }
 @media (min-width: 981px) {
   .au-fs-statement h2 span {
@@ -123,13 +125,17 @@
     order: 1;
   }
 }
-/* Both edges straight where the column is wide enough; on narrower screens
-   this would open wide gaps between words, so the text stays left-aligned. */
-@media (min-width: 900px) {
+/* Both edges straight on every screen, like the home page paragraphs. Plain
+   wrapping: "pretty" stretched some lines to avoid short last ones. */
+.au-fs-profile p {
+  text-align: justify;
+  text-justify: inter-word;
+  text-wrap: wrap;
+}
+/* Narrow columns: hyphenate long words so justified lines have no wide gaps. */
+@media (max-width: 899px) {
   .au-fs-profile p {
-    text-align: justify;
-    /* plain wrapping: "pretty" stretched some lines to avoid short last ones */
-    text-wrap: wrap;
+    hyphens: auto;
   }
 }
 

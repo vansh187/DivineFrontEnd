@@ -94,7 +94,9 @@
   min-height: 0;
   width: 100%;
   padding: clamp(12px, 1.4vw, 18px);
-  object-fit: cover;
+  /* The whole article screenshot, never cropped (cropping cut the headline's
+     first letters); any spare height is white card below it. */
+  object-fit: contain;
   object-position: center top;
 }
 /* Holds only the screen-reader headline; its link covers the card. */
@@ -196,6 +198,8 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  text-align: justify;
+  text-justify: inter-word;
 }
 .au-press-contact strong {
   font: var(--au-item);
@@ -262,9 +266,14 @@
   .au-press-heading {
     margin-bottom: 24px;
   }
+  /* Phones: the card is as tall as the screenshot, with no spare space. */
   .au-press-feature {
-    min-height: 440px;
+    min-height: 0;
     border-radius: 20px;
+  }
+  .au-press-feature > img {
+    flex: none;
+    height: auto;
   }
   .au-press-item {
     grid-template-columns: 84px minmax(0, 1fr);

@@ -84,7 +84,7 @@ export function OurWorkPage() {
             <h1 className="au-title is-light mt-5 text-balance">
               Proof, not promises.
             </h1>
-            <p className="mt-6 max-w-[58ch] text-base leading-[1.85] text-white/80">
+            <p className="au-justify mt-6 max-w-[58ch] text-base leading-[1.85] text-white/80">
               No renders on this page. Every photograph here is unretouched and on ground — gates
               you can drive through, buildings already occupied, streets already walked. This is
               what &ldquo;delivered&rdquo; actually looks like along the NH-1 corridor.
@@ -166,7 +166,7 @@ export function OurWorkPage() {
                   <h2 className="au-title is-light max-w-[24ch]">
                     {featured.title}
                   </h2>
-                  <p className="mt-1 max-w-[60ch] text-base leading-[1.85] text-white/80">{featured.note}</p>
+                  <p className="au-justify mt-1 max-w-[60ch] text-base leading-[1.85] text-white/80">{featured.note}</p>
                   <span className="mt-2 w-fit rounded-full border border-white/25 bg-black/35 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-white/85 backdrop-blur-sm">
                     {townshipLabel[featured.townshipId] ?? featured.townshipId}
                   </span>
@@ -217,7 +217,7 @@ export function OurWorkPage() {
                 </div>
                 <div className="p-4 sm:p-5">
                   <h3 className="au-item">{photo.title}</h3>
-                  <p className="mt-2 text-sm leading-[1.65] text-ink-muted">{photo.note}</p>
+                  <p className="au-justify mt-2 text-sm leading-[1.65] text-ink-muted">{photo.note}</p>
                 </div>
               </article>
             ))}

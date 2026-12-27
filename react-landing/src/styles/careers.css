@@ -12,6 +12,8 @@
   font: var(--au-body);
   color: var(--au-ink);
   max-width: 52ch;
+  text-align: justify;
+  text-justify: inter-word;
 }
 .au-cr-steps {
   margin-top: 16px;
@@ -82,6 +84,8 @@
   margin: 10px 0 14px;
   font: 400 14px/1.6 var(--au-sans);
   color: var(--au-ink);
+  text-align: justify;
+  text-justify: inter-word;
 }
 .au-cr-apply {
   align-self: flex-start;

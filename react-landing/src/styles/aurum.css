@@ -191,6 +191,37 @@ html:has(> body.au-lock) {
 .au-band-bg {
   background: var(--au-band);
 }
+/* Paragraph alignment, site-wide: body copy has both edges straight, like the
+   home page. au-justify-c is for centred sections: its last line stays
+   centred. Page stylesheets give their own paragraphs the same declarations. */
+.au-justify,
+.au-justify-c {
+  text-align: justify;
+  text-justify: inter-word;
+}
+.au-justify-c {
+  text-align-last: center;
+}
+/* Narrow columns: hyphenate long words so justified lines have no wide gaps. */
+@media (max-width: 899px) {
+  .au-justify,
+  .au-justify-c,
+  .au-trust-card blockquote,
+  .au-pj-statement-body,
+  .au-pj-card-summary,
+  .au-pd-lead,
+  .au-about-intro p,
+  .au-vision-copy p,
+  .au-values-row-text p,
+  .au-future p,
+  .au-fs-statement p,
+  .au-cr-lead,
+  .au-cr-job-summary,
+  .legal-prose p,
+  .legal-prose li {
+    hyphens: auto;
+  }
+}
 .au-glass {
   position: relative;
   isolation: isolate;

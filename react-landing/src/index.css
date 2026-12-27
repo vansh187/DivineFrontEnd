@@ -156,6 +156,13 @@ svg {
   margin-top: 0.85em;
 }
 
+/* Both edges straight, like every other paragraph on the site. */
+.legal-prose p,
+.legal-prose li {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
 .legal-prose ul {
   list-style: disc;
   padding-left: 1.25em;

@@ -21,7 +21,7 @@ function FaqAccordionItem({ q, a }: { q: string; a: string }) {
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-display text-base font-semibold text-ink marker:hidden sm:text-lg">
         {q}<ChevronIcon />
       </summary>
-      <p className="pb-4 text-base leading-[1.85] text-navy-soft">{a}</p>
+      <p className="au-justify pb-4 text-base leading-[1.85] text-navy-soft">{a}</p>
     </details>
   );
 }
@@ -46,7 +46,7 @@ export function FaqPage() {
         <h1 className="au-title mt-3 text-balance">
           Frequently asked questions.
         </h1>
-        <p className="mt-4 max-w-[62ch] text-base leading-[1.85] text-navy-soft">
+        <p className="au-justify mt-4 max-w-[62ch] text-base leading-[1.85] text-navy-soft">
           Straight answers about booking, payments, KYC and RERA — covering exactly how the process works on this
           site. Can&rsquo;t find what you need? Divine Assist or our sales team can help directly.
         </p>

@@ -65,8 +65,9 @@
   margin: 0 0 18px;
   font: var(--au-body);
   color: var(--au-ink);
-  text-wrap: pretty;
-  hyphens: none;
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: center;
 }
 .au-about-intro p:last-child {
   margin-bottom: 0;
@@ -154,8 +155,9 @@
   margin: clamp(20px, 2.2vw, 28px) auto 0;
   font: var(--au-body);
   color: rgba(255, 255, 255, 0.86);
-  text-wrap: pretty;
-  hyphens: none;
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: center;
 }
 
 /* Our Core Values: ivory band, heading across the top. Below it, left: a
@@ -322,6 +324,8 @@
   margin: 10px 0 0;
   font: var(--au-body);
   color: var(--au-ink);
+  text-align: justify;
+  text-justify: inter-word;
 }
 .au-values-row-icon {
   display: grid;
@@ -407,7 +411,9 @@
   margin: 20px auto 0;
   font: var(--au-body);
   color: var(--au-ink);
-  text-wrap: pretty;
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: center;
 }
 .au-future-sign {
   display: grid;

@@ -94,6 +94,8 @@
   margin: 0 0 20px;
   font: 500 1.2rem/1.45 var(--au-serif);
   color: var(--au-ink);
+  text-align: justify;
+  text-justify: inter-word;
   text-wrap: pretty;
 }
 .au-trust-card figcaption {
