@@ -1,0 +1,418 @@
+/* Awards (/awards), built like the site's other main pages: a full-screen
+   photograph (as on the project pages), a centred statement (as on Our
+   Projects), each awards evening with certificate-style cards on the blue band
+   and its portrait, then the site-visit panel. Brand tokens only. */
+
+.au-aw {
+  --aw-top: 76px;
+  background: var(--au-beige);
+}
+
+/* ---------- opening ---------- */
+.au-aw-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  margin-top: var(--aw-top);
+  height: calc(100svh - var(--aw-top));
+  min-height: 500px;
+  overflow: hidden;
+  background: var(--au-navy);
+  color: #fff;
+}
+.au-aw-hero-img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.au-aw-hero-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+  animation: au-aw-settle 2.4s var(--au-ease) forwards;
+}
+@keyframes au-aw-settle {
+  to {
+    transform: scale(1);
+  }
+}
+/* Darker at the foot and the left, where the title sits on the stage floor. */
+.au-aw-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(7, 27, 67, 0.5) 0%, rgba(7, 27, 67, 0) 24%),
+    linear-gradient(90deg, rgba(7, 27, 67, 0.55) 0%, rgba(7, 27, 67, 0) 46%),
+    linear-gradient(0deg, rgba(7, 27, 67, 0.92) 0%, rgba(7, 27, 67, 0.55) 30%, rgba(7, 27, 67, 0) 62%);
+}
+.au-aw-hero-in {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 3vh, 28px) 0 clamp(40px, 9vh, 88px);
+}
+.au-aw-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(7, 27, 67, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font: 600 11px/1 var(--au-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background 0.3s var(--au-ease),
+    color 0.3s var(--au-ease),
+    border-color 0.3s var(--au-ease);
+}
+.au-aw-back:hover {
+  border-color: #fff;
+  background: #fff;
+  color: var(--au-navy);
+}
+.au-aw-back:focus-visible {
+  outline: 2px solid var(--au-gold);
+  outline-offset: 2px;
+}
+.au-aw-hero-copy {
+  max-width: 540px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+.au-aw-hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: var(--au-label);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--au-gold-l);
+  text-shadow: 0 1px 12px rgba(7, 27, 67, 0.55);
+}
+.au-aw-hero-eyebrow::before {
+  content: '';
+  width: 34px;
+  height: 1px;
+  background: var(--au-gold-l);
+}
+.au-aw-hero-title {
+  margin-top: clamp(10px, 1.8vh, 16px);
+  font: 700 clamp(36px, min(4.4vw, 7.6vh), 66px) / 1.02 var(--au-serif);
+  letter-spacing: -0.015em;
+  color: #fff;
+  text-wrap: balance;
+}
+.au-aw-hero-sub {
+  max-width: 44ch;
+  margin-top: clamp(8px, 1.6vh, 14px);
+  font: 400 clamp(15px, 1.15vw, 17px) / 1.6 var(--au-sans);
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* ---------- statement (as on Our Projects) ---------- */
+.au-aw-statement {
+  padding: clamp(56px, 6.4vw, 96px) 0 clamp(40px, 4.6vw, 64px);
+  text-align: center;
+}
+.au-aw-statement h2 {
+  margin: 0;
+  font: var(--au-statement);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--au-navy);
+}
+.au-aw-statement .au-sub {
+  margin-top: clamp(10px, 1.2vw, 16px);
+}
+.au-aw-statement-body {
+  max-width: 68ch;
+  margin: clamp(18px, 2vw, 26px) auto 0;
+  font: var(--au-body);
+  color: var(--au-ink);
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: center;
+}
+
+/* ---------- each awards evening ---------- */
+.au-aw-body {
+  padding: 0 clamp(16px, 2.8vw, 40px) clamp(64px, 7vw, 96px);
+}
+.au-aw-section {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.au-aw-section + .au-aw-section {
+  margin-top: clamp(64px, 7vw, 104px);
+  padding-top: clamp(48px, 6vw, 72px);
+  border-top: 1px solid var(--au-line);
+}
+.au-aw-section-sub {
+  margin-top: 8px;
+}
+/* About the awards, above their cards. */
+.au-aw-section-intro {
+  max-width: 72ch;
+  margin-top: clamp(14px, 1.6vw, 20px);
+  font: var(--au-body);
+  color: var(--au-ink);
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* Award cards: certificates on the blue band, framed by a gold hairline,
+   side by side across the page; kept low so they read as tiles. */
+.au-aw-honours {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: clamp(28px, 3.2vw, 40px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.au-aw-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: 34px 32px 30px;
+  border-radius: 16px;
+  /* A soft gold glow at the top over the site's blue band. */
+  background:
+    radial-gradient(ellipse 60% 42% at 50% 0%, rgba(226, 201, 143, 0.16), rgba(226, 201, 143, 0) 70%), var(--au-band);
+  box-shadow:
+    0 30px 60px -42px rgba(7, 27, 67, 0.6),
+    inset 0 1px 0 rgba(226, 201, 143, 0.35);
+  text-align: center;
+  color: #fff;
+}
+/* The Divine Vision emblem (rising gold towers) in faint gold, its baseline
+   resting on the inner gold frame, behind the text. Gold only: the logo's
+   light faces are left out, as they read as grey on blue. */
+.au-aw-card-mark {
+  --facet: transparent;
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  z-index: -1;
+  width: min(52%, 250px);
+  height: auto;
+  opacity: 0.17;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.au-aw-card::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(226, 201, 143, 0.42);
+  border-radius: 10px;
+  pointer-events: none;
+}
+.au-aw-laurel {
+  width: 56px;
+  height: 56px;
+  color: var(--au-gold-l);
+}
+.au-aw-label {
+  margin-top: 12px;
+  font: 600 10.5px/1.4 var(--au-sans);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--au-gold-l);
+}
+.au-aw-title {
+  max-width: 22ch;
+  margin-top: 10px;
+  font: 500 clamp(22px, 2vw, 27px) / 1.2 var(--au-serif);
+  color: #fff;
+  text-wrap: balance;
+}
+.au-aw-season {
+  margin-top: 5px;
+  font: italic 500 20px/1.2 var(--au-serif);
+  color: var(--au-gold-l);
+}
+.au-aw-rule {
+  display: block;
+  width: 40px;
+  height: 1px;
+  margin: 15px auto;
+  background: var(--au-gold);
+}
+.au-aw-to {
+  font: 600 15px/1.4 var(--au-sans);
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+.au-aw-role {
+  margin-top: 2px;
+  font: 400 13px/1.4 var(--au-sans);
+  color: rgba(255, 255, 255, 0.72);
+}
+.au-aw-by {
+  margin-top: auto;
+  padding-top: 16px;
+  font: 600 10px/1.6 var(--au-sans);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.58);
+}
+.au-aw-by span {
+  display: block;
+}
+
+/* The evening: the portrait in a white mat beside the summary and details. */
+.au-aw-story {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  margin-top: clamp(48px, 6vw, 80px);
+}
+.au-aw-story-photo {
+  width: 100%;
+  max-width: 420px;
+  margin: 0;
+}
+.au-aw-mat {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  padding: 8px;
+  border: 1px solid var(--au-line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 26px 50px -38px rgba(7, 27, 67, 0.45);
+}
+.au-aw-mat picture,
+.au-aw-mat img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.au-aw-mat img {
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--au-sand);
+}
+.au-aw-story-photo figcaption {
+  margin-top: 12px;
+  padding-left: 4px;
+  font: 400 13px/1.5 var(--au-sans);
+  color: var(--au-soft);
+}
+.au-aw-summary {
+  margin-top: 16px;
+  font: var(--au-body);
+  color: var(--au-ink);
+  text-align: justify;
+  text-justify: inter-word;
+}
+.au-aw-facts {
+  margin-top: 24px;
+  border-top: 1px solid var(--au-navy);
+}
+.au-aw-facts > div {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.7fr) minmax(0, 1.3fr);
+  gap: 16px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--au-line);
+}
+.au-aw-facts dt {
+  padding-top: 3px;
+  font: var(--au-label);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--au-gold-d);
+}
+.au-aw-facts dd {
+  font: 600 15px/1.5 var(--au-sans);
+  color: var(--au-navy);
+}
+.au-aw-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+
+/* The site-visit panel, fitted to the page width (as on Our Projects). */
+.au-cta.au-aw-cta {
+  width: min(72rem, 100%);
+  margin-top: clamp(56px, 6vw, 88px);
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 980px) {
+  .au-aw {
+    --aw-top: 64px;
+  }
+}
+@media (max-width: 860px) {
+  .au-aw-story {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .au-aw-story-photo {
+    margin-inline: auto;
+  }
+}
+@media (max-width: 720px) {
+  .au-aw-honours {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+@media (max-width: 640px) {
+  /* Grows past the screen only if a very short phone cannot hold the copy. */
+  .au-aw-hero {
+    height: auto;
+    min-height: calc(100svh - var(--aw-top));
+  }
+  .au-aw-hero-shade {
+    background:
+      linear-gradient(180deg, rgba(7, 27, 67, 0.5) 0%, rgba(7, 27, 67, 0.1) 22%),
+      linear-gradient(0deg, rgba(7, 27, 67, 0.95) 0%, rgba(7, 27, 67, 0.72) 40%, rgba(7, 27, 67, 0.1) 70%);
+  }
+  .au-aw-hero-title {
+    font-size: clamp(34px, 10vw, 44px);
+  }
+}
+@media (max-width: 600px) {
+  .au-aw-statement-body,
+  .au-aw-section-intro,
+  .au-aw-summary {
+    hyphens: auto;
+  }
+  .au-aw-mat {
+    padding: 5px;
+    border-radius: 12px;
+  }
+  .au-aw-mat img {
+    border-radius: 8px;
+  }
+  .au-aw-card {
+    padding: 30px 22px 26px;
+  }
+  .au-aw-title {
+    font-size: 23px;
+  }
+  .au-aw-facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .au-aw-hero-img img {
+    animation: none;
+    transform: none;
+  }
+}

@@ -4,7 +4,7 @@ import '../styles/listing.css';
 
 /**
  * Holding page for header links whose content the client has not sent yet
- * (Life at Divine Vision, Awards, Industrial Projects). Swap the route for a
+ * (Life at Divine Vision, Industrial Projects). Swap the route for a
  * real page once it is.
  */
 export function ComingSoonPage({ eyebrow, title }: { eyebrow: string; title: string }) {

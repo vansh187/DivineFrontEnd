@@ -52,6 +52,7 @@ const NewsroomPage = lazy(() => import('./pages/NewsroomPage').then((m) => ({ de
 const BlogPage = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogPage })));
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage').then((m) => ({ default: m.BlogPostPage })));
 const CareersPage = lazy(() => import('./pages/CareersPage').then((m) => ({ default: m.CareersPage })));
+const AwardsPage = lazy(() => import('./pages/AwardsPage').then((m) => ({ default: m.AwardsPage })));
 
 const roleHome: Record<Role, string> = {
   customer: '/customer',
@@ -64,7 +65,6 @@ const pageMetadataByPath = Object.fromEntries(seoPages.map(({ path, title, descr
  * is generated for them) and stay noindex: the signed-in workspaces and the
  * coming-soon pages. Without this every one of them was titled "Page not found". */
 const unlistedPageTitles: Record<string, string> = {
-  '/awards': 'Awards',
   '/life-at-divine-vision': 'Life at Divine Vision',
   '/customer': 'Customer Dashboard',
   '/customer/plots': 'Available Plots',
@@ -218,7 +218,7 @@ function AppRoutes() {
               path="/life-at-divine-vision"
               element={<ComingSoonPage eyebrow="Life at Divine Vision" title="Life at Divine Vision," />}
             />
-            <Route path="/awards" element={<ComingSoonPage eyebrow="Awards" title="Our awards," />} />
+            <Route path="/awards" element={<AwardsPage />} />
             <Route
               path="/industrial-projects"
               element={<ComingSoonPage eyebrow="Industrial Projects" title="Our industrial projects," />}

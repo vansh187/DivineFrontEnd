@@ -17,7 +17,7 @@ const publicRouteImporters: Record<string, Importer> = {
   '/blogs': () => import('../pages/BlogPage'),
   '/careers': () => import('../pages/CareersPage'),
   '/life-at-divine-vision': () => import('../pages/ComingSoonPage'),
-  '/awards': () => import('../pages/ComingSoonPage'),
+  '/awards': () => import('../pages/AwardsPage'),
   '/industrial-projects': () => import('../pages/ComingSoonPage'),
 };
 
@@ -45,6 +45,7 @@ const routeHeroImages: Record<string, string> = {
   // The size desktops pick from each PhotoHero's srcset (hover prefetch is mostly desktop).
   '/our-story': '/founder/leadership-boardroom-1774.webp',
   '/residences': '/projects/projects-hero-1853.webp',
+  '/awards': '/awards/asiaone-2025-stage-1920.webp',
 };
 
 const startedRoutes = new Set<string>();
