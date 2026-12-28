@@ -63,7 +63,7 @@ export const awardEvents: AwardEvent[] = [
     venue: 'Pragati Maidan, New Delhi',
     heading: 'Two honours from AsiaOne.',
     intro:
-      'AsiaOne Magazine honoured us twice in one evening: once for the company, naming Divine Vision Infratech India’s Fastest Growing Real Estate Developer 2024–25, and once for its leadership, naming our Managing Director, Mr. Himashu Luthra, among the Most Influential Young Leaders 2024–25. Both selections were based on research by United Research Services.',
+      'AsiaOne Magazine honoured us twice in one evening: once for the company, naming Divine Vision Infratech India’s Fastest Growing Real Estate Developer 2024–25, and once for its leadership, honouring our Managing Director, Mr. Himashu Luthra, as Asia’s Greatest Leader 2024–25. Both selections were based on research by United Research Services.',
     summary:
       'Mr. Himashu Luthra received the honours at AsiaOne Magazine’s awards evening at Pragati Maidan, New Delhi. For all of us at Divine Vision Infratech, they recognise the townships our team has delivered and the families who have placed their trust in us.',
     honours: [
@@ -75,7 +75,7 @@ export const awardEvents: AwardEvent[] = [
       },
       {
         label: 'For our leadership',
-        title: 'Most Influential Young Leaders',
+        title: 'Asia’s Greatest Leader',
         season: '2024–25',
         recipient: 'Mr. Himashu Luthra',
         role: 'Managing Director',
@@ -96,7 +96,7 @@ export const awardEvents: AwardEvent[] = [
       widths: [720, 1200],
       width: 1200,
       height: 1500,
-      alt: 'Mr. Himashu Luthra holding the Most Influential Young Leaders trophy and the Fastest Growing Real Estate Developer plaque',
+      alt: 'Mr. Himashu Luthra holding his Asia’s Greatest Leader trophy and the Fastest Growing Real Estate Developer plaque',
       caption: 'Mr. Himashu Luthra with both honours.',
     },
     announcement: {
