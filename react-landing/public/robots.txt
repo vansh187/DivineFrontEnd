@@ -9,3 +9,5 @@ Disallow: /broker
 Disallow: /customer/payments/
 
 Sitemap: https://divinevisioninfra.com/sitemap.xml
+# Blog posts the backend writes every Monday and Thursday (served from the API).
+Sitemap: https://divinevisioninfra.com/blog-sitemap.xml

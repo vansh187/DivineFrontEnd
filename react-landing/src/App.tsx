@@ -16,6 +16,7 @@ import { idlePrefetchForRole } from './utils/routePreload';
 import type { Role } from './services/authApi';
 import seoPages from './data/seo-pages.json';
 import { findClipping } from './data/pressReleases';
+import { applyPageMeta } from './utils/pageMeta';
 
 // Only the landing page ships in the initial bundle. Every other route is
 // fetched on navigation so a first-time visitor isn't downloading the whole
@@ -89,34 +90,16 @@ function RouteMetadata() {
   useEffect(() => {
     const normalizedPath = normalizePath(pathname);
     const metadata = pageMetadataByPath[normalizedPath];
-    const noindex = !metadata;
+    // A post the backend's scheduler wrote has no seo-pages.json entry: its
+    // page (BlogPostPage) sets its own tags once it has loaded the post.
+    if (!metadata && normalizedPath.startsWith('/blogs/')) return;
     const unlistedTitle = unlistedPageTitle(normalizedPath);
-    const title = metadata?.title ?? (unlistedTitle ? `${unlistedTitle} | ${SITE_NAME}` : `Page not found | ${SITE_NAME}`);
-    document.title = title;
-    const setMeta = (selector: string, attribute: string, value: string) => {
-      let element = document.head.querySelector<HTMLMetaElement>(selector);
-      if (!element) { element = document.createElement('meta'); document.head.appendChild(element); }
-      element.setAttribute(attribute, value);
-    };
-    setMeta('meta[name="description"]', 'name', 'description');
-    document.head.querySelector('meta[name="description"]')?.setAttribute('content', metadata?.description ?? '');
-    setMeta('meta[name="robots"]', 'name', 'robots');
-    document.head.querySelector('meta[name="robots"]')?.setAttribute('content', noindex ? 'noindex, nofollow' : 'index, follow');
-    setMeta('meta[property="og:title"]', 'property', 'og:title');
-    document.head.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
-    setMeta('meta[property="og:description"]', 'property', 'og:description');
-    document.head.querySelector('meta[property="og:description"]')?.setAttribute('content', metadata?.description ?? '');
-    setMeta('meta[property="og:url"]', 'property', 'og:url');
-    document.head.querySelector('meta[property="og:url"]')?.setAttribute('content', `https://divinevisioninfra.com${noindex ? '/' : pathname}`);
-    setMeta('meta[name="twitter:card"]', 'name', 'twitter:card');
-    document.head.querySelector('meta[name="twitter:card"]')?.setAttribute('content', 'summary_large_image');
-    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title');
-    document.head.querySelector('meta[name="twitter:title"]')?.setAttribute('content', title);
-    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description');
-    document.head.querySelector('meta[name="twitter:description"]')?.setAttribute('content', metadata?.description ?? '');
-    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
-    canonical.href = `https://divinevisioninfra.com${noindex ? '/' : pathname}`;
+    applyPageMeta({
+      title: metadata?.title ?? (unlistedTitle ? `${unlistedTitle} | ${SITE_NAME}` : `Page not found | ${SITE_NAME}`),
+      description: metadata?.description ?? '',
+      path: pathname,
+      noindex: !metadata,
+    });
   }, [pathname]);
   return null;
 }

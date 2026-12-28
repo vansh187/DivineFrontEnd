@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/blog-sitemap.xml", "destination": "https://divinevisioninfrabackend-301k.onrender.com/blogs/sitemap.xml" },
     { "source": "/residences", "destination": "/residences/index.html" },
     { "source": "/residences/ops-divine-greens", "destination": "/residences/ops-divine-greens/index.html" },
     { "source": "/residences/suraksha-enclave", "destination": "/residences/suraksha-enclave/index.html" },

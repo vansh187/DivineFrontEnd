@@ -25,6 +25,19 @@ describe('blog posts', () => {
     expect(findBlogPost('no-such-article')).toBeUndefined();
   });
 
+  it('give every photo a site path, and every photo in the text its size', () => {
+    for (const post of blogPosts) {
+      expect(post.image.startsWith('/')).toBe(true);
+      for (const block of post.body) {
+        if (block.type !== 'figure') continue;
+        expect(block.src.startsWith('/')).toBe(true);
+        expect(block.alt.length).toBeGreaterThan(0);
+        expect(block.width).toBeGreaterThan(0);
+        expect(block.height).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it('have article text and a reading time of at least a minute', () => {
     for (const post of blogPosts) {
       expect(post.body.length).toBeGreaterThan(0);

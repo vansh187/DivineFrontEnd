@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { blogByDate } from '../data/blogPosts';
+import { useBlogPosts } from '../hooks/useBlogPosts';
 import { BlogCard } from '../components/blog/BlogCard';
 import { PageBackArrow } from '../components/PageBackArrow';
 import '../styles/press.css';
@@ -8,11 +8,14 @@ import '../styles/blog.css';
 
 const ALL = 'All';
 
-/** /blogs: every article newest first, in one even grid, filterable by category. */
+/** /blogs: every article newest first, in one even grid, filterable by category.
+ * The hand-written articles show at once; the ones the backend's scheduler
+ * writes join them as soon as they arrive from the API. */
 export function BlogPage() {
   const [category, setCategory] = useState(ALL);
-  const categories = useMemo(() => [ALL, ...new Set(blogByDate.map((post) => post.category))], []);
-  const posts = category === ALL ? blogByDate : blogByDate.filter((post) => post.category === category);
+  const allPosts = useBlogPosts();
+  const categories = useMemo(() => [ALL, ...new Set(allPosts.map((post) => post.category))], [allPosts]);
+  const posts = category === ALL ? allPosts : allPosts.filter((post) => post.category === category);
 
   return (
     <main className="au-page au-listing au-blogs">
