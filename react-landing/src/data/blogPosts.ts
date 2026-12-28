@@ -53,8 +53,8 @@ export const blogPosts: BlogPost[] = [
     title: 'What if Indian cities were designed for people, not cars?',
     excerpt:
       'In many Indian cities, a short walk to the nearest shop can feel more challenging than a long drive across town.',
-    image: '/site-progress/suraksha/suraksha-park-pathway.jpg',
-    imageAlt: 'A paved walking path between clipped hedges in a township park',
+    image: '/townships/the-destination.jpg',
+    imageAlt: 'Shopfronts of The Destination shopping centre opening onto a wide paved walkway',
     body: [
       {
         type: 'p',
