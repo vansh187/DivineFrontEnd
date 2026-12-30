@@ -15,6 +15,21 @@ export interface JobOpening {
   responsibilities: string[];
 }
 
+/**
+ * For people whose role is not listed: the same form, sent to HR with
+ * "Open application" as the position applied for.
+ */
+export const openApplication: JobOpening = {
+  id: 'open-application',
+  title: 'Open application',
+  department: 'Any team',
+  location: 'Gurugram or project sites',
+  type: 'Full-time',
+  experience: 'Any experience',
+  summary: 'Tell us where you would like to contribute, and attach your CV.',
+  responsibilities: [],
+};
+
 export const jobOpenings: JobOpening[] = [
   {
     id: 'sales-manager',
