@@ -44,7 +44,7 @@ const routeHeroImages: Record<string, string> = {
   '/about-us': '/about/office-reception.jpg',
   // The size desktops pick from each PhotoHero's srcset (hover prefetch is mostly desktop).
   '/our-story': '/founder/leadership-boardroom-1774.webp',
-  '/residences': '/projects/projects-hero-1853.webp',
+  '/residences': '/projects/residences-hero-1672.webp',
   '/awards': '/awards/asiaone-2025-stage-1920.webp',
 };
 

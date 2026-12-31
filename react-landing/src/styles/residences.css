@@ -26,16 +26,13 @@
   text-wrap: pretty;
 }
 
-/* ── Ongoing and completed projects ───────────────────────────────────── */
+/* ── Ongoing projects, then the completed-projects marquee ───────────────────────────────────── */
 .au-pj-section {
   max-width: 72rem;
   margin: 0 auto;
 }
 .au-pj-section + .au-pj-section {
   margin-top: clamp(56px, 6vw, 88px);
-}
-.au-pj-section-sub {
-  margin-top: 8px;
 }
 
 /* Facts with a thin divider between them: "24 Acres | RERA Registered".
@@ -192,48 +189,9 @@
   transform: translateX(3px);
 }
 
-/* Completed: residential beside commercial, a hairline between. */
-.au-pj-done {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: clamp(22px, 2.4vw, 32px);
-  border-top: 1px solid var(--au-line);
-  border-bottom: 1px solid var(--au-line);
-}
-.au-pj-done-group {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  margin: 0;
-  padding: clamp(22px, 2.6vw, 34px) clamp(0px, 3vw, 40px) clamp(22px, 2.6vw, 34px) 0;
-  list-style: none;
-}
-.au-pj-done-group + .au-pj-done-group {
-  padding-left: clamp(20px, 3vw, 40px);
-  border-left: 1px solid var(--au-line);
-}
-.au-pj-done-name {
-  font: var(--au-item);
-  color: var(--au-navy);
-}
-.au-pj-done .au-pj-facts {
-  margin-top: 4px;
-  font-weight: 500;
-  color: var(--au-ink);
-}
-
 @media (max-width: 900px) {
-  .au-pj-cards,
-  .au-pj-done {
+  .au-pj-cards {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .au-pj-done-group {
-    padding-right: 0;
-  }
-  .au-pj-done-group + .au-pj-done-group {
-    padding-left: 0;
-    border-left: 0;
-    border-top: 1px solid var(--au-line);
   }
 }
 @media (max-width: 520px) {
@@ -258,7 +216,7 @@
 /* The completed-projects marquee runs the full width of the screen, past the
    section's margins, like the home page strip. */
 .au-pj-marquee {
-  margin: 28px calc(50% - 50vw) 0;
+  margin: 0 calc(50% - 50vw);
 }
 /* Much shorter tiles than the home page's 3:4: a landscape photo frame and a
    slimmer caption band. */

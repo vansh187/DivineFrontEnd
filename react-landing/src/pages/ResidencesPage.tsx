@@ -1,5 +1,5 @@
 import { Link, useOutletContext } from 'react-router-dom';
-import { completedProjectGroups, ongoingProjects, type OngoingProject } from '../data/residentialProjects';
+import { ongoingProjects, type OngoingProject } from '../data/residentialProjects';
 import { prefetchProjectDetail } from '../utils/routePreload';
 import { PhotoHero } from '../components/PhotoHero';
 import { VisitCtaSection } from '../components/VisitCtaSection';
@@ -7,6 +7,7 @@ import { ProjectMarquee } from '../components/home/ProjectTiles';
 import { completedPortfolioProjects } from '../data/portfolioProjects';
 import type { SiteOutletContext } from '../components/SiteLayout';
 import { ArrowRight, AuReveal } from '../components/home/AuReveal';
+import { onSectionClick } from '../utils/scrollToSection';
 import '../styles/residences.css';
 
 /** Facts with a thin divider between them ("24 Acres | RERA Registered"). */
@@ -62,17 +63,38 @@ export function ResidencesPage() {
     <>
       <main className="bg-bg">
         <PhotoHero
-          image="/projects/projects-hero"
-          widths={[1200, 1853]}
-          width={1853}
-          height={849}
-          title="Our Projects"
-          subtitle="Building dream communities across Haryana."
+          image="/projects/residences-hero"
+          widths={[1200, 1672]}
+          width={1672}
+          height={941}
           titleId="pj-title"
-          // The title has the widest margin (left) and the top is open sky;
-          // the photos (right) and icons (foot) sit closer to their edges.
-          focus="70% 100%"
-        />
+          // A township render with no words in it: the words go over its lower
+          // left, and the trim keeps the shopping centre in the middle.
+          focus="50% 58%"
+          note="Artist’s impression"
+        >
+          <p className="au-photo-hero-eyebrow">Our Projects</p>
+          <h1 id="pj-title" className="au-photo-hero-title">
+            <span className="au-ln">
+              <span>Plotted townships</span>
+            </span>
+            <span className="au-ln">
+              <span>in Haryana.</span>
+            </span>
+          </h1>
+          <p className="au-photo-hero-sub">
+            Planned residential plots in Ganaur and Karnal, along the <span className="whitespace-nowrap">NH-44</span>{' '}
+            corridor, where your home begins with the right land.
+          </p>
+          <div className="au-ctas">
+            <a className="au-btn au-btn-primary" href="#ongoing" onClick={onSectionClick('ongoing')}>
+              <span>Explore projects</span> <ArrowRight />
+            </a>
+            <button type="button" className="au-btn au-btn-line" onClick={onBookVisit}>
+              Plan a site visit
+            </button>
+          </div>
+        </PhotoHero>
 
         <section className="au-pj-statement" aria-labelledby="pj-statement-title">
           <AuReveal className="au-wrap">
@@ -89,7 +111,7 @@ export function ResidencesPage() {
         </section>
 
         <div className="px-4 pb-20 sm:px-10">
-          <section className="au-pj-section" aria-labelledby="pj-ongoing-title">
+          <section id="ongoing" className="au-pj-section" aria-labelledby="pj-ongoing-title">
             <h2 className="au-title" id="pj-ongoing-title">
               Ongoing projects
             </h2>
@@ -100,31 +122,9 @@ export function ResidencesPage() {
             </div>
           </section>
 
-          <section className="au-pj-section" aria-labelledby="pj-completed-title">
-            <h2 className="au-title" id="pj-completed-title">
-              Completed projects
-            </h2>
-            <p className="au-sub au-pj-section-sub">Milestones that define our journey.</p>
-            {/* The home page's portfolio marquee, delivered projects only, edge to edge. */}
+          {/* Completed projects: the home page's portfolio marquee, delivered projects only, edge to edge. */}
+          <section className="au-pj-section" aria-label="Completed projects">
             <ProjectMarquee projects={completedPortfolioProjects} className="au-pj-marquee" />
-            <AuReveal className="au-pj-done">
-              {completedProjectGroups.map((group) => (
-                <ul
-                  key={group.label}
-                  className="au-pj-done-group"
-                  aria-label={`Completed ${group.label.toLowerCase()} projects`}
-                >
-                  {group.projects.map((project) => (
-                    <li key={project.name}>
-                      <h3 className="au-pj-done-name">
-                        {project.name}, {project.town}
-                      </h3>
-                      <FactList facts={project.facts} className="au-pj-facts" />
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </AuReveal>
           </section>
 
           {/* The home page's site-visit panel, fitted to this page's width. */}

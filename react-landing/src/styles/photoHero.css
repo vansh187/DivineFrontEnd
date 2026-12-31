@@ -28,3 +28,155 @@
     height: auto;
   }
 }
+
+/* has-copy: a photograph without words, so the page's words sit over its
+   lower left on a navy shade, set like the home page's hero: a gold label,
+   a two-line serif quote whose lines rise into view, a line of text and
+   two buttons. On phones the picture keeps enough height for them. */
+.au-photo-hero.has-copy {
+  position: relative;
+  isolation: isolate;
+}
+.au-photo-hero.has-copy::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    /* a soft pool of shade right behind the words, so the scene there goes quiet */
+    radial-gradient(
+      ellipse 52% 62% at 18% 82%,
+      rgba(6, 12, 30, 0.62) 0%,
+      rgba(6, 12, 30, 0.3) 55%,
+      rgba(6, 12, 30, 0) 100%
+    ),
+    linear-gradient(90deg, rgba(6, 12, 30, 0.66) 0%, rgba(6, 12, 30, 0.22) 44%, rgba(6, 12, 30, 0) 64%),
+    linear-gradient(0deg, rgba(6, 12, 30, 0.82) 0%, rgba(6, 12, 30, 0.4) 34%, rgba(6, 12, 30, 0) 62%);
+}
+/* The note, e.g. "Artist's impression", top right: clear of the words at the
+   lower left and the chat button at the lower right. */
+.au-photo-hero-note {
+  position: absolute;
+  z-index: 1;
+  top: clamp(12px, 2.4vh, 20px);
+  right: max(5vw, calc((100% - 1240px) / 2));
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(6, 12, 30, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font: 500 11px/1.3 var(--au-sans);
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.92);
+}
+.au-photo-hero-copy {
+  position: absolute;
+  z-index: 1;
+  left: max(5vw, calc((100% - 1240px) / 2));
+  bottom: clamp(36px, 8vh, 72px);
+  width: min(680px, calc(100% - 10vw));
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(30px);
+  animation: au-card-in 1.2s var(--au-ease) 0.1s forwards;
+}
+.au-photo-hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: clamp(12px, 2vh, 18px);
+  font: var(--au-label);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--au-gold-l);
+  text-shadow: 0 1px 10px rgba(6, 12, 30, 0.8);
+}
+.au-photo-hero-eyebrow::before {
+  content: '';
+  width: 34px;
+  height: 1px;
+  background: var(--au-gold-l);
+}
+.au-photo-hero-title {
+  margin: 0;
+  font: 400 clamp(40px, min(4.6vw, 9vh), 80px) / 0.98 var(--au-serif);
+  letter-spacing: -0.015em;
+  color: #f7f3eb;
+}
+.au-photo-hero-title .au-ln {
+  display: block;
+  overflow: hidden;
+  /* room for the tails of p and g, taken back from the line gap */
+  padding-bottom: 0.24em;
+  margin-bottom: -0.16em;
+}
+.au-photo-hero-title .au-ln > span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: au-rise 1.3s var(--au-ease) 0.2s forwards;
+}
+.au-photo-hero-title .au-ln:nth-child(2) > span {
+  animation-delay: 0.35s;
+}
+.au-photo-hero-sub {
+  max-width: 46ch;
+  margin: clamp(14px, 2.4vh, 20px) 0 clamp(22px, 3.6vh, 30px);
+  font: 400 clamp(15px, 1.15vw, 18px) / 1.6 var(--au-sans);
+  color: rgba(255, 255, 255, 0.9);
+}
+.au-photo-hero .au-btn-primary {
+  background: #fff;
+  color: var(--au-navy);
+  box-shadow: 0 14px 34px -16px rgba(0, 0, 0, 0.55);
+}
+.au-photo-hero .au-btn-primary:hover {
+  background: var(--au-beige);
+}
+.au-photo-hero .au-btn-line {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.au-photo-hero .au-btn-line:hover {
+  background: #fff;
+  color: var(--au-navy);
+}
+@media (max-width: 640px) {
+  .au-photo-hero.has-copy img {
+    height: clamp(460px, 128vw, 560px);
+  }
+  /* Darker further up, so the label at the top of the words stays clear. */
+  .au-photo-hero.has-copy::after {
+    background: linear-gradient(
+      0deg,
+      rgba(6, 12, 30, 0.9) 0%,
+      rgba(6, 12, 30, 0.72) 42%,
+      rgba(6, 12, 30, 0.42) 66%,
+      rgba(6, 12, 30, 0.08) 88%
+    );
+  }
+  .au-photo-hero-note {
+    right: 12px;
+    font-size: 10px;
+  }
+  .au-photo-hero-copy {
+    left: 24px;
+    bottom: 28px;
+    width: calc(100% - 48px);
+  }
+  .au-photo-hero-title {
+    font-size: clamp(36px, 10.5vw, 46px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .au-photo-hero-copy,
+  .au-photo-hero-title .au-ln > span {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
