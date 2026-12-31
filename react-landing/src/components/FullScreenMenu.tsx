@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { fullMenu, type MenuLink } from '../data/navigation';
 import { contact, socialLinks } from '../data/contact';
@@ -23,6 +23,11 @@ const roleHome = { customer: '/customer', broker: '/broker' } as const;
 /** The one photo on the menu's left: the office reception, under the Divine Vision wall logo. */
 const MENU_PHOTO = '/about/office-reception.jpg';
 
+/** How long the pointer must rest, without moving, on a section before it
+ *  opens. Every movement restarts the wait, so gliding over other sections on
+ *  the way to a sub-link never switches away from the open one. */
+const HOVER_DELAY = 180;
+
 /**
  * Split-screen site menu: the reception photo on the left, the section list
  * and its sub-links on the right. Below 980px the photo is dropped and
@@ -38,6 +43,37 @@ export function FullScreenMenu({ open, onClose, onBookVisit, onBrochures, return
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { session, openModal } = useAuth();
+  const mainRef = useRef<HTMLUListElement>(null);
+  const hoverTimer = useRef<number | undefined>(undefined);
+  // Where the open section's sub-links start, so they sit level with it.
+  const [subTop, setSubTop] = useState(0);
+
+  // A click or keyboard focus opens a section at once; hovering waits until the pointer rests.
+  const activateNow = (index: number) => {
+    window.clearTimeout(hoverTimer.current);
+    setActive(index);
+  };
+  const activateOnHover = (index: number) => {
+    window.clearTimeout(hoverTimer.current);
+    hoverTimer.current = window.setTimeout(() => setActive(index), HOVER_DELAY);
+  };
+  const cancelHover = () => window.clearTimeout(hoverTimer.current);
+  useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
+
+  // Line the open section's sub-links up with its own row (kept within the
+  // list's height), so the pointer can move straight across to them.
+  useLayoutEffect(() => {
+    const place = () => {
+      const main = mainRef.current;
+      const item = main?.children[active] as HTMLElement | undefined;
+      const sub = item?.querySelector<HTMLElement>('.au-fm-sub');
+      if (!main || !item || !sub) return;
+      setSubTop(Math.max(0, Math.min(item.offsetTop, main.offsetHeight - sub.offsetHeight)));
+    };
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [active, hasOpened]);
 
   useEffect(() => {
     if (!open) return;
@@ -96,7 +132,10 @@ export function FullScreenMenu({ open, onClose, onBookVisit, onBrochures, return
     }
   };
 
-  const renderLink = (link: MenuLink, extra?: { className?: string; style?: CSSProperties; onActivate?: () => void }) => {
+  const renderLink = (
+    link: MenuLink,
+    extra?: { className?: string; style?: CSSProperties; onActivate?: () => void; onHover?: () => void },
+  ) => {
     if ('href' in link) {
       return (
         <a
@@ -110,9 +149,11 @@ export function FullScreenMenu({ open, onClose, onBookVisit, onBrochures, return
             perform(link);
           }}
           onMouseEnter={() => {
-            extra?.onActivate?.();
+            extra?.onHover?.();
             prefetchRouteAssets(link.href.split('#')[0] || '/');
           }}
+          onMouseMove={extra?.onHover}
+          onMouseLeave={extra?.onHover ? cancelHover : undefined}
           onFocus={extra?.onActivate}
         >
           {link.label}
@@ -125,7 +166,9 @@ export function FullScreenMenu({ open, onClose, onBookVisit, onBrochures, return
         className={extra?.className}
         style={extra?.style}
         onClick={() => perform(link)}
-        onMouseEnter={extra?.onActivate}
+        onMouseEnter={extra?.onHover}
+        onMouseMove={extra?.onHover}
+        onMouseLeave={extra?.onHover ? cancelHover : undefined}
         onFocus={extra?.onActivate}
       >
         {session && link.action === 'sign-in' ? 'My Dashboard' : link.label}
@@ -154,11 +197,12 @@ export function FullScreenMenu({ open, onClose, onBookVisit, onBrochures, return
         </div>
 
         <div className="au-fm-cols">
-          <ul className="au-fm-main">
+          <ul ref={mainRef} className="au-fm-main">
             {fullMenu.map((item, index) => {
               const isOn = index === active;
               const style = { transitionDelay: open ? `${0.35 + index * 0.05}s` : '0s' };
-              const activate = () => setActive(index);
+              const activate = () => activateNow(index);
+              const hover = () => activateOnHover(index);
               return (
                 <li key={item.label}>
                   {item.subs?.length ? (
@@ -167,18 +211,24 @@ export function FullScreenMenu({ open, onClose, onBookVisit, onBrochures, return
                       className={isOn ? 'is-on' : ''}
                       style={style}
                       aria-expanded={isOn}
-                      onMouseEnter={activate}
+                      onMouseEnter={hover}
+                      onMouseMove={hover}
+                      onMouseLeave={cancelHover}
                       onFocus={activate}
                       onClick={activate}
                     >
                       {item.label}
                     </button>
                   ) : item.link ? (
-                    renderLink(item.link, { className: isOn ? 'is-on' : '', style, onActivate: activate })
+                    renderLink(item.link, { className: isOn ? 'is-on' : '', style, onActivate: activate, onHover: hover })
                   ) : null}
                   {/* Beside the sections on desktop, right under their item on phones. */}
                   {item.subs?.length ? (
-                    <ul className={`au-fm-sub${isOn ? ' is-on' : ''}`}>
+                    <ul
+                      className={`au-fm-sub${isOn ? ' is-on' : ''}`}
+                      style={isOn ? { top: subTop } : undefined}
+                      onMouseEnter={cancelHover}
+                    >
                       {item.subs.map((sub) => (
                         <li key={sub.label}>{renderLink(sub)}</li>
                       ))}
