@@ -216,7 +216,7 @@
 /* The completed-projects marquee runs the full width of the screen, past the
    section's margins, like the home page strip. */
 .au-pj-marquee {
-  margin: 0 calc(50% - 50vw);
+  margin: 0 calc(50% - 50vw) -26px;
 }
 /* Much shorter tiles than the home page's 3:4: a landscape photo frame and a
    slimmer caption band. */

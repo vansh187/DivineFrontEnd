@@ -210,6 +210,9 @@ html:has(> body.au-lock) {
   .au-pj-statement-body,
   .au-pj-card-summary,
   .au-pd-lead,
+  .au-pd-prose p,
+  .au-pd-location-intro,
+  .au-pd-dev-text,
   .au-about-intro p,
   .au-vision-copy p,
   .au-values-row-text p,
@@ -1369,7 +1372,11 @@ html:has(> body.au-lock) {
 .au-pt-rail {
   margin-top: 48px;
   overflow: hidden;
-  padding: 14px 0 30px;
+  /* Room below for the tiles' whole shadow (52px when hovered), so the rail's
+     clipping never cuts it off in a straight line; the margin gives the extra
+     back, keeping the spacing after the rail unchanged. */
+  padding: 14px 0 56px;
+  margin-bottom: -26px;
 }
 .au-pt-track {
   display: flex;

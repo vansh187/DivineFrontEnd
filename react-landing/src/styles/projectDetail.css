@@ -1,9 +1,12 @@
-/* Project detail page (/residences/:id): full-screen opening, overview,
-   amenities, location, site photos and a closing band. Brand tokens only. */
+/* Project detail page (/residences/:id): full-screen opening with a strip of
+   key figures, overview, highlights, plots and masterplan, amenities,
+   location, site photos, the developer, questions and a closing band. Brand
+   tokens only. */
 
 .au-pd {
   --pd-top: 76px;
   --pd-space: clamp(56px, 6vw, 88px);
+  --pd-overlap: 52px;
   background: var(--au-beige);
 }
 
@@ -45,7 +48,8 @@
 .au-pd-hero-in {
   display: flex;
   flex-direction: column;
-  padding: clamp(16px, 3vh, 28px) 0 clamp(40px, 9vh, 88px);
+  /* The bottom leaves room for the key-figures strip that overlaps the photo. */
+  padding: clamp(16px, 3vh, 28px) 0 calc(clamp(40px, 7vh, 72px) + var(--pd-overlap));
 }
 .au-pd-hero-top {
   display: flex;
@@ -119,6 +123,13 @@
   color: #fff;
   text-wrap: balance;
 }
+.au-pd-hero-tagline {
+  margin-top: clamp(8px, 1.4vh, 12px);
+  max-width: 620px;
+  font: 400 clamp(17px, 1.5vw, 21px) / 1.45 var(--au-serif);
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.92);
+}
 .au-pd-rera {
   margin-top: clamp(6px, 1.4vh, 12px);
   font: 500 12px/1.5 var(--au-sans);
@@ -156,17 +167,50 @@
   transform: translateY(2px);
 }
 
+/* ---------- key figures, over the foot of the opening ---------- */
+.au-pd-figures {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin-top: calc(var(--pd-overlap) * -1);
+  border: 1px solid var(--au-line);
+  border-top: 2px solid var(--au-gold);
+  border-radius: 4px 4px 16px 16px;
+  background: #fff;
+  box-shadow: 0 30px 60px -36px rgba(7, 27, 67, 0.45);
+}
+.au-pd-figures > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(18px, 2vw, 26px) clamp(18px, 2.2vw, 30px);
+  border-left: 1px solid var(--au-line);
+}
+.au-pd-figures > div:first-child {
+  border-left: 0;
+}
+.au-pd-figures dt {
+  font: var(--au-label);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--au-gold-d);
+}
+.au-pd-figures dd {
+  font: 500 clamp(20px, 1.9vw, 26px) / 1.15 var(--au-serif);
+  font-variant-numeric: lining-nums;
+  color: var(--au-navy);
+}
+
 /* ---------- shared section frame ---------- */
 .au-pd-section {
   padding: var(--pd-space) 0;
 }
-.au-pd-tint {
-  background: var(--au-ivory);
-  border-top: 1px solid var(--au-line);
-  border-bottom: 1px solid var(--au-line);
-}
-.au-pd-tint + .au-pd-section:not(.au-pd-tint) {
-  border-top: 0;
+/* One beige background throughout, like the home page; only the navy
+   developer band breaks it. Two beige sections in a row share the gap
+   between them rather than doubling it. */
+.au-pd-section:not(.au-pd-dev) + .au-pd-section:not(.au-pd-dev) {
+  padding-top: calc(var(--pd-space) * 0.4);
 }
 .au-pd-head {
   max-width: 640px;
@@ -208,6 +252,131 @@
   font: 600 15px/1.5 var(--au-sans);
   color: var(--au-navy);
 }
+.au-pd-specs-foot {
+  margin-top: 22px;
+}
+.au-pd-specs-foot svg {
+  margin-left: 4px;
+}
+
+/* Long-form copy: the overview and the plots. */
+.au-pd-prose {
+  margin-top: 24px;
+  max-width: 640px;
+}
+.au-pd-prose p {
+  font: 400 16.5px/1.85 var(--au-sans);
+  color: var(--au-ink);
+  text-align: justify;
+  text-justify: inter-word;
+}
+.au-pd-prose p + p {
+  margin-top: 16px;
+}
+
+/* ---------- highlights ---------- */
+.au-pd-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 40px;
+}
+.au-pd-highlights li {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(24px, 2.4vw, 32px);
+  border: 1px solid var(--au-line);
+  border-radius: 16px;
+  background: #fff;
+  transition:
+    transform 0.45s var(--au-ease),
+    box-shadow 0.45s var(--au-ease),
+    border-color 0.45s var(--au-ease);
+}
+.au-pd-highlights li:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201, 164, 92, 0.6);
+  box-shadow: 0 26px 50px -34px rgba(7, 27, 67, 0.45);
+}
+/* Highlights and amenities share one icon tile: gold on a soft gold disc,
+   turning navy when its card is hovered. */
+.au-pd-highlight-icon,
+.au-pd-amenity-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  border-radius: 50%;
+  background: rgba(201, 164, 92, 0.1);
+  color: var(--au-gold-d);
+  transition:
+    background 0.4s var(--au-ease),
+    color 0.4s var(--au-ease),
+    border-color 0.4s var(--au-ease);
+}
+.au-pd-highlight-icon {
+  margin-bottom: 6px;
+}
+.au-pd-highlights li:hover .au-pd-highlight-icon,
+.au-pd-amenities li:hover .au-pd-amenity-icon {
+  background: var(--au-navy);
+  border-color: var(--au-navy);
+  color: var(--au-gold-l);
+}
+.au-pd-highlights p {
+  font: 400 14.5px/1.7 var(--au-sans);
+  color: var(--au-soft);
+}
+
+/* ---------- plots & masterplan ---------- */
+/* The copy beside the figures. */
+.au-pd-plots {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: 40px clamp(48px, 7vw, 110px);
+}
+.au-pd-plots .au-pd-plot-facts {
+  margin-top: 0;
+}
+.au-pd-plot-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 30px;
+  border-top: 1px solid var(--au-navy);
+}
+.au-pd-plot-facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--au-line);
+}
+.au-pd-plot-facts > div:nth-child(even) {
+  padding-left: 24px;
+  border-left: 1px solid var(--au-line);
+}
+.au-pd-plot-facts dt {
+  font: var(--au-label);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--au-gold-d);
+}
+.au-pd-plot-facts dd {
+  font: 500 22px/1.2 var(--au-serif);
+  font-variant-numeric: lining-nums;
+  color: var(--au-navy);
+}
+.au-pd-plots-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
 
 /* ---------- amenities ---------- */
 .au-pd-amenities {
@@ -237,6 +406,17 @@
 .au-pd-amenities li:hover {
   background: rgba(255, 255, 255, 0.7);
 }
+.au-pd-amenity-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.au-pd-amenity-note {
+  margin-top: -6px;
+  font: 400 13.5px/1.6 var(--au-sans);
+  color: var(--au-soft);
+}
 .au-pd-index {
   font: 500 13px/1 var(--au-serif);
   font-variant-numeric: lining-nums;
@@ -253,6 +433,14 @@
 }
 .au-pd-sub {
   margin-top: 14px;
+}
+.au-pd-location-intro {
+  margin-top: 18px;
+  max-width: 560px;
+  font: 400 15.5px/1.8 var(--au-sans);
+  color: var(--au-ink);
+  text-align: justify;
+  text-justify: inter-word;
 }
 .au-pd-note {
   margin-top: 18px;
@@ -379,8 +567,130 @@
   color: var(--au-soft);
 }
 
+/* ---------- the developer ---------- */
+/* The site's large blue panels all use the lighter brand blue (see .au-band-bg). */
+.au-pd-dev {
+  background: var(--au-band);
+  color: #fff;
+}
+.au-pd-dev-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: 40px clamp(48px, 7vw, 110px);
+}
+.au-pd-dev .au-eyebrow {
+  color: var(--au-gold-l);
+}
+.au-pd-dev .au-h2 {
+  color: #fff;
+}
+.au-pd-dev-text {
+  margin-top: 20px;
+  max-width: 600px;
+  font: 400 16px/1.85 var(--au-sans);
+  color: rgba(255, 255, 255, 0.8);
+  text-align: justify;
+  text-justify: inter-word;
+}
+.au-pd-dev-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 30px;
+  margin-top: 26px;
+}
+.au-pd-dev .au-text-link {
+  color: var(--au-gold-l);
+}
+.au-pd-dev-stats {
+  display: grid;
+  border-top: 1px solid rgba(226, 201, 143, 0.5);
+}
+.au-pd-dev-stats > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.au-pd-dev-stats dt {
+  order: 2;
+  font: var(--au-label);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: right;
+}
+.au-pd-dev-stats dd {
+  font: 400 clamp(34px, 3.4vw, 46px) / 1 var(--au-serif);
+  font-variant-numeric: lining-nums;
+  color: var(--au-gold-l);
+}
+
+/* ---------- questions ---------- */
+.au-pd-faq {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 32px clamp(48px, 7vw, 110px);
+}
+.au-pd-faq-more {
+  margin-top: 18px;
+  font: 400 15px/1.7 var(--au-sans);
+  color: var(--au-soft);
+}
+.au-pd-faq-more a {
+  font-weight: 600;
+  color: var(--au-navy);
+  border-bottom: 1px solid var(--au-gold);
+}
+.au-pd-faq-list {
+  border-top: 1px solid var(--au-navy);
+}
+.au-pd-faq-item {
+  border-bottom: 1px solid var(--au-line);
+}
+.au-pd-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 0;
+  list-style: none;
+  cursor: pointer;
+}
+.au-pd-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.au-pd-faq-item summary h3 {
+  font: 600 16px/1.5 var(--au-sans);
+  color: var(--au-navy);
+  transition: color 0.3s var(--au-ease);
+}
+.au-pd-faq-item summary:hover h3 {
+  color: var(--au-gold-d);
+}
+.au-pd-faq-item summary svg {
+  flex: none;
+  color: var(--au-gold-d);
+  transition: transform 0.35s var(--au-ease);
+}
+.au-pd-faq-item[open] summary svg {
+  transform: rotate(180deg);
+}
+.au-pd-faq-item p {
+  max-width: 640px;
+  padding: 0 0 24px;
+  font: 400 15px/1.8 var(--au-sans);
+  color: var(--au-ink);
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 1080px) {
+  .au-pd-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .au-pd-amenities ol {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -402,8 +712,20 @@
     --pd-top: 64px;
   }
   .au-pd-overview,
-  .au-pd-location {
+  .au-pd-location,
+  .au-pd-plots,
+  .au-pd-dev-in,
+  .au-pd-faq {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .au-pd-figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .au-pd-figures > div:nth-child(odd) {
+    border-left: 0;
+  }
+  .au-pd-figures > div:nth-child(n + 3) {
+    border-top: 1px solid var(--au-line);
   }
   .au-pd-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -440,6 +762,10 @@
   .au-pd-amenities li:nth-child(even) {
     border-right: 0;
   }
+  .au-pd-highlights {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
   .au-pd-gallery {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -474,6 +800,21 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 6px;
   }
+  .au-pd {
+    --pd-overlap: 36px;
+  }
+  .au-pd-hero-tagline {
+    font-size: 17px;
+  }
+  .au-pd-plot-facts dd {
+    font-size: 19px;
+  }
+  .au-pd-plot-facts > div:nth-child(even) {
+    padding-left: 16px;
+  }
+  .au-pd-plots-actions .au-btn {
+    flex: 1 1 auto;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .au-pd-hero-img {
@@ -481,7 +822,9 @@
     transform: none;
   }
   .au-pd-shot img,
-  .au-pd-shot:hover img {
+  .au-pd-shot:hover img,
+  .au-pd-highlights li,
+  .au-pd-highlights li:hover {
     transition: none;
     transform: none;
   }
