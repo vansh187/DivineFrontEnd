@@ -18,8 +18,6 @@ interface PhotoHeroBase {
    * top. Point it at the side with the most empty margin.
    */
   focus: string;
-  /** A small label in the picture's top-right corner, e.g. "Artist's impression" on a render. */
-  note?: string;
 }
 
 type PhotoHeroProps = PhotoHeroBase &
@@ -49,18 +47,7 @@ type PhotoHeroProps = PhotoHeroBase &
  * hero stays between 2 : 1 and 2.4 : 1, so at most a thin sliver of the
  * picture's margin is trimmed. On phones it shows whole, at its own shape.
  */
-export function PhotoHero({
-  image,
-  widths,
-  width,
-  height,
-  title,
-  subtitle,
-  titleId,
-  focus,
-  note,
-  children,
-}: PhotoHeroProps) {
+export function PhotoHero({ image, widths, width, height, title, subtitle, titleId, focus, children }: PhotoHeroProps) {
   const largest = widths[widths.length - 1];
   const set = (ext: string) => widths.map((w) => `${image}-${w}.${ext} ${w}w`).join(', ');
   const style = { '--ph-focus': focus } as CSSProperties;
@@ -77,7 +64,6 @@ export function PhotoHero({
           {subtitle && <p className="sr-only">{subtitle}</p>}
         </>
       )}
-      {note && <p className="au-photo-hero-note">{note}</p>}
       <picture>
         <source type="image/webp" srcSet={set('webp')} sizes="100vw" />
         <img

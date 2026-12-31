@@ -71,7 +71,6 @@ export function ResidencesPage() {
           // A township render with no words in it: the words go over its lower
           // left, and the trim keeps the shopping centre in the middle.
           focus="50% 58%"
-          note="Artist’s impression"
         >
           <p className="au-photo-hero-eyebrow">Our Projects</p>
           <h1 id="pj-title" className="au-photo-hero-title">
